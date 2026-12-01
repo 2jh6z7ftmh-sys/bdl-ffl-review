@@ -5,6 +5,14 @@
 // vault = old newsletters; sheets = old stat sheets and draft documents.
 window.ISSUES = {
  "current": [
+   {
+   "id": "2026-wk13",
+   "wk": 13,
+   "title": "Insert Coin",
+   "web": "issues/2026-wk13.html",
+   "native": true,
+   "thumb": "thumbs/2026-wk13-1.jpg"
+  },
   {
    "id": "2026-wk12",
    "wk": 12,

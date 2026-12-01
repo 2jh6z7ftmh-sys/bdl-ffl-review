@@ -11,6 +11,9 @@ for (a,h),(sa,sh) in W10.items(): games.append([2026,10,'reg',a,sa,h,sh,0])
 # Week 11 finals from CBS live scoring (pulled 11/24/26)
 W11={('Rusty','Derek'):(126.7,134.6),('Ricer','Abeln'):(120.2,82.1),('Giff','Frenches'):(119.3,96.7),('Chad','Tom'):(76.4,119.2),('Schwanz','Craig'):(153.5,92.2)}
 for (a,h),(sa,sh) in W11.items(): games.append([2026,11,'reg',a,sa,h,sh,0])
+# Week 12 finals from CBS live scoring (pulled 11/30/26 after MNF)
+W12={('Derek','Schwanz'):(111.0,140.5),('Giff','Rusty'):(100.7,148.4),('Tom','Ricer'):(149.5,96.3),('Frenches','Abeln'):(131.9,87.3),('Craig','Chad'):(132.5,74.7)}
+for (a,h),(sa,sh) in W12.items(): games.append([2026,12,'reg',a,sa,h,sh,0])
 for g in games:
     for i in (3,5):
         if g[i]=='Chewy' and g[0]<=2002: g[i]='Chad'
@@ -79,12 +82,12 @@ def tops(fil,key,n=10):
     return out
 sc=tops(lambda y,t:y>=2019,None)
 high=sorted(sc,key=lambda d:-d['s'])[:10]
-low=sorted([d for d in sc if d['y']<2026 or d['w']<=11],key=lambda d:d['s'])[:10]
+low=sorted([d for d in sc if d['y']<2026 or d['w']<=12],key=lambda d:d['s'])[:10]
 blow=sorted([d for d in sc if d['s']>d['os']],key=lambda d:-(d['s']-d['os']))[:10]
 close=sorted([d for d in sc if d['s']>d['os']],key=lambda d:(d['s']-d['os']))[:10]
-data=dict(updated='Through 2026 Week 11',cur=CUR,right=RIGHT,left=LEFT,team=TEAM,games=games,seasons=seasons,champs=champs,career=career,keepers=keepers,
+data=dict(updated='Through 2026 Week 12',cur=CUR,right=RIGHT,left=LEFT,team=TEAM,games=games,seasons=seasons,champs=champs,career=career,keepers=keepers,
   s26={o:dict(W=v['W'],L=v['L'],T=v['T'],PF=round(v['PF'],1),PA=round(v['PA'],1),dw=v['dw'],dl=v['dl'],res=''.join(v['res'])) for o,v in s26.items()},
-  week11=[['Derek','Schwanz'],['Giff','Rusty'],['Tom','Ricer'],['Frenches','Abeln'],['Craig','Chad']],
+  week11=[['Derek','Chad'],['Abeln','Schwanz'],['Tom','Rusty'],['Giff','Craig'],['Ricer','Frenches']],
   rec=dict(high=high,low=low,blow=blow,close=close))
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','data.js'),'w').write('window.BDL='+json.dumps(data,separators=(',',':'))+';')
 for o in CUR: print(o,career[o]['reg'],career[o]['po'],career[o]['titles'],len(career[o]['divs']),s26[o]['W'],s26[o]['L'],round(s26[o]['PF'],1))

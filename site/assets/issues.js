@@ -8,7 +8,7 @@ window.ISSUES = {
    {
    "id": "2026-wk13",
    "wk": 13,
-   "title": "Insert Coin",
+   "title": "GTA Bullwinkles",
    "web": "issues/2026-wk13.html",
    "native": true,
    "thumb": "thumbs/2026-wk13-1.jpg"

@@ -22,18 +22,20 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/review.css">
 <style>
-/* Week 13, GTA Bullwinkles. Vice City night: sunset gradients, neon, loading-screen panels. The writing is about the old games.
-   Free fonts only (SIL OFL). No game art, no real logos. */
 @font-face{font-family:'Press Start 2P';src:url(assets/fonts/pressstart2p.woff2) format('woff2');font-display:swap}
 @font-face{font-family:VT323;src:url(assets/fonts/vt323.woff2) format('woff2');font-display:swap}
-.ix{--i-bg:#0b0820;--i-card:#170f33;--i-ink:#f7f0ff;--i-mute:#b8acd6;--i-hot:#ff3fa4;--i-cool:#29e0d6;--i-line:#2f2457;--sun:#ffa94d;--lime:#b6ff3b;
-  background:#0b0820}
-.px{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.p8{font-family:'Press Start 2P',monospace!important;font-weight:400!important;letter-spacing:0!important;text-transform:uppercase}
+.ix{--i-bg:#120826;--i-card:#1c0f38;--i-ink:#fbf2ff;--i-mute:#c9b6e2;--i-hot:#ff3f8e;--i-cool:#2fe0d4;--i-line:#000;--sun:#ffb14e;--lime:#c6ff4a;
+  background:linear-gradient(180deg,#120826 0,#1d0b36 30%,#2a0d3f 60%,#120826 100%)}
 .ix p{font-size:17px}
-.ix-in{max-width:900px}
+.ix-in{max-width:960px}
+.p8{font-family:'Press Start 2P',monospace;text-transform:uppercase;letter-spacing:0}
+.lbl{font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+/* the GTA type: heavy italic, white fill, black outline, hard shadow */
+.gt{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-style:normal;transform:skewX(-7deg);color:#fff;
+  -webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;letter-spacing:.005em}
+.grad{background:linear-gradient(180deg,#fff4c9 0%,#ffb14e 40%,#ff4fa3 75%,#b02bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(3px 3px 0 #000);text-shadow:none}
 
-/* ---------- cover: loading-screen panel grid ---------- */
+/* cover (unchanged from the approved top) */
 .cover{background:#000;padding:8px;margin:0}
 .panels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:1400px;margin:0 auto}
 .pn{position:relative;overflow:hidden;aspect-ratio:4/5;background:#20103d}
@@ -43,65 +45,71 @@
 .pn .tag small{display:block;font:700 10px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:var(--sun);margin-top:3px}
 .logo-pn{grid-column:3 / span 2;grid-row:1;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 10px;
   background:radial-gradient(120% 90% at 50% 110%,#ff9a4d 0,#ff3f8e 32%,#6b1f9c 62%,#140a33 100%)}
-.logo-pn .sunset{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(20,10,51,.22) 9px 12px);pointer-events:none}
-.gta{position:relative;font:400 clamp(70px,11vw,150px)/.8 Anton,Impact,sans-serif;color:#fff;letter-spacing:-.01em;transform:skewX(-6deg);
-  -webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000}
+.logo-pn .sunset,.band::after{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(20,10,51,.2) 9px 12px);pointer-events:none}
+.gta{position:relative;font:400 clamp(70px,11vw,150px)/.8 Anton,Impact,sans-serif;color:#fff;transform:skewX(-6deg);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000}
 .bwk{position:relative;margin-top:6px;font:400 clamp(30px,5vw,64px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-6deg);
-  background:linear-gradient(180deg,#fff4c9 0%,#ffb14e 38%,#ff4fa3 72%,#b02bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(4px 4px 0 #000)}
+  background:linear-gradient(180deg,#fff4c9 0%,#ffb14e 38%,#ff4fa3 72%,#b02bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #000)}
 .logo-pn .kick{position:relative;margin-top:12px;font:700 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000}
 @media(max-width:1000px) and (min-width:701px){.panels{grid-template-columns:repeat(4,1fr)}.logo-pn{grid-column:2 / span 2}}
-@media(max-width:700px){
-  .panels{grid-template-columns:repeat(2,1fr);gap:6px}
-  .logo-pn{grid-column:1 / span 2;grid-row:1;padding:26px 10px}
-  .pn .tag{font-size:19px}
-}
-.coverlines{list-style:none;padding:0;margin:18px auto 0;max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:700px){.coverlines{grid-template-columns:1fr}}
-.coverlines li{font:700 16px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#140c2c;border-left:5px solid var(--i-hot);padding:10px 12px}
-.coverlines b{color:var(--sun)}
+@media(max-width:700px){.panels{grid-template-columns:repeat(2,1fr);gap:6px}.logo-pn{grid-column:1 / span 2;grid-row:1;padding:26px 10px}.pn .tag{font-size:19px}}
 
-/* section heads */
-.hd{margin:0 0 18px}
-.hd .k{display:inline-block;font-size:14px;color:#0b0820;background:var(--i-cool);padding:6px 8px;margin-bottom:10px}
-.hd h2{margin:0;font:400 clamp(34px,9vw,56px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-6deg);transform-origin:left;
-  background:linear-gradient(180deg,#fff 0,#ffd9a8 45%,#ff5fa8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #000)}
-.hd .by{margin:8px 0 0;font:700 14px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--i-mute)}
-.ix section+section::before{content:"";display:block;height:10px;margin:0 -16px 44px;background:linear-gradient(90deg,#140a33,#6b1f9c,#ff3f8e,#ff9a4d,#ff3f8e,#6b1f9c,#140a33)}
+/* section header: a loading-screen band */
+.ix section{margin-top:56px}
+.band{position:relative;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:22px 16px 18px;margin-bottom:22px;overflow:hidden}
+.band::after{content:""}
+.band .kk{position:relative;z-index:1;display:inline-block;background:#000;color:#fff;padding:5px 8px;margin-bottom:10px}
+.band h2{position:relative;z-index:1;margin:0;font-size:clamp(36px,9.5vw,64px);line-height:.92}
+.band .sub{position:relative;z-index:1;margin:10px 0 0;color:#fff;font:700 15px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.s1{background:linear-gradient(160deg,#ff4f8b 0,#ff9a4d 60%,#ffd27a 100%)}
+.s2{background:linear-gradient(160deg,#2a0d5c 0,#b0287f 55%,#ff8a5c 100%)}
+.s3{background:linear-gradient(160deg,#1bc9c0 0,#6a3cd6 55%,#ff4f8b 100%)}
+.s4{background:linear-gradient(160deg,#ff8a3d 0,#ff3f8e 50%,#5b1aa0 100%)}
+.s5{background:linear-gradient(160deg,#0f5a68 0,#1e9e6e 55%,#ffd27a 100%)}
 
-/* week 12 news */
-.news .lede{font:400 clamp(28px,7vw,40px)/1.05 Anton,sans-serif;text-transform:uppercase;color:#fff;margin:0 0 16px}
-.news .lede em{font-style:normal;color:var(--sun)}
+/* panes */
+.pane{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:18px 16px}
+.pane + .pane{margin-top:18px}
+.lede{font:400 clamp(28px,7.4vw,44px)/1.02 Anton,sans-serif;text-transform:uppercase;transform:skewX(-6deg);color:#fff;margin:0 0 16px;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
+.lede em{font-style:normal;color:var(--sun)}
 
-/* box scores: score screens */
-.runs{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:760px){.runs{grid-template-columns:1fr 1fr}}
-.crt{background:#04030a;border:3px solid #26214a;border-radius:14px;padding:14px 14px 12px;box-shadow:inset 0 0 40px rgba(41,224,214,.08);position:relative}
-.crt::after{content:"";position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
-.sb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sb .p{font-size:14px;color:var(--i-mute)}
-.sb .n{font-size:clamp(11px,3.4vw,14px);color:#fff;margin:6px 0 4px;line-height:1.3}
-.sb .s{font:400 clamp(40px,12vw,56px)/1 VT323,monospace;color:#6b6290}
-.sb .w .s{color:var(--lime);text-shadow:0 0 12px rgba(182,255,59,.5)}
-.sb>div:last-child{text-align:right}
-.crt p.r{font-size:15px!important;line-height:1.5;margin:10px 0 0!important;color:#ddd4f2;border-top:1px dashed #2b2550;padding-top:10px}
-.crt .pk{font-size:13px;margin-top:10px;color:var(--i-mute)}.crt .pk b{color:var(--lime)}.crt .pk i{font-style:normal;color:#ff6b6b}
+/* old-game call-out chip */
+.chip{display:inline-flex;align-items:center;gap:8px;background:#000;border:2px solid var(--c,#ff3f8e);padding:7px 10px;margin:0 0 12px}
+.chip b{font-size:10px;color:var(--c,#ff3f8e)}
+.chip span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 
-/* high score boards */
-.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.boards{grid-template-columns:1fr}}
-.hs{background:#000;border:3px solid #26214a;border-radius:10px;padding:16px 12px}
-.hs h3{text-align:center;font-size:13px;margin:0 0 6px;color:#fff;letter-spacing:.06em}
-.hs h4{text-align:center;font-size:13px;margin:0 0 14px;color:var(--i-cool)}
-.hs ol{list-style:none;margin:0;padding:0;font-size:16px}
-.hs li{display:grid;grid-template-columns:40px 1fr 66px 82px;gap:4px;padding:9px 2px;line-height:1}
-.hs li.cut{border-bottom:2px dashed #ff3fa4;padding-bottom:12px;margin-bottom:4px}
-.hs li .pf,.hs li .wl{text-align:right}
-.hs li:nth-child(2){color:#ff4f4f}.hs li:nth-child(3){color:#ffa94d}.hs li:nth-child(4){color:#ffe14d}.hs li:nth-child(5){color:#6bff7a}.hs li:nth-child(6){color:#29e0d6}
-.hs .hdr{color:#8a80ad;font-size:13px}
+/* box scores: two portrait panels, scores overprinted */
+.bxs{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.bxs{grid-template-columns:1fr 1fr}}
+.bx{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000}
+.bx .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000}
+.bx .side{position:relative;aspect-ratio:1/1;overflow:hidden}
+.bx .side img{width:100%;height:100%;object-fit:cover;display:block}
+.bx .side.l img{filter:grayscale(.7) brightness(.55)}
+.bx .side .nm{position:absolute;left:8px;top:8px;background:#000;color:#fff;padding:4px 7px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bx .side .sc{position:absolute;right:8px;bottom:4px;font-size:clamp(34px,10vw,52px);line-height:1}
+.bx .side.w .sc{color:#fff}.bx .side.l .sc{color:#c9b6e2}
+.bx .side.w::after{content:"W";position:absolute;left:8px;bottom:8px;background:var(--lime);color:#000;font:400 14px/1 Anton,sans-serif;padding:4px 6px;border:2px solid #000}
+.bx .tx{padding:12px 14px 14px}
+.bx .tx p{font-size:15px!important;line-height:1.5!important;margin:0 0 8px!important}
+.bx .pk{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--i-mute)}
+.bx .pk b{color:var(--lime)}.bx .pk i{font-style:normal;color:#ff6b6b}
+.p1{font-size:8px;color:#fff;position:absolute;right:8px;top:9px;text-shadow:2px 2px 0 #000}
 
-/* tetris: the playoff picture */
-.tet2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start;max-width:640px}
+/* standings */
+.divs2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.divs2{grid-template-columns:1fr}}
+.stand h3{margin:0 0 10px;font-size:28px}
+.row{display:grid;grid-template-columns:28px 44px 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:2px solid #000}
+.row .rk{font:400 22px/1 Anton,sans-serif;color:var(--sun)}
+.row img{width:44px;height:44px;object-fit:cover;border:2px solid #000}
+.row .n{font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.row .wl{font:400 24px/1 Anton,sans-serif}
+.row .pf{font:400 18px/1 VT323,monospace;color:var(--i-mute);min-width:62px;text-align:right}
+.row.cut{border-bottom:3px dashed var(--i-hot)}
+.row.out{opacity:.55}
+
+/* tetris call-out */
+.tet2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
 @media(max-width:600px){.tet2{grid-template-columns:1fr}}
 .stack{background:#05040d;border:4px solid #8f86c4;border-top:0;padding:10px 8px 6px}
 .ln{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}
@@ -117,119 +125,104 @@
 .queue .t{font-size:10px;color:var(--i-mute);margin-bottom:12px}
 .pc{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .pc .sh{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:2px;flex:none;width:40px}
-.pc .sh i,.pc .sh b{display:block;width:12px;height:12px}.pc .sh i{background:#ffa94d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35)}
-.pc .sh b{display:block}
-.pc span{font-size:14px;color:#fff}
-.queue small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink);text-transform:none}
+.pc .sh i,.pc .sh b{display:block;width:12px;height:12px}
+.pc .sh i{background:#ffa94d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35)}
+.pc span{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.queue small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink)}
 @media(max-width:600px){.queue{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.queue .t{width:100%;margin:0}.pc{margin:0}.queue small{width:100%}}
-.ix .go2{margin:12px 0 0;font-size:11px;line-height:1.5;color:#ff6b6b}
-@media (prefers-reduced-motion:reduce){.cells i.gap,.ln.clr .cells i{animation:none}}
+.go2{margin:14px 0 0!important;font-size:11px!important;line-height:1.5!important;color:#ff6b6b}
 
 /* tickets */
 .tix{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.tk{position:relative;background:#ffcf4a;color:#2a1600;padding:8px 14px 8px 12px;border-radius:3px;font:700 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;
+.tk{background:#ffcf4a;color:#2a1600;padding:8px 14px 8px 12px;font:700 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;
   -webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
   mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
-.tk small{display:block;font:400 22px/1 VT323,monospace;letter-spacing:0;margin-top:2px}
+.tk small{display:block;font:400 22px/1 VT323,monospace;margin-top:2px}
 .tk.new{background:#3cff9a}
 .lows{display:flex;gap:10px;margin:12px 0 0}
-.lows div{flex:1;text-align:center;background:#05040d;border:2px solid #3a2f66;border-radius:6px;padding:10px 4px}
-.lows b{display:block;font:400 34px/1 VT323,monospace;color:#ff6b6b}.lows span{font-size:12px;color:var(--i-mute)}
+.lows div{flex:1;text-align:center;background:#000;border:3px solid #000;padding:10px 4px;box-shadow:4px 4px 0 #ff3f8e}
+.lows b{display:block;font-size:30px;color:#fff}.lows span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:var(--i-mute)}
 
-/* cabinets */
-.cab{max-width:440px;margin:0 auto 18px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--c) 35%,transparent))}
-.cab .mq{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));border:4px solid #000;border-bottom:0;border-radius:10px 10px 0 0;padding:16px 10px;text-align:center}
-.cab .mq b{font-size:clamp(16px,5vw,22px);color:#fff;text-shadow:3px 3px 0 #000;line-height:1.25;display:block}
-.cab .bz{background:#121018;border:4px solid #000;border-top-width:6px;padding:16px}
-.cab .scr{background:#04030a;border:3px solid #2c2a3c;border-radius:16px/22px;padding:16px 10px 14px;position:relative;overflow:hidden}
-.cab .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
-.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}
-.duel img{width:72px;height:72px;image-rendering:pixelated;border:3px solid #fff;margin:0 auto 6px;display:block}
-.duel .nm{font-size:15px;color:#fff}.duel .rc{font:400 26px/1 VT323,monospace;color:var(--sun);margin-top:4px}
-.duel .vs{font-size:16px;color:var(--c)}
-.duel .st{font-size:12px;margin-top:4px;color:var(--i-mute)}
-.scr .ser{font:400 20px/1.15 VT323,monospace;color:#9ef7ee;text-align:center;margin-top:12px}
-.cab .cp{background:linear-gradient(180deg,#2a2640,#16131f);border:4px solid #000;border-top:0;padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center}
-.cab .stick{width:14px;height:24px;background:#222;border-radius:3px;position:relative;margin-left:16px}
-.cab .stick::before{content:"";position:absolute;top:-18px;left:-8px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 50%,#300 100%)}
-.cab .btns{display:flex;gap:10px}.cab .btns i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c) 55%,#300);display:block;border:2px solid #000}
-.cab .cp .p1{font-size:12px;color:#aaa}
-.cab .door{background:#0c0a12;border:4px solid #000;border-top:0;border-radius:0 0 6px 6px;padding:10px;display:flex;justify-content:center;gap:16px}
-.cab .door span{font-size:12px;color:#ff4f4f;border:2px solid #333;padding:8px 10px;background:#060509}
-.game{margin:0 0 40px}
-.game .pk{display:inline-block;font-size:14px;line-height:1.5;color:#0b0820;background:var(--c);padding:8px 10px;margin-top:2px}
-.game figure{margin:6px auto 14px;max-width:620px}.game figure img{display:block;width:100%;height:auto;border:4px solid #000;box-shadow:0 0 0 2px var(--c)}
-.game figcaption{font:500 14px/1.4 Barlow,sans-serif;color:var(--i-mute);margin-top:8px}
-.c-tecmo{--c:#3a7bff}.c-dd{--c:#ff3fa4}.c-jam{--c:#ff7a1a}.c-mk{--c:#e8312b}.c-contra{--c:#29c4e0}
+/* matchups: split portrait header */
+.mtch{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;margin-bottom:30px}
+.mtch .hdr{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000;aspect-ratio:16/9;overflow:hidden}
+.mtch .hdr img{width:100%;height:100%;object-fit:cover;display:block}
+.mtch .hdr .a{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.mtch .hdr .b{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);margin-left:-12%;width:112%}
+.mtch .hdr .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-7deg);font-size:clamp(36px,10vw,60px);color:#ffe14d}
+.mtch .hdr .ta,.mtch .hdr .tb{position:absolute;bottom:8px;font-size:clamp(22px,6.4vw,38px);line-height:1}
+.mtch .hdr .ta{left:10px}.mtch .hdr .tb{right:10px;text-align:right}
+.mtch .hdr .ta small,.mtch .hdr .tb small{display:block;font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;-webkit-text-stroke:0;text-shadow:0 1px 3px #000;color:var(--sun);transform:none}
+.mtch .bd{padding:16px}
+.mtch .meta{font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--i-cool);margin:0 0 12px}
+.mtch figure{margin:4px 0 14px!important;border:4px solid #000;max-width:none}.mtch figure img{display:block;width:100%;height:auto}
+.mtch figcaption{font:500 14px/1.4 Barlow,sans-serif;color:var(--i-mute);padding:8px 10px;background:#000}
+.pick{display:inline-block;font:400 20px/1 Anton,sans-serif;text-transform:uppercase;background:var(--sun);color:#000;padding:8px 12px;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:skewX(-7deg)}
+.mtch.feat .hdr{aspect-ratio:16/8}
 
-/* golden tee: nine holes */
-.tee{background:linear-gradient(180deg,#0e3b23 0,#0a2a19 100%);border:4px solid #000;border-radius:10px;padding:16px;box-shadow:0 0 0 3px #3cff7a}
-.tee .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.tee .top b{font-size:clamp(14px,4.6vw,22px);color:#fff;text-shadow:3px 3px 0 #000}
-.tee .top span{font-size:13px;color:#b6ffcf}
-.tee figure{margin:0 0 16px}.tee figure img{width:100%;display:block;border:4px solid #000}
-.tee figcaption{font:500 14px/1.4 Barlow,sans-serif;color:#cfe9d7;margin-top:8px}
+/* golden tee call-out */
+.tee{background:#0a2a19;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:16px}
+.tee figure{margin:0 0 16px;border:4px solid #000}.tee figure img{width:100%;display:block}
+.tee figcaption{font:500 14px/1.4 Barlow,sans-serif;color:#cfe9d7;padding:8px 10px;background:#000}
 .holes{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.holes{grid-template-columns:1fr 1fr}}
-.hole{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;background:#06180e;border:2px solid #1f6b3a;border-radius:6px;padding:10px}
-.hole svg{width:84px;height:118px;display:block;background:#0c3b20;border-radius:4px}
-.hole .hh{font-size:13px;color:#b6ffcf;line-height:1.5}
-.hole .q{font:700 17px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin:6px 0 4px}
+.hole{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;background:#06180e;border:2px solid #1f6b3a;padding:10px}
+.hole svg{width:84px;height:118px;display:block;background:#0c3b20}
+.hole .hh{font:700 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b6ffcf}
+.hole .q{font:400 20px/1.1 Anton,sans-serif;text-transform:uppercase;color:#fff;margin:4px 0 6px}
 .hole p{font-size:15px!important;line-height:1.45!important;margin:0 0 6px!important;color:#e2f3e7}
-.hole .res{font-size:12px;line-height:1.5;color:#0b0820;background:#3cff7a;display:inline-block;padding:4px 6px}
+.hole .res{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b0820;background:#3cff7a;display:inline-block;padding:5px 7px}
 .hole .res.t{background:#ffe14d}.hole .res.h{background:#cfd6d0}
 .hole .ms{display:block;font:400 21px/1 VT323,monospace;color:#ffe14d;margin-top:6px}
-.final{margin-top:14px;text-align:center;background:#000;border:3px solid #3cff7a;border-radius:6px;padding:16px 10px}
-.final b{display:block;font-size:clamp(14px,4.6vw,22px);color:#3cff7a;line-height:1.4}
-.final span{display:block;margin-top:8px;font:500 16px/1.4 Barlow,sans-serif;color:#e2f3e7}
-.final .pk{display:inline-block;margin-top:12px;font-size:14px;color:#0b0820;background:#3cff7a;padding:8px 10px}
+.final{margin-top:14px;text-align:center;background:#000;border:3px solid #3cff7a;padding:16px 10px}
+.final b{display:block;font-size:clamp(26px,7vw,40px);color:#3cff7a}
+.final>span{display:block;margin-top:8px;font:500 16px/1.4 Barlow,sans-serif;color:#e2f3e7}
 
-/* out of order */
-.ooo{position:relative;max-width:520px;margin:0 auto 22px}
-.ooo .mq{background:#3a3a3a;border:4px solid #000;border-bottom:0;border-radius:10px 10px 0 0;padding:14px;text-align:center}
-.ooo .mq b{font-size:clamp(14px,4.4vw,20px);color:#777;line-height:1.3;display:block}
-.ooo .bz{background:#121018;border:4px solid #000;border-radius:0 0 6px 6px;padding:16px;position:relative}
-.ooo .scr{background:radial-gradient(ellipse at center,#16301b 0,#050d07 70%);border:3px solid #222;border-radius:16px/22px;padding:64px 10px 28px;text-align:center;position:relative;overflow:hidden}
-.ooo .go{font-size:clamp(22px,7vw,36px);color:#ff4d4d;text-shadow:0 0 14px rgba(255,77,77,.7);line-height:1.2}
-.ooo .ps{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:13px;color:#7dff9b;flex-wrap:wrap}
+/* out of order call-out */
+.ooo{max-width:460px;margin:0 auto 18px}
+.ooo .scr{background:radial-gradient(ellipse at center,#16301b 0,#050d07 70%);border:4px solid #000;box-shadow:7px 7px 0 #000;padding:58px 10px 26px;text-align:center;position:relative;overflow:hidden}
+.ooo .go{font-size:clamp(22px,7vw,34px);color:#ff4d4d;text-shadow:0 0 14px rgba(255,77,77,.7);line-height:1.2}
+.ooo .ps{display:flex;justify-content:center;gap:22px;margin-top:14px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7dff9b;flex-wrap:wrap}
 .ooo .crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ooo .sign{position:absolute;top:6px;left:50%;transform:translateX(-50%) rotate(-4deg);background:#fffbe6;color:#222;font:700 italic 19px/1.1 'Barlow Condensed',sans-serif;padding:9px 14px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
-.rail{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px;border:2px dashed var(--sun);border-radius:6px;background:rgba(255,169,77,.06)}
+.ooo .sign{position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(-4deg);background:#fffbe6;color:#222;font:700 italic 19px/1.1 'Barlow Condensed',sans-serif;padding:9px 14px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
+.rail{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px;border:3px solid #000;background:linear-gradient(135deg,#ff9a4d,#ff3f8e);box-shadow:5px 5px 0 #000}
 .rail svg{flex:none;width:64px;height:76px}
-.rail p{margin:0!important}
+.rail p{margin:0!important;color:#1a0526;font-weight:600}
 
-/* luck meter */
+/* luck */
 .tilt{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.tilt li{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font:600 15px/1 Barlow,sans-serif}
-.tilt .bar{position:relative;height:22px;background:#130d29;border-radius:2px}
+.tilt li{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tilt .bar{position:relative;height:22px;background:#0e0620}
 .tilt .bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#5a4f86}
-.tilt .bar b{position:absolute;top:3px;bottom:3px;border-radius:2px}
+.tilt .bar b{position:absolute;top:3px;bottom:3px}
 .tilt .bar span{position:absolute;top:3px;font:400 18px/1 VT323,monospace;color:#fff}
 .strk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.strk span{font-size:14px;padding:8px 9px;background:#130d29;border:1px solid #3a2f66;border-radius:3px}
+.strk span{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 9px;background:#000;border:2px solid #000}
 .strk .W{color:#6bff7a}.strk .L{color:#ff6b6b}
 
-/* continue */
-.cont{text-align:center;background:#000;border:4px solid #26214a;border-radius:16px;padding:26px 12px;position:relative;overflow:hidden}
-.cont::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);pointer-events:none}
+/* continue call-out */
+.cont{text-align:center;background:#000;border:4px solid #000;box-shadow:7px 7px 0 #ff3f8e;padding:26px 12px;position:relative}
 .cont .q{font-size:clamp(22px,7vw,40px);color:#fff;line-height:1.2}
 .cont .d{font:400 clamp(120px,34vw,200px)/1 VT323,monospace;color:var(--sun);text-shadow:0 0 26px rgba(255,169,77,.6)}
-.cont .ins{font-size:14px;color:var(--i-cool)}
+.cont .ins{font-size:10px;color:var(--i-cool)}
 .blink{animation:blink 1.1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
-.roster{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;text-align:left;position:relative;z-index:2}
-.roster li{display:flex;gap:10px;align-items:center;background:#0d0a1d;border:1px solid #2f2457;border-radius:4px;padding:8px 10px}
-.roster img{width:34px;height:34px;image-rendering:pixelated;flex:none;border:2px solid #fff}
-.roster b{display:block;font:700 16px/1.2 Barlow,sans-serif}
-.roster small{display:block;font-size:13px;line-height:1.5;margin-top:3px}
-.roster .in small{color:var(--lime)}.roster .cn small{color:var(--sun)}.roster .go small{color:#ff6b6b}.roster .go{opacity:.65}
-@media (prefers-reduced-motion:reduce){.blink,.well i.fl{animation:none}}
+.roster{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;text-align:left}
+.roster li{display:flex;gap:10px;align-items:center;background:#1c0f38;border:2px solid #000;padding:6px 10px 6px 6px}
+.roster img{width:40px;height:40px;object-fit:cover;flex:none;border:2px solid #000}
+.roster b{display:block;font:700 17px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.roster small{display:block;font:700 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.roster .in small{color:var(--lime)}.roster .cn small{color:var(--sun)}.roster .go small{color:#ff6b6b}.roster .go{opacity:.6}
+.coverlines{list-style:none;padding:0;margin:20px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.coverlines{grid-template-columns:1fr}}
+.coverlines li{font:400 19px/1.1 Anton,sans-serif;text-transform:uppercase;color:#fff;background:#000;border:3px solid #000;box-shadow:5px 5px 0 #ff3f8e;padding:10px 12px;transform:skewX(-5deg)}
+.coverlines b{color:var(--sun);font-weight:400}
+@media (prefers-reduced-motion:reduce){.blink,.cells i.gap,.ln.clr .cells i{animation:none}}
 </style>
 <script src="assets/data.js"></script><script src="assets/issues.js"></script><script src="assets/common.js"></script>
 <script>window.WEEK={id:'2026-wk13',wk:13,last:[],games:[]};</script>
 <script src="assets/review.js"></script>
 </head><body>
 <div class="ix">
-
 <section class="cover" id="cover">
   <div class="panels">
     <div class="pn"><img src="issues/img/2026-wk13/gta-schwanz.jpg" alt=""><div class="tag">Schwanz<small>Nine straight</small></div></div>
@@ -245,237 +238,71 @@
     <div class="pn"><img src="issues/img/2026-wk13/gta-frenches.jpg" alt=""><div class="tag">Frenches<small>Locked in</small></div></div>
   </div>
 </section>
-
 <div class="ix-in">
   <ul class="coverlines">
     <li><b>Ricer</b> clinches the Right by losing by 53</li>
-    <li><b>Double Dragon:</b> ten straight vs. nine straight</li>
-    <li><b>Golden Tee:</b> Rusty's nine holes</li>
-    <li><b>Out of Order:</b> two old Packers, one cabinet</li>
+    <li><b>Abeln vs. Schwanz:</b> ten straight vs. nine straight</li>
+    <li><b>Rusty's nine holes</b> against Tom</li>
+    <li><b>Two old Packers,</b> one broken cabinet</li>
   </ul>
-
   <div class="ix-nav" data-live="nav"></div>
 
-  <section id="news" class="news">
-    <header class="hd"><div class="k px">Week 12</div><h2>The Short Version</h2></header>
-    <p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p>
-    <p>Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.</p>
-    <p>On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out. All that's left is the bye, and Schwanz plays at Giff's in Week 14.</p>
-    <p>On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.</p>
-    <p>Rusty scored 148.4, missed the $20 by 1.1, and took the lead for the season's points, 1,605.9 to Schwanz's 1,600.8.</p>
-    <p style="margin:0">Schwanz has won nine straight. Abeln has lost ten. They play each other Sunday.</p>
-  </section>
-
-  <section id="featured">
-    <header class="hd"><div class="k px">Game of the Week</div><h2>Ten Straight vs. Nine Straight</h2><p class="by">Abeln vs. Schwanz · On the Left</p></header>
-    <div class="game c-dd">
-      <div class="cab"><div class="mq"><b class="px p8">Double Dragon</b></div><div class="bz"><div class="scr">
-        <div class="duel"><div><img src="issues/img/2026-wk13/px-abeln.png" alt=""><div class="nm px">Abeln</div><div class="rc">1-11</div><div class="st px">L10</div></div><div class="vs px">vs</div><div><img src="issues/img/2026-wk13/px-schwanz.png" alt=""><div class="nm px">Schwanz</div><div class="rc">10-2</div><div class="st px">W9</div></div></div>
-        <div class="ser">Schwanz leads 27-24 all-time<br>On the Left</div></div></div>
-        <div class="cp"><span class="stick"></span><span class="p1 px">1P · 2P</span><span class="btns"><i></i><i></i></span></div><div class="door"><span class="px">25¢</span><span class="px">25¢</span></div></div>
-      <p>Roommates on Broom Street, same side of the screen for years. Sunday is the last level, the one where the two brothers have to turn on each other, and one streak dies.</p>
-      <p>Schwanz has won nine straight. A tenth ties his own best, from 2011 into 2012. Abeln has lost ten straight. An eleventh ties the league record, which belongs to Giff and Chad, both of whom recovered nicely.</p>
-      <p>Last week Josh Allen, Abeln's $40 keeper, scored 3.5. Jahmyr Gibbs, Schwanz's $30 keeper, scored 50.2. They last met in Week 8, Schwanz 112.2 to 80.0, and before that in the 2025 semifinal, Schwanz again. A win keeps the Left's bye in Schwanz's own hands.</p>
-      <span class="pk px">Pick: Schwanz</span>
-    </div>
-
-  </section>
-
-  <section id="scores">
-    <header class="hd"><div class="k px">Token run</div><h2>Week 12 Box Scores</h2></header>
-    <div class="runs">
-      <div class="crt"><div class="sb"><div><div class="p px">1P</div><div class="n px">Ferries</div><div class="s">111.0</div></div><div class="w"><div class="p px">2P</div><div class="n px">Schwanz</div><div class="s">140.5</div></div></div>
-        <p class="r">Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.</p>
-        <div class="pk px">Pick: Schwanz <b>Hit</b></div></div>
-      <div class="crt"><div class="sb"><div><div class="p px">1P</div><div class="n px">Giff</div><div class="s">100.7</div></div><div class="w"><div class="p px">2P</div><div class="n px">Rusty</div><div class="s">148.4</div></div></div>
-        <p class="r">Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty missed the $20 by 1.1 and took the lead for the season's points.</p>
-        <div class="pk px">Pick: Rusty <b>Hit</b></div></div>
-      <div class="crt"><div class="sb"><div class="w"><div class="p px">1P</div><div class="n px">Tom</div><div class="s">149.5</div></div><div><div class="p px">2P</div><div class="n px">Ricer</div><div class="s">96.3</div></div></div>
-        <p class="r">DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Ricer lost by 53.2 and clinched the Right anyway.</p>
-        <div class="pk px">Pick: Ricer <i>Miss</i></div></div>
-      <div class="crt"><div class="sb"><div class="w"><div class="p px">1P</div><div class="n px">Frenches</div><div class="s">131.9</div></div><div><div class="p px">2P</div><div class="n px">Abeln</div><div class="s">87.3</div></div></div>
-        <p class="r">D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.</p>
-        <div class="pk px">Pick: Frenches <b>Hit</b></div></div>
-      <div class="crt"><div class="sb"><div class="w"><div class="p px">1P</div><div class="n px">Craig</div><div class="s">132.5</div></div><div><div class="p px">2P</div><div class="n px">Chad</div><div class="s">74.7</div></div></div>
-        <p class="r">Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.</p>
-        <div class="pk px">Pick: Chad <i>Miss</i></div></div>
-    </div>
-    <p class="fine" style="margin-top:12px">The picks went 3-2 in Week 12 and are 32-18 on the season.</p>
-  </section>
-
-  <section id="board">
-    <header class="hd"><div class="k px">Enter your initials</div><h2>High Scores</h2><p class="by">Standings through Week 12</p></header>
-    <div class="boards">
-      <div class="hs px"><h3>High Scores</h3><h4>On the Right</h4><ol>
-        <li class="hdr"><span>Rk</span><span>Name</span><span class="wl">W-L</span><span class="pf">Pts</span></li>
-        <li><span>1st</span><span>Ricer</span><span class="wl">9-3</span><span class="pf">1489.6</span></li>
-        <li><span>2nd</span><span>Ferries</span><span class="wl">7-5</span><span class="pf">1526.0</span></li>
-        <li class="cut"><span>3rd</span><span>Chad</span><span class="wl">5-7</span><span class="pf">1312.4</span></li>
-        <li><span>4th</span><span>Rusty</span><span class="wl">5-7</span><span class="pf">1605.9</span></li>
-        <li><span>5th</span><span>Tom</span><span class="wl">5-7</span><span class="pf">1479.8</span></li>
-      </ol></div>
-      <div class="hs px"><h3>High Scores</h3><h4>On the Left</h4><ol>
-        <li class="hdr"><span>Rk</span><span>Name</span><span class="wl">W-L</span><span class="pf">Pts</span></li>
-        <li><span>1st</span><span>Schwanz</span><span class="wl">10-2</span><span class="pf">1600.8</span></li>
-        <li><span>2nd</span><span>Giff</span><span class="wl">9-3</span><span class="pf">1368.7</span></li>
-        <li class="cut"><span>3rd</span><span>Frenches</span><span class="wl">6-6</span><span class="pf">1534.5</span></li>
-        <li><span>4th</span><span>Craig</span><span class="wl">3-9</span><span class="pf">1338.5</span></li>
-        <li><span>5th</span><span>Abeln</span><span class="wl">1-11</span><span class="pf">1188.9</span></li>
-      </ol></div>
-    </div>
-    <p class="fine" style="margin-top:10px">The dashed line is the playoff cut. Rusty has the most points in the league and sits fourth on the Right.</p>
-  </section>
-
-  <section id="tetris">
-    <header class="hd"><div class="k px">Level 13</div><h2>The Playoff Picture</h2><p class="by">Four lines cleared, two holes left</p></header>
+  <section id="news"><header class="band s1"><div class="kk lbl">Week 12</div><h2 class="gt">The Short Version</h2></header><div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p><p>Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.</p><p>On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out. All that's left is the bye, and Schwanz plays at Giff's in Week 14.</p><p>On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.</p><p>Rusty scored 148.4, missed the $20 by 1.1, and took the lead for the season's points, 1,605.9 to Schwanz's 1,600.8.</p><p style="margin:0">Schwanz has won nine straight. Abeln has lost ten. They play each other Sunday.</p></div></section>
+  <section id="featured"><header class="band s2"><div class="kk lbl">Game of the Week</div><h2 class="gt">Ten Straight vs. Nine Straight</h2><p class=sub>Abeln vs. Schwanz · On the Left</p></header><article class="mtch feat">
+  <div class="hdr"><div class="a"><img src="issues/img/2026-wk13/gta-abeln.jpg" alt=""></div><div class="b"><img src="issues/img/2026-wk13/gta-schwanz.jpg" alt=""></div>
+    <div class="ta gt">Abeln<small>1-11 · L10</small></div><div class="vs gt">vs</div><div class="tb gt">Schwanz<small>10-2 · W9</small></div></div>
+  <div class="bd"><div class="chip" style="--c:#ff3f8e"><b class="p8">Double Dragon</b><span>Same side, until the last level</span></div><p class="meta">On the Left · Schwanz leads the series 27-24</p><p>Roommates on Broom Street, same side of the screen for years. Sunday is the last level, the one where the two brothers have to turn on each other, and one streak dies.</p><p>Schwanz has won nine straight. A tenth ties his own best, from 2011 into 2012. Abeln has lost ten straight. An eleventh ties the league record, which belongs to Giff and Chad, both of whom recovered nicely.</p><p>Last week Josh Allen, Abeln's $40 keeper, scored 3.5. Jahmyr Gibbs, Schwanz's $30 keeper, scored 50.2. They last met in Week 8, Schwanz 112.2 to 80.0, and before that in the 2025 semifinal, Schwanz again. A win keeps the Left's bye in Schwanz's own hands.</p><span class="pick">Pick: Schwanz</span></div>
+</article></section>
+  <section id="scores"><header class="band s3"><div class="kk lbl">Week 12</div><h2 class="gt">Box Scores</h2><p class=sub>Pick record: 3-2 last week, 32-18 on the season</p></header><div class="bxs"><div class="bx"><div class="duo"><div class="side l"><img src="issues/img/2026-wk13/sq-derek.jpg" alt=""><span class="nm">Ferries</span><span class="p1 p8">1P</span><span class="sc gt">111.0</span></div><div class="side w"><img src="issues/img/2026-wk13/sq-schwanz.jpg" alt=""><span class="nm">Schwanz</span><span class="p1 p8">2P</span><span class="sc gt">140.5</span></div></div><div class="tx"><p>Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.</p><div class="pk">Pick: Schwanz <b>Hit</b></div></div></div><div class="bx"><div class="duo"><div class="side l"><img src="issues/img/2026-wk13/sq-giff.jpg" alt=""><span class="nm">Giff</span><span class="p1 p8">1P</span><span class="sc gt">100.7</span></div><div class="side w"><img src="issues/img/2026-wk13/sq-rusty.jpg" alt=""><span class="nm">Rusty</span><span class="p1 p8">2P</span><span class="sc gt">148.4</span></div></div><div class="tx"><p>Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty missed the $20 by 1.1 and took the lead for the season's points.</p><div class="pk">Pick: Rusty <b>Hit</b></div></div></div><div class="bx"><div class="duo"><div class="side w"><img src="issues/img/2026-wk13/sq-tom.jpg" alt=""><span class="nm">Tom</span><span class="p1 p8">1P</span><span class="sc gt">149.5</span></div><div class="side l"><img src="issues/img/2026-wk13/sq-ricer.jpg" alt=""><span class="nm">Ricer</span><span class="p1 p8">2P</span><span class="sc gt">96.3</span></div></div><div class="tx"><p>DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Ricer lost by 53.2 and clinched the Right anyway.</p><div class="pk">Pick: Ricer <i>Miss</i></div></div></div><div class="bx"><div class="duo"><div class="side w"><img src="issues/img/2026-wk13/sq-frenches.jpg" alt=""><span class="nm">Frenches</span><span class="p1 p8">1P</span><span class="sc gt">131.9</span></div><div class="side l"><img src="issues/img/2026-wk13/sq-abeln.jpg" alt=""><span class="nm">Abeln</span><span class="p1 p8">2P</span><span class="sc gt">87.3</span></div></div><div class="tx"><p>D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.</p><div class="pk">Pick: Frenches <b>Hit</b></div></div></div><div class="bx"><div class="duo"><div class="side w"><img src="issues/img/2026-wk13/sq-craig.jpg" alt=""><span class="nm">Craig</span><span class="p1 p8">1P</span><span class="sc gt">132.5</span></div><div class="side l"><img src="issues/img/2026-wk13/sq-chad.jpg" alt=""><span class="nm">Chad</span><span class="p1 p8">2P</span><span class="sc gt">74.7</span></div></div><div class="tx"><p>Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.</p><div class="pk">Pick: Chad <i>Miss</i></div></div></div></div></section>
+  <section id="board"><header class="band s4"><div class="kk lbl">Through Week 12</div><h2 class="gt">The Standings</h2></header><div class="divs2"><div class="pane stand"><h3 class="gt">On the Right</h3><div class="row "><span class="rk">1</span><img src="issues/img/2026-wk13/sq-ricer.jpg" alt=""><span class="n">Ricer</span><span class="wl">9-3</span><span class="pf">1489.6</span></div><div class="row "><span class="rk">2</span><img src="issues/img/2026-wk13/sq-derek.jpg" alt=""><span class="n">Ferries</span><span class="wl">7-5</span><span class="pf">1526.0</span></div><div class="row cut"><span class="rk">3</span><img src="issues/img/2026-wk13/sq-chad.jpg" alt=""><span class="n">Chad</span><span class="wl">5-7</span><span class="pf">1312.4</span></div><div class="row "><span class="rk">4</span><img src="issues/img/2026-wk13/sq-rusty.jpg" alt=""><span class="n">Rusty</span><span class="wl">5-7</span><span class="pf">1605.9</span></div><div class="row "><span class="rk">5</span><img src="issues/img/2026-wk13/sq-tom.jpg" alt=""><span class="n">Tom</span><span class="wl">5-7</span><span class="pf">1479.8</span></div></div><div class="pane stand"><h3 class="gt">On the Left</h3><div class="row "><span class="rk">1</span><img src="issues/img/2026-wk13/sq-schwanz.jpg" alt=""><span class="n">Schwanz</span><span class="wl">10-2</span><span class="pf">1600.8</span></div><div class="row "><span class="rk">2</span><img src="issues/img/2026-wk13/sq-giff.jpg" alt=""><span class="n">Giff</span><span class="wl">9-3</span><span class="pf">1368.7</span></div><div class="row cut"><span class="rk">3</span><img src="issues/img/2026-wk13/sq-frenches.jpg" alt=""><span class="n">Frenches</span><span class="wl">6-6</span><span class="pf">1534.5</span></div><div class="row "><span class="rk">4</span><img src="issues/img/2026-wk13/sq-craig.jpg" alt=""><span class="n">Craig</span><span class="wl">3-9</span><span class="pf">1338.5</span></div><div class="row "><span class="rk">5</span><img src="issues/img/2026-wk13/sq-abeln.jpg" alt=""><span class="n">Abeln</span><span class="wl">1-11</span><span class="pf">1188.9</span></div></div></div><p class="fine" style="margin-top:12px">The dashed line is the playoff cut. Points on the right. Rusty has the most in the league and sits fourth on the Right.</p></section>
+  <section id="tetris"><header class="band s2"><div class="kk lbl">Two weeks left</div><h2 class="gt">The Playoff Picture</h2></header><div class="pane"><div class="chip" style="--c:#8f86c4"><b class="p8">Tetris</b><span>Four lines cleared, two holes left</span></div>
     <div class="tet2">
       <div class="stack" id="stack"></div>
       <div class="queue">
-        <div class="t px p8">Next</div>
-        <div class="pc"><div class="sh"><b></b><i></i><b></b><i></i><i></i><i></i></div><span class="px">Chad</span></div>
-        <div class="pc"><div class="sh"><i></i><i></i><b></b><i></i><i></i><b></b></div><span class="px">Rusty</span></div>
-        <div class="pc"><div class="sh"><i></i><b></b><b></b><i></i><i></i><i></i></div><span class="px">Tom</span></div>
+        <div class="t p8">Next</div>
+        <div class="pc"><div class="sh"><b></b><i></i><b></b><i></i><i></i><i></i></div><span>Chad</span></div>
+        <div class="pc"><div class="sh"><i></i><i></i><b></b><i></i><i></i><b></b></div><span>Rusty</span></div>
+        <div class="pc"><div class="sh"><i></i><b></b><b></b><i></i><i></i><i></i></div><span>Tom</span></div>
         <small>Three pieces, one hole. Tom and Rusty play each other Sunday.</small>
       </div>
     </div>
-    <p class="go2 px p8">Game over: Craig · Abeln</p>
+    <p class="go2 p8">Game over: Craig · Abeln</p>
     <p class="fine" style="margin-top:12px">The Left's bye is decided at Giff's in Week 14. If Schwanz beats Abeln first, Giff can only take it by beating Schwanz and outscoring him by more than 232 points over the two weeks. The Frenches are locked into third on the Left.</p>
-  </section>
-
-  <section id="tickets">
-    <header class="hd"><div class="k px">Prize counter</div><h2>The $20</h2></header>
-    <p>Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.</p>
-    <p>Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.</p>
-    <div class="tix">
-      <div class="tk">Wk 1 Craig<small>166.2</small></div><div class="tk">Wk 2 Ferries<small>164.0</small></div><div class="tk">Wk 3 Frenches<small>158.2</small></div><div class="tk">Wk 4 Schwanz<small>182.6</small></div>
-      <div class="tk">Wk 5 Ricer<small>156.9</small></div><div class="tk">Wk 6 Schwanz<small>141.5</small></div><div class="tk">Wk 7 Ferries<small>141.7</small></div><div class="tk">Wk 8 Frenches<small>133.6</small></div>
-      <div class="tk">Wk 9 Ricer<small>157.8</small></div><div class="tk">Wk 10 Rusty<small>174.5</small></div><div class="tk">Wk 11 Schwanz<small>153.5</small></div><div class="tk new">Wk 12 Tom<small>149.5</small></div>
-    </div>
-    <h3 class="px" style="font-size:16px;color:#ff6b6b;margin:26px 0 8px">Low score</h3>
-    <p>Chad again. Three weeks, 1.7 points apart. That's not a slump, that's a setting. Pac-Man eats the dots, and three weeks running Chad has been the dots. Chad and Abeln are tied with four low scores each.</p>
-    <div class="lows"><div><b>75.2</b><span class="px">Wk 10</span></div><div><b>76.4</b><span class="px">Wk 11</span></div><div><b>74.7</b><span class="px">Wk 12</span></div></div>
-  </section>
-
-  <section id="floor">
-    <header class="hd"><div class="k px">Week 13</div><h2>The Rest of the Floor</h2><p class="by">Golden Tee below · Tecmo Bowl next week</p></header>
-
-    <div class="game c-jam">
-      <div class="cab"><div class="mq"><b class="px p8">NBA Jam</b></div><div class="bz"><div class="scr">
-        <div class="duel"><div><img src="issues/img/2026-wk13/px-derek.png" alt=""><div class="nm px">Ferries</div><div class="rc">7-5</div></div><div class="vs px">at</div><div><img src="issues/img/2026-wk13/px-chad.png" alt=""><div class="nm px">Chad</div><div class="rc">5-7</div></div></div>
-        <div class="ser">Chad leads 39-27-2 all-time<br>On the Right</div></div></div>
-        <div class="cp"><span class="stick"></span><span class="p1 px">1P · 2P</span><span class="btns"><i></i><i></i></span></div><div class="door"><span class="px">25¢</span><span class="px">25¢</span></div></div>
-      <figure><img src="issues/img/2026-wk13/jam-1997.jpg" alt="Outdoor pickup basketball, 1997"><figcaption>Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.</figcaption></figure>
-      <p>One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.</p>
-      <p>Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said "he's heating up" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.</p>
-      <span class="pk px">Pick: Ferries</span>
-    </div>
-
-    <div class="game c-mk">
-      <div class="cab"><div class="mq"><b class="px p8">Mortal Kombat</b></div><div class="bz"><div class="scr">
-        <div class="duel"><div><img src="issues/img/2026-wk13/px-giff.png" alt=""><div class="nm px">Giff</div><div class="rc">9-3</div></div><div class="vs px">vs</div><div><img src="issues/img/2026-wk13/px-craig.png" alt=""><div class="nm px">Craig</div><div class="rc">3-9</div></div></div>
-        <div class="ser">Giff leads 21-16 all-time<br>On the Left</div></div></div>
-        <div class="cp"><span class="stick"></span><span class="p1 px">1P · 2P</span><span class="btns"><i></i><i></i></span></div><div class="door"><span class="px">25¢</span><span class="px">25¢</span></div></div>
-      <figure><img src="issues/img/2026-wk13/kombat-2002.jpg" alt="Two players with controllers, 2002"><figcaption>Giff and Chewy, 2002.</figcaption></figure>
-      <p>Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.</p>
-      <p>Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually, even for Giff. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3.</p>
-      <span class="pk px">Pick: Craig. Finish him.</span>
-    </div>
-
-    <div class="game c-contra">
-      <div class="cab"><div class="mq"><b class="px p8">Contra</b></div><div class="bz"><div class="scr">
-        <div class="duel"><div><img src="issues/img/2026-wk13/px-ricer.png" alt=""><div class="nm px">Ricer</div><div class="rc">9-3</div></div><div class="vs px">vs</div><div><img src="issues/img/2026-wk13/px-frenches.png" alt=""><div class="nm px">Frenches</div><div class="rc">6-6</div></div></div>
-        <div class="ser">Ricer leads 17-6 all-time<br>Lives: plenty</div></div></div>
-        <div class="cp"><span class="stick"></span><span class="p1 px">1P · 2P</span><span class="btns"><i></i><i></i></span></div><div class="door"><span class="px">25¢</span><span class="px">25¢</span></div></div>
-      <p>The one game on the floor with nothing on it. Ricer has the Right and the bye. The Frenches are locked into third on the Left.</p>
-      <p>Ricer clinched with a 53-point loss. Somebody gave that man thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025.</p>
-      <span class="pk px">Pick: Ricer</span>
-    </div>
-
-    <div class="game c-tecmo">
-      <div class="cab"><div class="mq"><b class="px p8">Tecmo Bowl</b></div><div class="bz"><div class="scr">
-        <div class="duel"><div><img src="issues/img/2026-wk13/px-schwanz.png" alt=""><div class="nm px">Schwanz</div><div class="rc">10-2</div></div><div class="vs px">at</div><div><img src="issues/img/2026-wk13/px-giff.png" alt=""><div class="nm px">Giff</div><div class="rc">9-3</div></div></div>
-        <div class="ser">Next week · Week 14<br>The Left and the bye</div></div></div>
-        <div class="cp"><span class="stick"></span><span class="p1 px">1P · 2P</span><span class="btns"><i></i><i></i></span></div><div class="door"><span class="px">Next week</span></div></div>
-      <p>Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.</p>
-      <p>Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo.</p>
-    </div>
-  </section>
-
-  <section id="tee">
-    <header class="hd"><div class="k px">Back of the bar</div><h2>Golden Tee</h2><p class="by">Rusty's game · vs. Tom · On the Right · match play</p></header>
-    <div class="tee">
-      <div class="top"><b class="px">Rusty vs. Tom</b><span class="px">Both 5-7 · one spot left</span></div>
-      <figure><img src="issues/img/2026-wk13/tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
+  </div></section>
+  <section id="tickets"><header class="band s1"><div class="kk lbl">The weekly $20</div><h2 class="gt">Tom Cashes In</h2></header><div class="pane"><p>Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.</p><p>Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.</p><div class="tix"><div class="tk">Wk 1 Craig<small>166.2</small></div><div class="tk">Wk 2 Ferries<small>164.0</small></div><div class="tk">Wk 3 Frenches<small>158.2</small></div><div class="tk">Wk 4 Schwanz<small>182.6</small></div><div class="tk">Wk 5 Ricer<small>156.9</small></div><div class="tk">Wk 6 Schwanz<small>141.5</small></div><div class="tk">Wk 7 Ferries<small>141.7</small></div><div class="tk">Wk 8 Frenches<small>133.6</small></div><div class="tk">Wk 9 Ricer<small>157.8</small></div><div class="tk">Wk 10 Rusty<small>174.5</small></div><div class="tk">Wk 11 Schwanz<small>153.5</small></div><div class="tk new">Wk 12 Tom<small>149.5</small></div></div></div><div class="pane"><div class="chip" style="--c:#ffe14d"><b class="p8">Pac-Man</b><span>Low score</span></div><p>Chad again. Three weeks, 1.7 points apart. That's not a slump, that's a setting. Pac-Man eats the dots, and three weeks running Chad has been the dots. Chad and Abeln are tied with four low scores each.</p><div class="lows"><div><b class="gt">75.2</b><span>Wk 10</span></div><div><b class="gt">76.4</b><span>Wk 11</span></div><div><b class="gt">74.7</b><span>Wk 12</span></div></div></div></section>
+  <section id="floor"><header class="band s3"><div class="kk lbl">Week 13</div><h2 class="gt">The Rest of the Week</h2><p class=sub>Golden Tee below · Tecmo Bowl next week</p></header><article class="mtch">
+  <div class="hdr"><div class="a"><img src="issues/img/2026-wk13/gta-derek.jpg" alt=""></div><div class="b"><img src="issues/img/2026-wk13/gta-chad.jpg" alt=""></div>
+    <div class="ta gt">Ferries<small>7-5</small></div><div class="vs gt">at</div><div class="tb gt">Chad<small>5-7</small></div></div>
+  <div class="bd"><div class="chip" style="--c:#ff7a1a"><b class="p8">NBA Jam</b><span>He's heating up</span></div><p class="meta">On the Right · Chad leads the series 39-27-2</p><figure><img src="issues/img/2026-wk13/duo-jam-1997.jpg" alt=""><figcaption>Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.</figcaption></figure><p>One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.</p><p>Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said "he's heating up" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.</p><span class="pick">Pick: Ferries</span></div>
+</article><article class="mtch">
+  <div class="hdr"><div class="a"><img src="issues/img/2026-wk13/gta-giff.jpg" alt=""></div><div class="b"><img src="issues/img/2026-wk13/gta-craig.jpg" alt=""></div>
+    <div class="ta gt">Giff<small>9-3</small></div><div class="vs gt">vs</div><div class="tb gt">Craig<small>3-9</small></div></div>
+  <div class="bd"><div class="chip" style="--c:#e8312b"><b class="p8">Mortal Kombat</b><span>Finish him</span></div><p class="meta">On the Left · Giff leads the series 21-16</p><figure><img src="issues/img/2026-wk13/duo-kombat-2002.jpg" alt=""><figcaption>Giff and Chewy, 2002.</figcaption></figure><p>Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.</p><p>Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually, even for Giff. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3.</p><span class="pick">Pick: Craig</span></div>
+</article><article class="mtch">
+  <div class="hdr"><div class="a"><img src="issues/img/2026-wk13/gta-ricer.jpg" alt=""></div><div class="b"><img src="issues/img/2026-wk13/gta-frenches.jpg" alt=""></div>
+    <div class="ta gt">Ricer<small>9-3</small></div><div class="vs gt">vs</div><div class="tb gt">Frenches<small>6-6</small></div></div>
+  <div class="bd"><div class="chip" style="--c:#2fc4e0"><b class="p8">Contra</b><span>Thirty lives</span></div><p class="meta">Nothing on the line · Ricer leads the series 17-6</p><p>The one game on the board with nothing on it. Ricer has the Right and the bye. The Frenches are locked into third on the Left.</p><p>Ricer clinched with a 53-point loss. Somebody gave that man thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025.</p><span class="pick">Pick: Ricer</span></div>
+</article><article class="mtch">
+  <div class="hdr"><div class="a"><img src="issues/img/2026-wk13/gta-schwanz.jpg" alt=""></div><div class="b"><img src="issues/img/2026-wk13/gta-giff.jpg" alt=""></div>
+    <div class="ta gt">Schwanz<small>10-2</small></div><div class="vs gt">at</div><div class="tb gt">Giff<small>9-3</small></div></div>
+  <div class="bd"><div class="chip" style="--c:#3a7bff"><b class="p8">Tecmo Bowl</b><span>Next week</span></div><p class="meta">Next week · Week 14 · the Left and the bye</p><p>Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.</p><p>Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo.</p></div>
+</article></section>
+  <section id="tee"><header class="band s5"><div class="kk lbl">Rusty's game</div><h2 class="gt">Rusty vs. Tom</h2><p class=sub>On the Right · both 5-7 · one spot left</p></header><div class="tee"><div class="chip" style="--c:#3cff7a"><b class="p8">Golden Tee</b><span>Match play, nine holes</span></div>
+      <figure><img src="issues/img/2026-wk13/duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
       <div class="holes" id="holes"></div>
-      <div class="final"><b class="px">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><div class="pk px">Pick: Rusty</div></div>
-    </div>
-  </section>
-
-  <section id="corner">
-    <header class="hd"><div class="k px">Back corner</div><h2>Out of Order</h2></header>
-    <div class="ooo">
-      <div class="mq"><b class="px p8">Two Player</b></div>
-      <div class="bz"><div class="scr">
-        <div class="sign">Broken. Do not insert coins.</div>
-        <div class="go px p8">Game Over</div>
-        <div class="ps px"><span>1P Rodgers</span><span>2P McCarthy</span></div>
-        <svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg>
-      </div></div>
-    </div>
-    <p>On Tuesday, Nov. 24, the Steelers benched Aaron Rodgers for Mason Rudolph, and Rodgers says he heard it from his tight end. On Wednesday he went on Pat McAfee's show and said Mike McCarthy came late to a quarterback meeting and fell asleep in it, and that McCarthy broke a halftime huddle against the Eagles with "1-2-3 Packers."</p>
-    <p>McCarthy said Rodgers had issued an ultimatum. About an hour after the show, the Steelers released him. "That ship has sailed," Rodgers said. Two days later, Rudolph and the Steelers beat Denver 27-5.</p>
-    <p>Thirteen years together in Green Bay, and they couldn't share one machine for a full season in Pittsburgh. Player 1 says Player 2 was asleep at the stick. Player 2 says Player 1 kept grabbing both joysticks. Rodgers spent eighteen seasons telling Green Bay what was wrong with Green Bay. Pittsburgh got the abridged edition. The last time these two split up, in 2018, McCarthy was the one carrying a box to the car. This time it's Rodgers, and he's doing it on live TV.</p>
-    <p>Chad started Bo Nix against that Pittsburgh defense on Friday and got 1.4. Nobody's talking about that one.</p>
-    <div class="rail">
-      <svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#e0b85a" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg>
-      <p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p>
-    </div>
-  </section>
-
-  <section id="luck">
-    <header class="hd"><div class="k px">Tilt</div><h2>The Luck Meter</h2></header>
-    <p>"Against the league" is the record each owner would have if he played all nine others every week. The meter is the gap between that and the real record.</p>
-    <p>Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.</p>
-    <ul class="tilt" id="tilt"></ul>
-    <div class="strk px" id="strk"></div>
-  </section>
-
-  <section id="continue">
-    <div class="cont">
-      <div class="q px p8">Continue?</div>
-      <div class="d" id="cd">9</div>
-      <div class="ins px blink">Insert coin</div>
-      <ul class="roster">
-        <li class="in"><img src="issues/img/2026-wk13/px-ricer.png" alt=""><div><b>Ricer</b><small class="px">Division · bye</small></div></li>
-        <li class="in"><img src="issues/img/2026-wk13/px-schwanz.png" alt=""><div><b>Schwanz</b><small class="px">In · bye on the line</small></div></li>
-        <li class="in"><img src="issues/img/2026-wk13/px-giff.png" alt=""><div><b>Giff</b><small class="px">In · bye on the line</small></div></li>
-        <li class="in"><img src="issues/img/2026-wk13/px-frenches.png" alt=""><div><b>Frenches</b><small class="px">In · third on the Left</small></div></li>
-        <li class="cn"><img src="issues/img/2026-wk13/px-derek.png" alt=""><div><b>Ferries</b><small class="px">One win</small></div></li>
-        <li class="cn"><img src="issues/img/2026-wk13/px-chad.png" alt=""><div><b>Chad</b><small class="px">One spot, three players</small></div></li>
-        <li class="cn"><img src="issues/img/2026-wk13/px-rusty.png" alt=""><div><b>Rusty</b><small class="px">One spot, three players</small></div></li>
-        <li class="cn"><img src="issues/img/2026-wk13/px-tom.png" alt=""><div><b>Tom</b><small class="px">One spot, three players</small></div></li>
-        <li class="go"><img src="issues/img/2026-wk13/px-craig.png" alt=""><div><b>Craig</b><small class="px">Game over · spoiler</small></div></li>
-        <li class="go"><img src="issues/img/2026-wk13/px-abeln.png" alt=""><div><b>Abeln</b><small class="px">Game over · one from the record</small></div></li>
-      </ul>
-    </div>
-  </section>
-
+      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><div style="margin-top:14px"><span class="pick" style="background:#3cff7a">Pick: Rusty</span></div></div>
+    </div></section>
+  <section id="corner"><header class="band s4"><div class="kk lbl">Back corner</div><h2 class="gt">Out of Order</h2><p class=sub>Two old Packers</p></header><div class="pane"><div class="ooo"><div class="scr"><div class="sign">Broken. Do not insert coins.</div><div class="go p8">Game Over</div><div class="ps"><span>1P Rodgers</span><span>2P McCarthy</span></div><svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div></div><p>On Tuesday, Nov. 24, the Steelers benched Aaron Rodgers for Mason Rudolph, and Rodgers says he heard it from his tight end. On Wednesday he went on Pat McAfee's show and said Mike McCarthy came late to a quarterback meeting and fell asleep in it, and that McCarthy broke a halftime huddle against the Eagles with "1-2-3 Packers."</p><p>McCarthy said Rodgers had issued an ultimatum. About an hour after the show, the Steelers released him. "That ship has sailed," Rodgers said. Two days later, Rudolph and the Steelers beat Denver 27-5.</p><p>Thirteen years together in Green Bay, and they couldn't share one machine for a full season in Pittsburgh. Player 1 says Player 2 was asleep at the stick. Player 2 says Player 1 kept grabbing both joysticks. Rodgers spent eighteen seasons telling Green Bay what was wrong with Green Bay. Pittsburgh got the abridged edition. The last time these two split up, in 2018, McCarthy was the one carrying a box to the car. This time it's Rodgers, and he's doing it on live TV.</p><p>Chad started Bo Nix against that Pittsburgh defense on Friday and got 1.4. Nobody's talking about that one.</p><div class="rail"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#000" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg><p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p></div></div></section>
+  <section id="luck"><header class="band s2"><div class="kk lbl">Luck</div><h2 class="gt">The Luck Meter</h2></header><div class="pane"><p>"Against the league" is the record each owner would have if he played all nine others every week. The meter is the gap between that and the real record.</p><p>Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.</p><ul class="tilt" id="tilt"></ul><div class="strk" id="strk"></div></div></section>
+  <section id="continue"><div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd">9</div><div class="ins p8 blink">Insert coin</div><ul class="roster"><li class="in"><img src="issues/img/2026-wk13/sq-ricer.jpg" alt=""><div><b>Ricer</b><small>Division · bye</small></div></li><li class="in"><img src="issues/img/2026-wk13/sq-schwanz.jpg" alt=""><div><b>Schwanz</b><small>In · bye on the line</small></div></li><li class="in"><img src="issues/img/2026-wk13/sq-giff.jpg" alt=""><div><b>Giff</b><small>In · bye on the line</small></div></li><li class="in"><img src="issues/img/2026-wk13/sq-frenches.jpg" alt=""><div><b>Frenches</b><small>In · third on the Left</small></div></li><li class="cn"><img src="issues/img/2026-wk13/sq-derek.jpg" alt=""><div><b>Ferries</b><small>One win</small></div></li><li class="cn"><img src="issues/img/2026-wk13/sq-chad.jpg" alt=""><div><b>Chad</b><small>One spot, three players</small></div></li><li class="cn"><img src="issues/img/2026-wk13/sq-rusty.jpg" alt=""><div><b>Rusty</b><small>One spot, three players</small></div></li><li class="cn"><img src="issues/img/2026-wk13/sq-tom.jpg" alt=""><div><b>Tom</b><small>One spot, three players</small></div></li><li class="go"><img src="issues/img/2026-wk13/sq-craig.jpg" alt=""><div><b>Craig</b><small>Game over · spoiler</small></div></li><li class="go"><img src="issues/img/2026-wk13/sq-abeln.jpg" alt=""><div><b>Abeln</b><small>Game over · one from the record</small></div></li></ul></div></section>
   <div class="ix-nav" data-live="nav"></div>
 </div>
 <a class="ix-top" href="#cover">Top ↑</a>
 </div>
 <script>
 {
-// Tetris: the playoff picture, top row first. [label, sub, color, filled cells (10 = full), cleared]
-const lines=[
-  ['Last spot','On the Right','#ffa94d',9,false],
-  ['Ferries','Any win','#29e0d6',9,false],
-  ['Ricer','The Right and the bye','#b6ff3b',10,true],
-  ['Schwanz','In','#b6ff3b',10,true],
-  ['Giff','In','#b6ff3b',10,true],
-  ['Frenches','In','#b6ff3b',10,true]];
-document.getElementById('stack').innerHTML=lines.map(([n,sub,col,f,clr],k)=>{const gapAt=k===0?6:8;let c='';
-  for(let i=0;i<10;i++) c+=(f<10&&i===gapAt)?'<i class="gap"></i>':'<i></i>';
+const lines=[['Last spot','On the Right','#ffa94d',9,false],['Ferries','Any win','#29e0d6',9,false],['Ricer','The Right and the bye','#b6ff3b',10,true],['Schwanz','In','#b6ff3b',10,true],['Giff','In','#b6ff3b',10,true],['Frenches','In','#b6ff3b',10,true]];
+document.getElementById('stack').innerHTML=lines.map(([n,sub,col,f,clr],k)=>{const gapAt=k===0?6:8;let c='';for(let i=0;i<10;i++) c+=(f<10&&i===gapAt)?'<i class="gap"></i>':'<i></i>';
   return `<div class="ln${clr?' clr':''}" style="--b:${col}"><div class="nm">${n}<small>${sub}</small></div><div class="cells">${c}</div></div>`;}).join('');
 
 // Golden Tee: par, hole, Tom, Rusty, winner (T/R/H), text
@@ -493,12 +320,12 @@ const shapes=['M42 110 C28 92 50 78 38 58 C28 42 52 30 42 14','M28 110 C40 88 28
 let up=0,out='';
 holes.forEach(([par,q,t,r,wn,txt],k)=>{ if(wn==='R')up++; if(wn==='T')up--;
   const st=up===0?'All square':(up>0?'Rusty '+up+' up':'Tom '+(-up)+' up');
-  const res=wn==='R'?'<span class="res px">Rusty wins the hole</span>':wn==='T'?'<span class="res t px">Tom wins the hole</span>':'<span class="res h px">Halved</span>';
+  const res=wn==='R'?'<span class="res">Rusty wins the hole</span>':wn==='T'?'<span class="res t">Tom wins the hole</span>':'<span class="res h">Halved</span>';
   const d=shapes[k];const e=d.trim().split(' ').slice(-2).map(Number);
   out+=`<div class="hole"><svg viewBox="0 0 84 118" aria-hidden="true"><path d="${d}" stroke="#2f8a4b" stroke-width="22" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#3fae5f" stroke-width="13" fill="none" stroke-linecap="round"/>
     <circle cx="${e[0]}" cy="${e[1]}" r="10" fill="#6fd68a"/><line x1="${e[0]}" y1="${e[1]}" x2="${e[0]}" y2="${e[1]-15}" stroke="#fff" stroke-width="1.5"/><path d="M${e[0]} ${e[1]-15} l9 3 -9 3z" fill="#ff3fa4"/>
     <ellipse cx="${k%2?20:64}" cy="${56+k*3}" rx="8" ry="5" fill="#e9dca5"/>${k%3===1?'<ellipse cx="64" cy="94" rx="10" ry="7" fill="#2a6fd6"/>':''}<rect x="34" y="106" width="16" height="6" fill="#86e39b"/></svg>
-    <div><div class="hh px">Hole ${k+1} · Par ${par}</div><div class="q">${q}</div><p><b>Tom</b> ${t} · <b>Rusty</b> ${r}</p><p>${txt}</p>${res}<span class="ms">${st}</span></div></div>`;});
+    <div><div class="hh">Hole ${k+1} · Par ${par}</div><div class="q">${q}</div><p><b>Tom</b> ${t} · <b>Rusty</b> ${r}</p><p>${txt}</p>${res}<span class="ms">${st}</span></div></div>`;});
 document.getElementById('holes').innerHTML=out;
 
 // Luck meter and streaks, from data.js
@@ -507,13 +334,13 @@ for(const g of G){(wk[g[1]]=wk[g[1]]||[]).push([g[3],g[4]],[g[5],g[6]]);}
 const ap={};for(const k in wk)for(const[o,s]of wk[k]){const a=ap[o]=ap[o]||[0,0];for(const[p,t]of wk[k])if(p!==o){if(s>t)a[0]++;else if(s<t)a[1]++;}}
 const NM=o=>o==='Derek'?'Ferries':o;
 const L=Object.keys(ap).map(o=>{const x=D.s26[o];const d=x.W/(x.W+x.L+x.T)-ap[o][0]/(ap[o][0]+ap[o][1]);return{o,d:Math.round(d*100)};}).sort((a,b)=>b.d-a.d);
-document.getElementById('tilt').innerHTML=L.map(r=>{const wv=Math.min(40,Math.abs(r.d)*1.3);const col=r.d>=0?'#b6ff3b':'#ff6b6b';
+document.getElementById('tilt').innerHTML=L.map(r=>{const wv=Math.min(40,Math.abs(r.d)*1.3);const col=r.d>=0?'#ffb14e':'#ff3f8e';
   const pos=r.d>=0?`left:50%;width:${wv}%`:`right:50%;width:${wv}%`;const lp=r.d>=0?`left:calc(50% + ${wv}% + 6px)`:`right:calc(50% + ${wv}% + 6px)`;
   return `<li><span>${NM(r.o)}</span><span class="bar"><b style="${pos};background:${col}"></b><span style="${lp}">${r.d>0?'+':''}${r.d}</span></span></li>`;}).join('');
 document.getElementById('strk').innerHTML=Object.keys(D.s26).map(o=>{const s=D.s26[o].res,c=s.slice(-1);let n=0;for(let i=s.length-1;i>=0&&s[i]===c;i--)n++;return{o,c,n};})
   .sort((p,q)=>(q.c==='W')-(p.c==='W')||q.n-p.n).map(r=>`<span class="${r.c}">${NM(r.o)} ${r.c}${r.n}</span>`).join('');
 
-// Continue? 9 down to 1, then holds
+
 const cd=document.getElementById('cd');let n=9;const t=setInterval(()=>{n--;cd.textContent=n;if(n<=1)clearInterval(t);},900);
 }
 </script>

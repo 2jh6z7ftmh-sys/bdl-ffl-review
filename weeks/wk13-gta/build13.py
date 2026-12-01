@@ -1,0 +1,371 @@
+# Week 13, "GTA Bullwinkles". Writes site/issues/2026-wk13.html.
+# The look is GTA VI loading screens all the way down (duotone photo panels, sunset bands, heavy outlined italic type).
+# The old games are call-outs only: marquee chips, the Tetris board, Golden Tee holes, the broken cabinet, Continue?.
+import os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(HERE, '..', '..', 'site')
+prev = open(os.path.join(HERE, '_prev.html')).read()
+head = prev[:prev.index('<style>')]
+cover = prev[prev.index('<section class="cover"'):prev.index('</section>', prev.index('<section class="cover"')) + 10]
+IMG = 'issues/img/2026-wk13/'
+NAME = {'Derek': 'Ferries'}
+nm = lambda o: NAME.get(o, o)
+
+CSS = r'''
+@font-face{font-family:'Press Start 2P';src:url(assets/fonts/pressstart2p.woff2) format('woff2');font-display:swap}
+@font-face{font-family:VT323;src:url(assets/fonts/vt323.woff2) format('woff2');font-display:swap}
+.ix{--i-bg:#120826;--i-card:#1c0f38;--i-ink:#fbf2ff;--i-mute:#c9b6e2;--i-hot:#ff3f8e;--i-cool:#2fe0d4;--i-line:#000;--sun:#ffb14e;--lime:#c6ff4a;
+  background:linear-gradient(180deg,#120826 0,#1d0b36 30%,#2a0d3f 60%,#120826 100%)}
+.ix p{font-size:17px}
+.ix-in{max-width:960px}
+.p8{font-family:'Press Start 2P',monospace;text-transform:uppercase;letter-spacing:0}
+.lbl{font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+/* the GTA type: heavy italic, white fill, black outline, hard shadow */
+.gt{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-style:normal;transform:skewX(-7deg);color:#fff;
+  -webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:4px 4px 0 #000;letter-spacing:.005em}
+.grad{background:linear-gradient(180deg,#fff4c9 0%,#ffb14e 40%,#ff4fa3 75%,#b02bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;filter:drop-shadow(3px 3px 0 #000);text-shadow:none}
+
+/* cover (unchanged from the approved top) */
+.cover{background:#000;padding:8px;margin:0}
+.panels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:1400px;margin:0 auto}
+.pn{position:relative;overflow:hidden;aspect-ratio:4/5;background:#20103d}
+.pn img{width:100%;height:100%;object-fit:cover;display:block}
+.pn .tag{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);
+  font:400 clamp(15px,2.4vw,24px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}
+.pn .tag small{display:block;font:700 10px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:var(--sun);margin-top:3px}
+.logo-pn{grid-column:3 / span 2;grid-row:1;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 10px;
+  background:radial-gradient(120% 90% at 50% 110%,#ff9a4d 0,#ff3f8e 32%,#6b1f9c 62%,#140a33 100%)}
+.logo-pn .sunset,.band::after{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 9px,rgba(20,10,51,.2) 9px 12px);pointer-events:none}
+.gta{position:relative;font:400 clamp(70px,11vw,150px)/.8 Anton,Impact,sans-serif;color:#fff;transform:skewX(-6deg);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:6px 6px 0 #000}
+.bwk{position:relative;margin-top:6px;font:400 clamp(30px,5vw,64px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-6deg);
+  background:linear-gradient(180deg,#fff4c9 0%,#ffb14e 38%,#ff4fa3 72%,#b02bd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #000)}
+.logo-pn .kick{position:relative;margin-top:12px;font:700 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#fff;text-shadow:0 1px 3px #000}
+@media(max-width:1000px) and (min-width:701px){.panels{grid-template-columns:repeat(4,1fr)}.logo-pn{grid-column:2 / span 2}}
+@media(max-width:700px){.panels{grid-template-columns:repeat(2,1fr);gap:6px}.logo-pn{grid-column:1 / span 2;grid-row:1;padding:26px 10px}.pn .tag{font-size:19px}}
+
+/* section header: a loading-screen band */
+.ix section{margin-top:56px}
+.band{position:relative;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:22px 16px 18px;margin-bottom:22px;overflow:hidden}
+.band::after{content:""}
+.band .kk{position:relative;z-index:1;display:inline-block;background:#000;color:#fff;padding:5px 8px;margin-bottom:10px}
+.band h2{position:relative;z-index:1;margin:0;font-size:clamp(36px,9.5vw,64px);line-height:.92}
+.band .sub{position:relative;z-index:1;margin:10px 0 0;color:#fff;font:700 15px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.s1{background:linear-gradient(160deg,#ff4f8b 0,#ff9a4d 60%,#ffd27a 100%)}
+.s2{background:linear-gradient(160deg,#2a0d5c 0,#b0287f 55%,#ff8a5c 100%)}
+.s3{background:linear-gradient(160deg,#1bc9c0 0,#6a3cd6 55%,#ff4f8b 100%)}
+.s4{background:linear-gradient(160deg,#ff8a3d 0,#ff3f8e 50%,#5b1aa0 100%)}
+.s5{background:linear-gradient(160deg,#0f5a68 0,#1e9e6e 55%,#ffd27a 100%)}
+
+/* panes */
+.pane{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:18px 16px}
+.pane + .pane{margin-top:18px}
+.lede{font:400 clamp(28px,7.4vw,44px)/1.02 Anton,sans-serif;text-transform:uppercase;transform:skewX(-6deg);color:#fff;margin:0 0 16px;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
+.lede em{font-style:normal;color:var(--sun)}
+
+/* old-game call-out chip */
+.chip{display:inline-flex;align-items:center;gap:8px;background:#000;border:2px solid var(--c,#ff3f8e);padding:7px 10px;margin:0 0 12px}
+.chip b{font-size:10px;color:var(--c,#ff3f8e)}
+.chip span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+
+/* box scores: two portrait panels, scores overprinted */
+.bxs{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.bxs{grid-template-columns:1fr 1fr}}
+.bx{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000}
+.bx .duo{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000}
+.bx .side{position:relative;aspect-ratio:1/1;overflow:hidden}
+.bx .side img{width:100%;height:100%;object-fit:cover;display:block}
+.bx .side.l img{filter:grayscale(.7) brightness(.55)}
+.bx .side .nm{position:absolute;left:8px;top:8px;background:#000;color:#fff;padding:4px 7px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.bx .side .sc{position:absolute;right:8px;bottom:4px;font-size:clamp(34px,10vw,52px);line-height:1}
+.bx .side.w .sc{color:#fff}.bx .side.l .sc{color:#c9b6e2}
+.bx .side.w::after{content:"W";position:absolute;left:8px;bottom:8px;background:var(--lime);color:#000;font:400 14px/1 Anton,sans-serif;padding:4px 6px;border:2px solid #000}
+.bx .tx{padding:12px 14px 14px}
+.bx .tx p{font-size:15px!important;line-height:1.5!important;margin:0 0 8px!important}
+.bx .pk{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--i-mute)}
+.bx .pk b{color:var(--lime)}.bx .pk i{font-style:normal;color:#ff6b6b}
+.p1{font-size:8px;color:#fff;position:absolute;right:8px;top:9px;text-shadow:2px 2px 0 #000}
+
+/* standings */
+.divs2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.divs2{grid-template-columns:1fr}}
+.stand h3{margin:0 0 10px;font-size:28px}
+.row{display:grid;grid-template-columns:28px 44px 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:2px solid #000}
+.row .rk{font:400 22px/1 Anton,sans-serif;color:var(--sun)}
+.row img{width:44px;height:44px;object-fit:cover;border:2px solid #000}
+.row .n{font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.row .wl{font:400 24px/1 Anton,sans-serif}
+.row .pf{font:400 18px/1 VT323,monospace;color:var(--i-mute);min-width:62px;text-align:right}
+.row.cut{border-bottom:3px dashed var(--i-hot)}
+.row.out{opacity:.55}
+
+/* tetris call-out */
+.tet2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
+@media(max-width:600px){.tet2{grid-template-columns:1fr}}
+.stack{background:#05040d;border:4px solid #8f86c4;border-top:0;padding:10px 8px 6px}
+.ln{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}
+.ln .nm{font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-align:right}
+.ln .nm small{display:block;font:600 11px/1.2 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--i-mute)}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
+.cells i{display:block;height:22px;background:var(--b);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
+.cells i.gap{background:transparent;box-shadow:none;outline:2px dashed var(--b);outline-offset:-3px;animation:gp 1s steps(2) infinite}
+@keyframes gp{50%{outline-color:transparent}}
+.ln.clr .cells i{animation:fl 1.4s steps(2) infinite}
+@keyframes fl{50%{filter:brightness(1.7) saturate(.4)}}
+.queue{background:#05040d;border:3px solid #8f86c4;padding:12px 10px}
+.queue .t{font-size:10px;color:var(--i-mute);margin-bottom:12px}
+.pc{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pc .sh{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:2px;flex:none;width:40px}
+.pc .sh i,.pc .sh b{display:block;width:12px;height:12px}
+.pc .sh i{background:#ffa94d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35)}
+.pc span{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.queue small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink)}
+@media(max-width:600px){.queue{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.queue .t{width:100%;margin:0}.pc{margin:0}.queue small{width:100%}}
+.go2{margin:14px 0 0!important;font-size:11px!important;line-height:1.5!important;color:#ff6b6b}
+
+/* tickets */
+.tix{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.tk{background:#ffcf4a;color:#2a1600;padding:8px 14px 8px 12px;font:700 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;
+  -webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.tk small{display:block;font:400 22px/1 VT323,monospace;margin-top:2px}
+.tk.new{background:#3cff9a}
+.lows{display:flex;gap:10px;margin:12px 0 0}
+.lows div{flex:1;text-align:center;background:#000;border:3px solid #000;padding:10px 4px;box-shadow:4px 4px 0 #ff3f8e}
+.lows b{display:block;font-size:30px;color:#fff}.lows span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:var(--i-mute)}
+
+/* matchups: split portrait header */
+.mtch{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;margin-bottom:30px}
+.mtch .hdr{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000;aspect-ratio:16/9;overflow:hidden}
+.mtch .hdr img{width:100%;height:100%;object-fit:cover;display:block}
+.mtch .hdr .a{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.mtch .hdr .b{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);margin-left:-12%;width:112%}
+.mtch .hdr .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-7deg);font-size:clamp(36px,10vw,60px);color:#ffe14d}
+.mtch .hdr .ta,.mtch .hdr .tb{position:absolute;bottom:8px;font-size:clamp(22px,6.4vw,38px);line-height:1}
+.mtch .hdr .ta{left:10px}.mtch .hdr .tb{right:10px;text-align:right}
+.mtch .hdr .ta small,.mtch .hdr .tb small{display:block;font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;-webkit-text-stroke:0;text-shadow:0 1px 3px #000;color:var(--sun);transform:none}
+.mtch .bd{padding:16px}
+.mtch .meta{font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--i-cool);margin:0 0 12px}
+.mtch figure{margin:4px 0 14px!important;border:4px solid #000;max-width:none}.mtch figure img{display:block;width:100%;height:auto}
+.mtch figcaption{font:500 14px/1.4 Barlow,sans-serif;color:var(--i-mute);padding:8px 10px;background:#000}
+.pick{display:inline-block;font:400 20px/1 Anton,sans-serif;text-transform:uppercase;background:var(--sun);color:#000;padding:8px 12px;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:skewX(-7deg)}
+.mtch.feat .hdr{aspect-ratio:16/8}
+
+/* golden tee call-out */
+.tee{background:#0a2a19;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:16px}
+.tee figure{margin:0 0 16px;border:4px solid #000}.tee figure img{width:100%;display:block}
+.tee figcaption{font:500 14px/1.4 Barlow,sans-serif;color:#cfe9d7;padding:8px 10px;background:#000}
+.holes{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.holes{grid-template-columns:1fr 1fr}}
+.hole{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;background:#06180e;border:2px solid #1f6b3a;padding:10px}
+.hole svg{width:84px;height:118px;display:block;background:#0c3b20}
+.hole .hh{font:700 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b6ffcf}
+.hole .q{font:400 20px/1.1 Anton,sans-serif;text-transform:uppercase;color:#fff;margin:4px 0 6px}
+.hole p{font-size:15px!important;line-height:1.45!important;margin:0 0 6px!important;color:#e2f3e7}
+.hole .res{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b0820;background:#3cff7a;display:inline-block;padding:5px 7px}
+.hole .res.t{background:#ffe14d}.hole .res.h{background:#cfd6d0}
+.hole .ms{display:block;font:400 21px/1 VT323,monospace;color:#ffe14d;margin-top:6px}
+.final{margin-top:14px;text-align:center;background:#000;border:3px solid #3cff7a;padding:16px 10px}
+.final b{display:block;font-size:clamp(26px,7vw,40px);color:#3cff7a}
+.final>span{display:block;margin-top:8px;font:500 16px/1.4 Barlow,sans-serif;color:#e2f3e7}
+
+/* out of order call-out */
+.ooo{max-width:460px;margin:0 auto 18px}
+.ooo .scr{background:radial-gradient(ellipse at center,#16301b 0,#050d07 70%);border:4px solid #000;box-shadow:7px 7px 0 #000;padding:58px 10px 26px;text-align:center;position:relative;overflow:hidden}
+.ooo .go{font-size:clamp(22px,7vw,34px);color:#ff4d4d;text-shadow:0 0 14px rgba(255,77,77,.7);line-height:1.2}
+.ooo .ps{display:flex;justify-content:center;gap:22px;margin-top:14px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7dff9b;flex-wrap:wrap}
+.ooo .crack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ooo .sign{position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(-4deg);background:#fffbe6;color:#222;font:700 italic 19px/1.1 'Barlow Condensed',sans-serif;padding:9px 14px;box-shadow:0 4px 10px rgba(0,0,0,.5);z-index:3;white-space:nowrap}
+.rail{display:flex;gap:14px;align-items:center;margin:16px 0 0;padding:14px;border:3px solid #000;background:linear-gradient(135deg,#ff9a4d,#ff3f8e);box-shadow:5px 5px 0 #000}
+.rail svg{flex:none;width:64px;height:76px}
+.rail p{margin:0!important;color:#1a0526;font-weight:600}
+
+/* luck */
+.tilt{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.tilt li{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.tilt .bar{position:relative;height:22px;background:#0e0620}
+.tilt .bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#5a4f86}
+.tilt .bar b{position:absolute;top:3px;bottom:3px}
+.tilt .bar span{position:absolute;top:3px;font:400 18px/1 VT323,monospace;color:#fff}
+.strk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.strk span{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:8px 9px;background:#000;border:2px solid #000}
+.strk .W{color:#6bff7a}.strk .L{color:#ff6b6b}
+
+/* continue call-out */
+.cont{text-align:center;background:#000;border:4px solid #000;box-shadow:7px 7px 0 #ff3f8e;padding:26px 12px;position:relative}
+.cont .q{font-size:clamp(22px,7vw,40px);color:#fff;line-height:1.2}
+.cont .d{font:400 clamp(120px,34vw,200px)/1 VT323,monospace;color:var(--sun);text-shadow:0 0 26px rgba(255,169,77,.6)}
+.cont .ins{font-size:10px;color:var(--i-cool)}
+.blink{animation:blink 1.1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+.roster{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;text-align:left}
+.roster li{display:flex;gap:10px;align-items:center;background:#1c0f38;border:2px solid #000;padding:6px 10px 6px 6px}
+.roster img{width:40px;height:40px;object-fit:cover;flex:none;border:2px solid #000}
+.roster b{display:block;font:700 17px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.roster small{display:block;font:700 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.roster .in small{color:var(--lime)}.roster .cn small{color:var(--sun)}.roster .go small{color:#ff6b6b}.roster .go{opacity:.6}
+.coverlines{list-style:none;padding:0;margin:20px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.coverlines{grid-template-columns:1fr}}
+.coverlines li{font:400 19px/1.1 Anton,sans-serif;text-transform:uppercase;color:#fff;background:#000;border:3px solid #000;box-shadow:5px 5px 0 #ff3f8e;padding:10px 12px;transform:skewX(-5deg)}
+.coverlines b{color:var(--sun);font-weight:400}
+@media (prefers-reduced-motion:reduce){.blink,.cells i.gap,.ln.clr .cells i{animation:none}}
+'''
+
+def band(k, title, sub, cls, gradtitle=False):
+    t = f'<span class="grad">{title}</span>' if gradtitle else title
+    return f'<header class="band {cls}"><div class="kk lbl">{k}</div><h2 class="gt">{t}</h2>{f"<p class=sub>{sub}</p>" if sub else ""}</header>'
+
+def chip(game, note, color):
+    return f'<div class="chip" style="--c:{color}"><b class="p8">{game}</b><span>{note}</span></div>'
+
+def box(a, sa, b, sb, recap, pick, hit):
+    wa = sa > sb
+    side = lambda o, s, w, p: f'<div class="side {"w" if w else "l"}"><img src="{IMG}sq-{o.lower()}.jpg" alt=""><span class="nm">{nm(o)}</span><span class="p1 p8">{p}</span><span class="sc gt">{s:.1f}</span></div>'
+    g = '<b>Hit</b>' if hit else '<i>Miss</i>'
+    return f'''<div class="bx"><div class="duo">{side(a,sa,wa,'1P')}{side(b,sb,not wa,'2P')}</div><div class="tx"><p>{recap}</p><div class="pk">Pick: {nm(pick)} {g}</div></div></div>'''
+
+def mu(a, ra, b, rb, sep, meta, game, gnote, color, body, pick, photo=None, cap=None, feat=False):
+    fig = f'<figure><img src="{IMG}{photo}" alt=""><figcaption>{cap}</figcaption></figure>' if photo else ''
+    return f'''<article class="mtch{' feat' if feat else ''}">
+  <div class="hdr"><div class="a"><img src="{IMG}gta-{a.lower()}.jpg" alt=""></div><div class="b"><img src="{IMG}gta-{b.lower()}.jpg" alt=""></div>
+    <div class="ta gt">{nm(a)}<small>{ra}</small></div><div class="vs gt">{sep}</div><div class="tb gt">{nm(b)}<small>{rb}</small></div></div>
+  <div class="bd">{chip(game, gnote, color)}<p class="meta">{meta}</p>{fig}{body}<span class="pick">Pick: {pick}</span></div>
+</article>'''
+
+def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
+
+# ---------- copy ----------
+news = '''<div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p>''' + P(
+ "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.",
+ "On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out. All that's left is the bye, and Schwanz plays at Giff's in Week 14.",
+ "On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.",
+ "Rusty scored 148.4, missed the $20 by 1.1, and took the lead for the season's points, 1,605.9 to Schwanz's 1,600.8.") + '<p style="margin:0">Schwanz has won nine straight. Abeln has lost ten. They play each other Sunday.</p></div>'
+
+feat = mu('Abeln','1-11 · L10','Schwanz','10-2 · W9','vs','On the Left · Schwanz leads the series 27-24',
+  'Double Dragon','Same side, until the last level','#ff3f8e',
+  P("Roommates on Broom Street, same side of the screen for years. Sunday is the last level, the one where the two brothers have to turn on each other, and one streak dies.",
+    "Schwanz has won nine straight. A tenth ties his own best, from 2011 into 2012. Abeln has lost ten straight. An eleventh ties the league record, which belongs to Giff and Chad, both of whom recovered nicely.",
+    "Last week Josh Allen, Abeln's $40 keeper, scored 3.5. Jahmyr Gibbs, Schwanz's $30 keeper, scored 50.2. They last met in Week 8, Schwanz 112.2 to 80.0, and before that in the 2025 semifinal, Schwanz again. A win keeps the Left's bye in Schwanz's own hands."),
+  'Schwanz', feat=True)
+
+boxes = ''.join([
+ box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
+ box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty missed the $20 by 1.1 and took the lead for the season's points.",'Rusty',True),
+ box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Ricer lost by 53.2 and clinched the Right anyway.",'Ricer',False),
+ box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.",'Frenches',True),
+ box('Craig',132.5,'Chad',74.7,"Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
+
+def stand(title, rows):
+    out = ''
+    for i,(o,wl,pf) in enumerate(rows):
+        cls = 'cut' if i == 2 else ''
+        out += f'<div class="row {cls}"><span class="rk">{i+1}</span><img src="{IMG}sq-{o.lower()}.jpg" alt=""><span class="n">{nm(o)}</span><span class="wl">{wl}</span><span class="pf">{pf}</span></div>'
+    return f'<div class="pane stand"><h3 class="gt">{title}</h3>{out}</div>'
+standings = '<div class="divs2">' + stand('On the Right',[('Ricer','9-3','1489.6'),('Derek','7-5','1526.0'),('Chad','5-7','1312.4'),('Rusty','5-7','1605.9'),('Tom','5-7','1479.8')]) + \
+  stand('On the Left',[('Schwanz','10-2','1600.8'),('Giff','9-3','1368.7'),('Frenches','6-6','1534.5'),('Craig','3-9','1338.5'),('Abeln','1-11','1188.9')]) + '</div>' + \
+  '<p class="fine" style="margin-top:12px">The dashed line is the playoff cut. Points on the right. Rusty has the most in the league and sits fourth on the Right.</p>'
+
+tetris = '''<div class="pane">''' + chip('Tetris','Four lines cleared, two holes left','#8f86c4') + '''
+    <div class="tet2">
+      <div class="stack" id="stack"></div>
+      <div class="queue">
+        <div class="t p8">Next</div>
+        <div class="pc"><div class="sh"><b></b><i></i><b></b><i></i><i></i><i></i></div><span>Chad</span></div>
+        <div class="pc"><div class="sh"><i></i><i></i><b></b><i></i><i></i><b></b></div><span>Rusty</span></div>
+        <div class="pc"><div class="sh"><i></i><b></b><b></b><i></i><i></i><i></i></div><span>Tom</span></div>
+        <small>Three pieces, one hole. Tom and Rusty play each other Sunday.</small>
+      </div>
+    </div>
+    <p class="go2 p8">Game over: Craig · Abeln</p>
+    <p class="fine" style="margin-top:12px">The Left's bye is decided at Giff's in Week 14. If Schwanz beats Abeln first, Giff can only take it by beating Schwanz and outscoring him by more than 232 points over the two weeks. The Frenches are locked into third on the Left.</p>
+  </div>'''
+
+tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.",
+  "Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.") + '<div class="tix">' + ''.join(
+  f'<div class="tk{" new" if w==12 else ""}">Wk {w} {nm(o)}<small>{s}</small></div>' for w,o,s in [(1,'Craig','166.2'),(2,'Derek','164.0'),(3,'Frenches','158.2'),(4,'Schwanz','182.6'),(5,'Ricer','156.9'),(6,'Schwanz','141.5'),(7,'Derek','141.7'),(8,'Frenches','133.6'),(9,'Ricer','157.8'),(10,'Rusty','174.5'),(11,'Schwanz','153.5'),(12,'Tom','149.5')]) + '</div></div>' + \
+  '<div class="pane">' + chip('Pac-Man','Low score','#ffe14d') + P("Chad again. Three weeks, 1.7 points apart. That's not a slump, that's a setting. Pac-Man eats the dots, and three weeks running Chad has been the dots. Chad and Abeln are tied with four low scores each.") + \
+  '<div class="lows"><div><b class="gt">75.2</b><span>Wk 10</span></div><div><b class="gt">76.4</b><span>Wk 11</span></div><div><b class="gt">74.7</b><span>Wk 12</span></div></div></div>'
+
+games = ''.join([
+ mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2','NBA Jam',"He's heating up",'#ff7a1a',
+    P("One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.",
+      "Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else."),
+    'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
+ mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
+    P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",
+      "Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually, even for Giff. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
+    'Craig','duo-kombat-2002.jpg','Giff and Chewy, 2002.'),
+ mu('Ricer','9-3','Frenches','6-6','vs','Nothing on the line · Ricer leads the series 17-6','Contra','Thirty lives','#2fc4e0',
+    P("The one game on the board with nothing on it. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
+      "Ricer clinched with a 53-point loss. Somebody gave that man thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
+    'Ricer'),
+ mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
+    P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
+      "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo."),
+    'Next week')])
+games = games.replace('<span class="pick">Pick: Next week</span>', '')
+
+tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
+      <figure><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
+      <div class="holes" id="holes"></div>
+      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><div style="margin-top:14px"><span class="pick" style="background:#3cff7a">Pick: Rusty</span></div></div>
+    </div>'''
+
+corner = '<div class="pane"><div class="ooo"><div class="scr"><div class="sign">Broken. Do not insert coins.</div><div class="go p8">Game Over</div><div class="ps"><span>1P Rodgers</span><span>2P McCarthy</span></div><svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div></div>' + P(
+ 'On Tuesday, Nov. 24, the Steelers benched Aaron Rodgers for Mason Rudolph, and Rodgers says he heard it from his tight end. On Wednesday he went on Pat McAfee\'s show and said Mike McCarthy came late to a quarterback meeting and fell asleep in it, and that McCarthy broke a halftime huddle against the Eagles with "1-2-3 Packers."',
+ 'McCarthy said Rodgers had issued an ultimatum. About an hour after the show, the Steelers released him. "That ship has sailed," Rodgers said. Two days later, Rudolph and the Steelers beat Denver 27-5.',
+ "Thirteen years together in Green Bay, and they couldn't share one machine for a full season in Pittsburgh. Player 1 says Player 2 was asleep at the stick. Player 2 says Player 1 kept grabbing both joysticks. Rodgers spent eighteen seasons telling Green Bay what was wrong with Green Bay. Pittsburgh got the abridged edition. The last time these two split up, in 2018, McCarthy was the one carrying a box to the car. This time it's Rodgers, and he's doing it on live TV.",
+ "Chad started Bo Nix against that Pittsburgh defense on Friday and got 1.4. Nobody's talking about that one.") + '''<div class="rail"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#000" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg><p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p></div></div>'''
+
+luck = '<div class="pane">' + P('"Against the league" is the record each owner would have if he played all nine others every week. The meter is the gap between that and the real record.',
+ "Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.") + '<ul class="tilt" id="tilt"></ul><div class="strk" id="strk"></div></div>'
+
+roster = [('in','Ricer','Division · bye'),('in','Schwanz','In · bye on the line'),('in','Giff','In · bye on the line'),('in','Frenches','In · third on the Left'),
+ ('cn','Derek','One win'),('cn','Chad','One spot, three players'),('cn','Rusty','One spot, three players'),('cn','Tom','One spot, three players'),
+ ('go','Craig','Game over · spoiler'),('go','Abeln','Game over · one from the record')]
+cont = '<div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd">9</div><div class="ins p8 blink">Insert coin</div><ul class="roster">' + ''.join(
+ f'<li class="{c}"><img src="{IMG}sq-{o.lower()}.jpg" alt=""><div><b>{nm(o)}</b><small>{t}</small></div></li>' for c,o,t in roster) + '</ul></div>'
+
+JS = prev[prev.index('// Golden Tee:'):prev.index('// Continue?')]
+JS = JS.replace('<div class="hh px">','<div class="hh">').replace('<span class="res px">','<span class="res">').replace('<span class="res t px">','<span class="res t">').replace('<span class="res h px">','<span class="res h">')
+JS = JS.replace("const col=r.d>=0?'#b6ff3b':'#ff6b6b'","const col=r.d>=0?'#ffb14e':'#ff3f8e'")
+TET = '''const lines=[['Last spot','On the Right','#ffa94d',9,false],['Ferries','Any win','#29e0d6',9,false],['Ricer','The Right and the bye','#b6ff3b',10,true],['Schwanz','In','#b6ff3b',10,true],['Giff','In','#b6ff3b',10,true],['Frenches','In','#b6ff3b',10,true]];
+document.getElementById('stack').innerHTML=lines.map(([n,sub,col,f,clr],k)=>{const gapAt=k===0?6:8;let c='';for(let i=0;i<10;i++) c+=(f<10&&i===gapAt)?'<i class="gap"></i>':'<i></i>';
+  return `<div class="ln${clr?' clr':''}" style="--b:${col}"><div class="nm">${n}<small>${sub}</small></div><div class="cells">${c}</div></div>`;}).join('');
+'''
+CD = "const cd=document.getElementById('cd');let n=9;const t=setInterval(()=>{n--;cd.textContent=n;if(n<=1)clearInterval(t);},900);"
+
+html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script><script src="assets/issues.js"></script><script src="assets/common.js"></script>\n<script>window.WEEK={id:\'2026-wk13\',wk:13,last:[],games:[]};</script>\n<script src="assets/review.js"></script>\n</head><body>\n<div class="ix">\n' + cover + f'''
+<div class="ix-in">
+  <ul class="coverlines">
+    <li><b>Ricer</b> clinches the Right by losing by 53</li>
+    <li><b>Abeln vs. Schwanz:</b> ten straight vs. nine straight</li>
+    <li><b>Rusty's nine holes</b> against Tom</li>
+    <li><b>Two old Packers,</b> one broken cabinet</li>
+  </ul>
+  <div class="ix-nav" data-live="nav"></div>
+
+  <section id="news">{band('Week 12','The Short Version','','s1')}{news}</section>
+  <section id="featured">{band('Game of the Week','Ten Straight vs. Nine Straight','Abeln vs. Schwanz · On the Left','s2')}{feat}</section>
+  <section id="scores">{band('Week 12','Box Scores','Pick record: 3-2 last week, 32-18 on the season','s3')}<div class="bxs">{boxes}</div></section>
+  <section id="board">{band('Through Week 12','The Standings','','s4')}{standings}</section>
+  <section id="tetris">{band('Two weeks left','The Playoff Picture','','s2')}{tetris}</section>
+  <section id="tickets">{band('The weekly $20','Tom Cashes In','','s1')}{tickets}</section>
+  <section id="floor">{band('Week 13','The Rest of the Week','Golden Tee below · Tecmo Bowl next week','s3')}{games}</section>
+  <section id="tee">{band("Rusty's game",'Rusty vs. Tom','On the Right · both 5-7 · one spot left','s5')}{tee}</section>
+  <section id="corner">{band('Back corner','Out of Order','Two old Packers','s4')}{corner}</section>
+  <section id="luck">{band('Luck','The Luck Meter','','s2')}{luck}</section>
+  <section id="continue">{cont}</section>
+  <div class="ix-nav" data-live="nav"></div>
+</div>
+<a class="ix-top" href="#cover">Top ↑</a>
+</div>
+<script>
+{{
+{TET}
+{JS}
+{CD}
+}}
+</script>
+</body></html>
+'''
+open(os.path.join(SITE, 'issues', '2026-wk13.html'), 'w').write(html)
+print('wrote', len(html))

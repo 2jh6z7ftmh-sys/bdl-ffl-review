@@ -99,25 +99,30 @@
 .hs li:nth-child(2){color:#ff4f4f}.hs li:nth-child(3){color:#ffa94d}.hs li:nth-child(4){color:#ffe14d}.hs li:nth-child(5){color:#6bff7a}.hs li:nth-child(6){color:#29e0d6}
 .hs .hdr{color:#8a80ad;font-size:9px}
 
-/* tetris */
-.tet{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:16px;align-items:start;max-width:560px}
-@media(max-width:640px){.tet{grid-template-columns:minmax(0,1fr) 112px;gap:10px}}
-.well{position:relative;background:#05040d;border:4px solid #8f86c4;border-top:0;padding:4px;display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
-.well i{display:block;aspect-ratio:1;background:#0d0b1c}
-.well i.b{box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
-.well .lab{grid-column:1/-1;position:relative;height:0}
-.row-lbl{position:absolute;left:4px;font-size:clamp(7px,1.9vw,9px);line-height:1.2;color:#000;background:rgba(255,255,255,.9);padding:2px 4px;transform:translateY(calc(-100% - 6px));border-radius:2px;white-space:nowrap}
-.well i.fl{animation:fl 1.2s steps(2) infinite}
-@keyframes fl{50%{filter:brightness(1.9) saturate(.4)}}
-.side>div{background:#05040d;border:3px solid #8f86c4;padding:10px;margin-bottom:12px}
-.side .t{font-size:9px;color:var(--i-mute);margin-bottom:8px}
-.side .v{font:400 34px/1 VT323,monospace;color:#fff}
-.side .nx{display:grid;grid-template-columns:repeat(4,14px);gap:2px;margin:6px 0 8px}
-.side .nx i{width:14px;height:14px;background:#29e0d6;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
-.side small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink);text-transform:none}
-.key{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.key li{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4}
-.key i{flex:none;width:16px;height:16px;margin-top:3px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
+/* tetris: the playoff picture */
+.tet2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start;max-width:640px}
+@media(max-width:600px){.tet2{grid-template-columns:1fr}}
+.stack{background:#05040d;border:4px solid #8f86c4;border-top:0;padding:10px 8px 6px}
+.ln{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}
+.ln .nm{font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-align:right}
+.ln .nm small{display:block;font:600 11px/1.2 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--i-mute)}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
+.cells i{display:block;height:22px;background:var(--b);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
+.cells i.gap{background:transparent;box-shadow:none;outline:2px dashed var(--b);outline-offset:-3px;animation:gp 1s steps(2) infinite}
+@keyframes gp{50%{outline-color:transparent}}
+.ln.clr .cells i{animation:fl 1.4s steps(2) infinite}
+@keyframes fl{50%{filter:brightness(1.7) saturate(.4)}}
+.queue{background:#05040d;border:3px solid #8f86c4;padding:12px 10px}
+.queue .t{font-size:10px;color:var(--i-mute);margin-bottom:12px}
+.pc{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pc .sh{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:2px;flex:none;width:40px}
+.pc .sh i,.pc .sh b{display:block;width:12px;height:12px}.pc .sh i{background:#ffa94d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35)}
+.pc .sh b{display:block}
+.pc span{font-size:10px;color:#fff}
+.queue small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink);text-transform:none}
+@media(max-width:600px){.queue{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.queue .t{width:100%;margin:0}.pc{margin:0}.queue small{width:100%}}
+.ix .go2{margin:12px 0 0;font-size:11px;line-height:1.5;color:#ff6b6b}
+@media (prefers-reduced-motion:reduce){.cells i.gap,.ln.clr .cells i{animation:none}}
 
 /* tickets */
 .tix{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
@@ -306,22 +311,19 @@
   </section>
 
   <section id="tetris">
-    <header class="hd"><div class="k px">Level 13</div><h2>The Playoff Picture</h2><p class="by">Lines cleared, pieces still falling</p></header>
-    <div class="tet">
-      <div class="well" id="well"></div>
-      <div class="side px">
-        <div><div class="t">Lines</div><div class="v">4</div><small>teams in</small></div>
-        <div><div class="t">Next</div><div class="nx"><i></i><i></i><i></i><i></i></div><small>Schwanz at Giff, Week 14. The bye.</small></div>
-        <div><div class="t">Level</div><div class="v">13</div><small>two to go</small></div>
+    <header class="hd"><div class="k px">Level 13</div><h2>The Playoff Picture</h2><p class="by">Four lines cleared, two holes left</p></header>
+    <div class="tet2">
+      <div class="stack" id="stack"></div>
+      <div class="queue">
+        <div class="t px">Next</div>
+        <div class="pc"><div class="sh"><b></b><i></i><b></b><i></i><i></i><i></i></div><span class="px">Chad</span></div>
+        <div class="pc"><div class="sh"><i></i><i></i><b></b><i></i><i></i><b></b></div><span class="px">Rusty</span></div>
+        <div class="pc"><div class="sh"><i></i><b></b><b></b><i></i><i></i><i></i></div><span class="px">Tom</span></div>
+        <small>Three pieces, one hole. Tom and Rusty play each other Sunday.</small>
       </div>
     </div>
-    <ul class="key">
-      <li><i style="background:#b6ff3b"></i><span><b>Cleared:</b> Ricer (the Right and the bye), Schwanz, Giff and the Frenches.</span></li>
-      <li><i style="background:#29e0d6"></i><span><b>One piece short:</b> the Ferries. Any win drops it in.</span></li>
-      <li><i style="background:#ffa94d"></i><span><b>Falling:</b> Chad, Rusty and Tom. Three pieces, one hole. Tom and Rusty play each other Sunday.</span></li>
-      <li><i style="background:#5a4f7e"></i><span><b>Topped out:</b> Craig and Abeln.</span></li>
-    </ul>
-    <p class="fine" style="margin-top:12px">If Schwanz beats Abeln, Giff takes the Left only by beating Schwanz in Week 14 and outscoring him by more than 232 points over the two weeks. The Frenches are locked into third on the Left.</p>
+    <p class="go2 px">Game over: Craig · Abeln</p>
+    <p class="fine" style="margin-top:12px">The Left's bye is decided at Giff's in Week 14. If Schwanz beats Abeln first, Giff can only take it by beating Schwanz and outscoring him by more than 232 points over the two weeks. The Frenches are locked into third on the Left.</p>
   </section>
 
   <section id="tickets">
@@ -459,21 +461,17 @@
 </div>
 <script>
 {
-// Tetris well: 10 wide. Rows bottom-up. g cleared, c one short, o falling, x topped out, . empty
-const C={g:'#b6ff3b',c:'#29e0d6',o:'#ffa94d',x:'#5a4f7e'};
-const rows=[
-  ['gggggggggg','Schwanz'],['gggggggggg','Giff'],['gggggggggg','Frenches'],['gggggggggg','Ricer'],
-  ['xxxxxxx.xx','Craig'],['xxxx.xxxxx','Abeln'],
-  ['ccccccccc.','Ferries'],
-  ['..........',''],['..........',''],
-  ['...o......','Chad'],['..ooo.....',''],
-  ['......oo..','Rusty'],['......oo..',''],
-  ['..........',''],['o.........','Tom'],['ooo.......',''],['..........',''],['..........','']];
-const w=document.getElementById('well');let h='';
-for(let r=rows.length-1;r>=0;r--){const [s,l]=rows[r];const fl=r<4;
-  for(const ch of s) h+=ch==='.'?'<i></i>':`<i class="b${fl?' fl':''}" style="background:${C[ch]}"></i>`;
-  if(l) h+=`<div class="lab"><span class="row-lbl px">${l}</span></div>`;}
-w.innerHTML=h;
+// Tetris: the playoff picture, top row first. [label, sub, color, filled cells (10 = full), cleared]
+const lines=[
+  ['Last spot','On the Right','#ffa94d',9,false],
+  ['Ferries','Any win','#29e0d6',9,false],
+  ['Ricer','The Right and the bye','#b6ff3b',10,true],
+  ['Schwanz','In','#b6ff3b',10,true],
+  ['Giff','In','#b6ff3b',10,true],
+  ['Frenches','In','#b6ff3b',10,true]];
+document.getElementById('stack').innerHTML=lines.map(([n,sub,col,f,clr],k)=>{const gapAt=k===0?6:8;let c='';
+  for(let i=0;i<10;i++) c+=(f<10&&i===gapAt)?'<i class="gap"></i>':'<i></i>';
+  return `<div class="ln${clr?' clr':''}" style="--b:${col}"><div class="nm">${n}<small>${sub}</small></div><div class="cells">${c}</div></div>`;}).join('');
 
 // Golden Tee: par, hole, Tom, Rusty, winner (T/R/H), text
 const holes=[

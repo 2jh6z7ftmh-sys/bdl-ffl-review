@@ -81,8 +81,8 @@ CSS = r'''
 .bx .side.w::after{content:"W";position:absolute;left:8px;bottom:8px;background:var(--lime);color:#000;font:400 14px/1 Anton,sans-serif;padding:4px 6px;border:2px solid #000}
 .bx .tx{padding:12px 14px 14px}
 .bx .tx p{font-size:15px!important;line-height:1.5!important;margin:0 0 8px!important}
-.bx .pk{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--i-mute)}
-.bx .pk b{color:var(--lime)}.bx .pk i{font-style:normal;color:#ff6b6b}
+.bx .pk{font:500 12px/1.2 Barlow,sans-serif;color:#8f80ad}
+.bx .pk b,.bx .pk i{font-weight:500;font-style:normal;color:#8f80ad}
 .p1{font-size:8px;color:#fff;position:absolute;right:8px;top:9px;text-shadow:2px 2px 0 #000}
 
 /* standings */
@@ -147,7 +147,7 @@ CSS = r'''
 .mtch .meta{font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--i-cool);margin:0 0 12px}
 .mtch figure{margin:4px 0 14px!important;border:4px solid #000;max-width:none}.mtch figure img{display:block;width:100%;height:auto}
 .mtch figcaption{font:500 14px/1.4 Barlow,sans-serif;color:var(--i-mute);padding:8px 10px;background:#000}
-.pick{display:inline-block;font:400 20px/1 Anton,sans-serif;text-transform:uppercase;background:var(--sun);color:#000;padding:8px 12px;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:skewX(-7deg)}
+.pick{display:block;margin-top:6px;font:600 13px/1.3 Barlow,sans-serif;color:var(--i-mute);letter-spacing:0;text-transform:none}
 .mtch.feat .hdr{aspect-ratio:16/8}
 
 /* golden tee call-out */
@@ -220,14 +220,14 @@ def box(a, sa, b, sb, recap, pick, hit):
     wa = sa > sb
     side = lambda o, s, w, p: f'<div class="side {"w" if w else "l"}"><img src="{IMG}sq-{o.lower()}.jpg" alt=""><span class="nm">{nm(o)}</span><span class="p1 p8">{p}</span><span class="sc gt">{s:.1f}</span></div>'
     g = '<b>Hit</b>' if hit else '<i>Miss</i>'
-    return f'''<div class="bx"><div class="duo">{side(a,sa,wa,'1P')}{side(b,sb,not wa,'2P')}</div><div class="tx"><p>{recap}</p><div class="pk">Pick: {nm(pick)} {g}</div></div></div>'''
+    return f'''<div class="bx"><div class="duo">{side(a,sa,wa,'1P')}{side(b,sb,not wa,'2P')}</div><div class="tx"><p>{recap}</p><div class="pk">Our pick: {nm(pick)}, {g.replace('<b>','').replace('</b>','').replace('<i>','').replace('</i>','').lower()}</div></div></div>'''
 
 def mu(a, ra, b, rb, sep, meta, game, gnote, color, body, pick, photo=None, cap=None, feat=False):
     fig = f'<figure><img src="{IMG}{photo}" alt=""><figcaption>{cap}</figcaption></figure>' if photo else ''
     return f'''<article class="mtch{' feat' if feat else ''}">
   <div class="hdr"><div class="a"><img src="{IMG}gta-{a.lower()}.jpg" alt=""></div><div class="b"><img src="{IMG}gta-{b.lower()}.jpg" alt=""></div>
     <div class="ta gt">{nm(a)}<small>{ra}</small></div><div class="vs gt">{sep}</div><div class="tb gt">{nm(b)}<small>{rb}</small></div></div>
-  <div class="bd">{chip(game, gnote, color)}<p class="meta">{meta}</p>{fig}{body}<span class="pick">Pick: {pick}</span></div>
+  <div class="bd">{chip(game, gnote, color)}<p class="meta">{meta}</p>{fig}{body}<span class="pick">Our pick: {pick}</span></div>
 </article>'''
 
 def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
@@ -301,12 +301,12 @@ games = ''.join([
     P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
       "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo."),
     'Next week')])
-games = games.replace('<span class="pick">Pick: Next week</span>', '')
+games = games.replace('<span class="pick">Our pick: Next week</span>', '')
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
       <div class="holes" id="holes"></div>
-      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><div style="margin-top:14px"><span class="pick" style="background:#3cff7a">Pick: Rusty</span></div></div>
+      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 
 corner = '<div class="pane"><div class="ooo"><div class="scr"><div class="sign">Broken. Do not insert coins.</div><div class="go p8">Game Over</div><div class="ps"><span>1P Rodgers</span><span>2P McCarthy</span></div><svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div></div>' + P(
@@ -345,7 +345,7 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
 
   <section id="news">{band('Week 12','The Short Version','','s1')}{news}</section>
   <section id="featured">{band('Game of the Week','Ten Straight vs. Nine Straight','Abeln vs. Schwanz · On the Left','s2')}{feat}</section>
-  <section id="scores">{band('Week 12','Box Scores','Pick record: 3-2 last week, 32-18 on the season','s3')}<div class="bxs">{boxes}</div></section>
+  <section id="scores">{band('Week 12','Box Scores','','s3')}<div class="bxs">{boxes}</div></section>
   <section id="board">{band('Through Week 12','The Standings','','s4')}{standings}</section>
   <section id="tetris">{band('Two weeks left','The Playoff Picture','','s2')}{tetris}</section>
   <section id="tickets">{band('The weekly $20','Tom Cashes In','','s1')}{tickets}</section>

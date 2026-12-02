@@ -249,9 +249,7 @@ def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
 
 # ---------- copy ----------
 news = '''<div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p>''' + P(
- "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.",
- "On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out.",
- "On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.") + '</div>'
+ "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.") + '</div>'
 
 dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the series 27-24',
   'Double Dragon','Same side, until the last level','#ff3f8e',

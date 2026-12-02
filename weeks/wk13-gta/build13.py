@@ -335,7 +335,7 @@ games = ''.join([
       "Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually, even for Giff. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
     'Craig','duo-kombat-2002.jpg','Giff and Chewy, 2002.'),
  mu('Ricer','9-3','Frenches','6-6','vs','Nothing on the line · Ricer leads the series 17-6','Contra','Thirty lives','#2fc4e0',
-    P("The one game on the board with nothing on it. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
+    P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
       "Ricer clinched with a 53-point loss. Somebody gave that man thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
  mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',

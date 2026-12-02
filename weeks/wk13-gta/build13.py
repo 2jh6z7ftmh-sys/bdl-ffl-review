@@ -292,7 +292,7 @@ tetris = '<div class="pane">' + chip('Tetris','Two weeks left','#8f86c4') + \
  '<div class="cnt"><div class="k1"><b>4</b><span class="p8">In</span></div><div class="k2"><b>4</b><span class="p8">Alive</span></div><div class="k3"><b>2</b><span class="p8">Out</span></div><div class="k4"><b>2</b><span class="p8">Spots left</span></div></div>' + \
  '<div class="wells">' + well('On the Right',[('Ricer','9-3','in','Clinched the Right and the bye'),('Derek','7-5','one','In with one more win'),('Chad','5-7','alive','Alive'),('Rusty','5-7','alive','Alive'),('Tom','5-7','alive','Alive')]) + \
  well('On the Left',[('Schwanz','10-2','in','In · bye still open'),('Giff','9-3','in','In · bye still open'),('Frenches','6-6','in','In · locked into third'),('Craig','3-9','out','Out'),('Abeln','1-11','out','Out')]) + '</div>' + \
- P("Four teams are in, two are out, and four are playing for the last two spots, all of them On the Right. Tom and Rusty play each other Sunday, so one of them drops to 5-8.",
+ P("Four teams are in, two are out, and four are playing for the last two spots, all of them On the Right. Tom and Rusty play each other Sunday, and the loser is out.",
    "On the Left, the only thing left is the bye, and it comes down to Schwanz and Giff.") + '</div>'
 
 # ---- high scores
@@ -347,8 +347,8 @@ games = dd + ''.join([
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
-      <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7, and the loser drops to 5-8 with one week left.</p><div class="clr"></div><div class="holes" id="holes"></div>
-      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
+      <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7, and the loser is out. Even with a Week 14 win, he'd lose every tiebreaker that matters.</p><div class="clr"></div><div class="holes" id="holes"></div>
+      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser goes home.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 
 corner = '<div class="pane">' + P(

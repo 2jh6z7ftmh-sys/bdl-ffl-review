@@ -98,30 +98,41 @@ CSS = r'''
 .row.cut{border-bottom:3px dashed var(--i-hot)}
 .row.out{opacity:.55}
 
-/* tetris call-out */
-.tet2{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:start}
-@media(max-width:600px){.tet2{grid-template-columns:1fr}}
-.stack{background:#05040d;border:4px solid #8f86c4;border-top:0;padding:10px 8px 6px}
-.ln{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:4px}
-.ln .nm{font:700 14px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-align:right}
-.ln .nm small{display:block;font:600 11px/1.2 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--i-mute)}
+/* tetris: two wells, one row per team */
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.cnt div{background:#000;border:3px solid #000;padding:10px 4px 8px;text-align:center}
+.cnt b{display:block;font:400 clamp(34px,9vw,48px)/1 VT323,monospace}
+.cnt span{font-size:8px;color:var(--i-mute)}
+.cnt .k1 b{color:#b6ff3b}.cnt .k2 b{color:#ffa94d}.cnt .k3 b{color:#8c84a8}.cnt .k4 b{color:#fff}
+.wells{margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.wells{grid-template-columns:1fr}}
+.well{background:#05040d;border:4px solid #8f86c4;border-top:0;padding:10px 8px 8px}
+.well h3{margin:0 0 8px;font-size:24px}
+.ln{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:5px}
+.ln .nm{font:700 15px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;text-align:right}
+.ln .nm small{display:block;font:600 11px/1.25 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--i-mute)}
 .cells{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
-.cells i{display:block;height:22px;background:var(--b);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
-.cells i.gap{background:transparent;box-shadow:none;outline:2px dashed var(--b);outline-offset:-3px;animation:gp 1s steps(2) infinite}
-@keyframes gp{50%{outline-color:transparent}}
+.cells i{display:block;height:24px;background:var(--b);box-shadow:inset -3px -3px 0 rgba(0,0,0,.35),inset 3px 3px 0 rgba(255,255,255,.35)}
+.cells i.gap{background:transparent;box-shadow:none;outline:2px dashed var(--b);outline-offset:-3px}
 .ln.clr .cells i{animation:fl 1.4s steps(2) infinite}
 @keyframes fl{50%{filter:brightness(1.7) saturate(.4)}}
-.queue{background:#05040d;border:3px solid #8f86c4;padding:12px 10px}
-.queue .t{font-size:10px;color:var(--i-mute);margin-bottom:12px}
-.pc{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.pc .sh{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:2px;flex:none;width:40px}
-.pc .sh i,.pc .sh b{display:block;width:12px;height:12px}
-.pc .sh i{background:#ffa94d;box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.35)}
-.pc span{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff}
-.queue small{display:block;font:600 13px/1.35 Barlow,sans-serif;color:var(--i-ink)}
-@media(max-width:600px){.queue{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}.queue .t{width:100%;margin:0}.pc{margin:0}.queue small{width:100%}}
-.go2{margin:14px 0 0!important;font-size:11px!important;line-height:1.5!important;color:#ff6b6b}
+.ln.out .nm{color:#8c84a8}
 
+/* high score machines */
+.hsm{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:860px){.hsm{grid-template-columns:repeat(3,1fr)}}
+.hs{background:#000;border:4px solid #000;box-shadow:7px 7px 0 var(--c,#ff3f8e);padding:14px 12px 10px}
+.hs .t{font-size:11px;color:var(--c,#ff3f8e);text-align:center;margin-bottom:4px}
+.hs .yr{text-align:center;font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--i-mute);margin-bottom:10px}
+.hsr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px dashed #2c2346}
+.hsr .hk{font-size:9px;color:var(--i-mute)}
+.hsr .hn{font:700 17px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.hsr .hn small{display:block;font:500 12px/1.3 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:#8f80ad}
+.hsr .hn small em{font-style:normal;color:var(--i-hot)}
+.hsr .hv{font:400 30px/1 VT323,monospace;color:var(--sun)}
+.hsr.now .hn::after{content:" now";font:400 9px 'Press Start 2P',monospace;color:var(--lime);animation:blink 1.1s steps(2,start) infinite;margin-left:4px}
+.sb{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+@media(min-width:760px){.sb{grid-template-columns:1fr 1fr}}
 /* tickets */
 .tix{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .tk{background:#ffcf4a;color:#2a1600;padding:8px 14px 8px 12px;font:700 14px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em;
@@ -263,21 +274,46 @@ standings = '<div class="divs2">' + stand('On the Right',[('Ricer','9-3','1489.6
   stand('On the Left',[('Schwanz','10-2','1600.8'),('Giff','9-3','1368.7'),('Frenches','6-6','1534.5'),('Craig','3-9','1338.5'),('Abeln','1-11','1188.9')]) + '</div>' + \
   '<p class="fine" style="margin-top:12px">The dashed line is the playoff cut. Points on the right. Rusty has the most in the league and sits fourth on the Right.</p>'
 
-tetris = '''<div class="pane">''' + chip('Tetris','Four lines cleared, two holes left','#8f86c4') + '''
-    <div class="tet2">
-      <div class="stack" id="stack"></div>
-      <div class="queue">
-        <div class="t p8">Next</div>
-        <div class="pc"><div class="sh"><b></b><i></i><b></b><i></i><i></i><i></i></div><span>Chad</span></div>
-        <div class="pc"><div class="sh"><i></i><i></i><b></b><i></i><i></i><b></b></div><span>Rusty</span></div>
-        <div class="pc"><div class="sh"><i></i><b></b><b></b><i></i><i></i><i></i></div><span>Tom</span></div>
-        <small>Three pieces, one hole. Tom and Rusty play each other Sunday.</small>
-      </div>
-    </div>
-    <p class="go2 p8">Game over: Craig · Abeln</p>
-    <p class="fine" style="margin-top:12px">The Left's bye is decided at Giff's in Week 14. If Schwanz beats Abeln first, Giff can only take it by beating Schwanz and outscoring him by more than 232 points over the two weeks. The Frenches are locked into third on the Left.</p>
-  </div>'''
+def well(title, rows):
+    out = ''
+    for o, rec, st, note in rows:
+        col = {'in':'#b6ff3b','alive':'#ffa94d','one':'#29e0d6','out':'#4a4366'}[st]
+        filled = {'in':10,'one':9,'alive':7,'out':10}[st]
+        cells = ''.join('<i></i>' if i < filled else '<i class="gap"></i>' for i in range(10))
+        out += f'<div class="ln{" clr" if st=="in" else ""}{" out" if st=="out" else ""}" style="--b:{col}"><div class="nm">{nm(o)} {rec}<small>{note}</small></div><div class="cells">{cells}</div></div>'
+    return f'<div><h3 class="gt">{title}</h3><div class="well">{out}</div></div>'
+tetris = '<div class="pane">' + chip('Tetris','Two weeks left','#8f86c4') + \
+ '<div class="cnt"><div class="k1"><b>4</b><span class="p8">In</span></div><div class="k2"><b>4</b><span class="p8">Alive</span></div><div class="k3"><b>2</b><span class="p8">Out</span></div><div class="k4"><b>2</b><span class="p8">Spots left</span></div></div>' + \
+ '<div class="wells">' + well('On the Right',[('Ricer','9-3','in','Clinched the Right and the bye'),('Derek','7-5','one','In with one more win'),('Chad','5-7','alive','Alive'),('Rusty','5-7','alive','Alive · most points in the league'),('Tom','5-7','alive','Alive')]) + \
+ well('On the Left',[('Schwanz','10-2','in','In · bye still open'),('Giff','9-3','in','In · bye still open'),('Frenches','6-6','in','In · locked into third'),('Craig','3-9','out','Out'),('Abeln','1-11','out','Out')]) + '</div>' + \
+ P("Four teams are in, two are out, and four are playing for the last two spots, all of them On the Right. Tom and Rusty play each other Sunday, so one of them drops to 5-8.",
+   "On the Left, the only thing left is the bye. Schwanz has it if he wins out. If he beats Abeln first, Giff needs to win at Schwanz's in Week 14 and outscore him by more than 232 points over the two weeks.") + '</div>'
 
+# ---- high scores
+def hsrow(rk, o, line, sc, now=False):
+    return f'<div class="hsr{" now" if now else ""}"><span class="hk p8">{rk}</span><span class="hn">{o}<small>{line}</small></span><span class="hv">{sc}</span></div>'
+def machine(t, yrs, color, rows):
+    return f'<div class="hs" style="--c:{color}"><div class="t p8">{t}</div><div class="yr">{yrs}</div>' + ''.join(hsrow(*r) for r in rows) + '</div>'
+VA = '<em>vs Abeln</em>'
+hiscores = '<div class="pane">' + P("Scores jumped in 2011 and again in 2023, so one board would just be the last four seasons. Three machines instead, top five on each, regular season and playoffs.") + \
+ '<div class="hsm">' + \
+ machine('High Scores','1991-2010','#2fe0d4',[('1st','Woody','2007 · Wk 6 · '+VA,'103'),('2nd','Abeln','2001 · Wk 9 · vs Woody','102'),('3rd','Chad','2008 · Wk 8 · vs Ricer','91'),('4th','Frenches','2010 · Wk 5 · vs Craig','89'),('4th','Chad','2010 · Wk 3 · vs Ferries','89')]) + \
+ machine('High Scores','2011-2022','#ffb14e',[('1st','Ferries','2022 · Wk 8 · '+VA,'153'),('2nd','Schwanz','2018 · Wk 1 · vs Ricer','150'),('3rd','Ferries','2022 · Playoffs · vs Ricer','148'),('3rd','Schwanz','2014 · Wk 8 · '+VA,'148'),('5th','Tom','2021 · Wk 5 · '+VA,'145')]) + \
+ machine('High Scores','2023-2026','#ff3f8e',[('1st','Ferries','2023 · Wk 5 · vs Tom','200.32'),('2nd','Ferries','2023 · Wk 3 · vs Chad','193.84'),('3rd','Schwanz','2025 · Wk 5 · '+VA,'187.30'),('4th','Craig','2024 · Playoffs · vs Frenches','185.26'),('5th','Schwanz','2024 · Wk 10 · vs Giff','182.84')]) + '</div>' + \
+ P("Abeln is on the wrong end of five of the fifteen. He's also on the board himself, with 102 in 2001, the second-best score of the first twenty years. Woody, who is no longer in the league, beat that by one point six years later, against Abeln.",
+   "Schwanz is on the boards four times. Sunday he plays Abeln. His 182.6 in Week 4 missed the newest machine by a quarter of a point, and the score it couldn't pass is also his.",
+   "Rusty has 59 weekly high scores, second only to Ricer's 60. Neither one is on any of these boards. Giff isn't either.",
+   "The Ferries are on them four times. That has been noted, by the Ferries.") + '</div>'
+
+# ---- streaks
+streaks = '<div class="sb">' + \
+ machine('Losing Streaks','Since 1993 · regular season','#ff6b6b',[('1st','Giff','2014 Wk 8 to 2015 Wk 4','11'),('1st','Chad','2018 Wk 4 to 2019 Wk 1','11'),('3rd','Abeln','2026 Wk 3 to Wk 12','10',True),('3rd','Rusty','2023 Wk 14 to 2024 Wk 9','10'),('3rd','Tom','2016 Wk 12 to 2017 Wk 8','10')]) + \
+ machine('Winning Streaks','Since 1993 · regular season','#b6ff3b',[('1st','Giff','2020 Wk 9 to 2021 Wk 11','16'),('2nd','Schwanz','2011 Wk 8 to 2012 Wk 3','10'),('2nd','Rusty','2020 Wk 5 to 2021 Wk 1','10'),('2nd','Woody','2005 Wk 1 to Wk 10','10'),('2nd','Downs','2001 Wk 13 to 2002 Wk 8','10'),('6th','Schwanz','2026 Wk 4 to Wk 12','9',True)]) + '</div>' + \
+ '<div class="pane">' + P("Streaks carry across seasons, and playoff games don't count either way.",
+   "Giff has the longest winning streak in league history and a share of the longest losing streak. Nobody else is at the top of both.",
+   "Abeln's ten is the worst of his career. His old mark was nine, from 2013 into 2014. One more and he's next to Giff and Chad. Schwanz is at nine, and one more ties his own best. It's the same game.",
+   "Rusty hasn't won two in a row all season. Tom has. He's won his last two. Chad has lost three straight.") + \
+ '<div class="strk" id="strk"></div></div>'
 tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.",
   "Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.") + '<div class="tix">' + ''.join(
   f'<div class="tk{" new" if w==12 else ""}">Wk {w} {nm(o)}<small>{s}</small></div>' for w,o,s in [(1,'Craig','166.2'),(2,'Derek','164.0'),(3,'Frenches','158.2'),(4,'Schwanz','182.6'),(5,'Ricer','156.9'),(6,'Schwanz','141.5'),(7,'Derek','141.7'),(8,'Frenches','133.6'),(9,'Ricer','157.8'),(10,'Rusty','174.5'),(11,'Schwanz','153.5'),(12,'Tom','149.5')]) + '</div></div>' + \
@@ -316,7 +352,7 @@ corner = '<div class="pane"><div class="ooo"><div class="scr"><div class="sign">
  "Chad started Bo Nix against that Pittsburgh defense on Friday and got 1.4. Nobody's talking about that one.") + '''<div class="rail"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#000" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg><p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p></div></div>'''
 
 luck = '<div class="pane">' + P('"Against the league" is the record each owner would have if he played all nine others every week. The meter is the gap between that and the real record.',
- "Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.") + '<ul class="tilt" id="tilt"></ul><div class="strk" id="strk"></div></div>'
+ "Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.") + '<ul class="tilt" id="tilt"></ul></div>'
 
 roster = [('in','Ricer','Division · bye'),('in','Schwanz','In · bye on the line'),('in','Giff','In · bye on the line'),('in','Frenches','In · third on the Left'),
  ('cn','Derek','One win'),('cn','Chad','One spot, three players'),('cn','Rusty','One spot, three players'),('cn','Tom','One spot, three players'),
@@ -327,10 +363,7 @@ cont = '<div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd
 JS = prev[prev.index('// Golden Tee:'):prev.index('// Continue?')]
 JS = JS.replace('<div class="hh px">','<div class="hh">').replace('<span class="res px">','<span class="res">').replace('<span class="res t px">','<span class="res t">').replace('<span class="res h px">','<span class="res h">')
 JS = JS.replace("const col=r.d>=0?'#b6ff3b':'#ff6b6b'","const col=r.d>=0?'#ffb14e':'#ff3f8e'")
-TET = '''const lines=[['Last spot','On the Right','#ffa94d',9,false],['Ferries','Any win','#29e0d6',9,false],['Ricer','The Right and the bye','#b6ff3b',10,true],['Schwanz','In','#b6ff3b',10,true],['Giff','In','#b6ff3b',10,true],['Frenches','In','#b6ff3b',10,true]];
-document.getElementById('stack').innerHTML=lines.map(([n,sub,col,f,clr],k)=>{const gapAt=k===0?6:8;let c='';for(let i=0;i<10;i++) c+=(f<10&&i===gapAt)?'<i class="gap"></i>':'<i></i>';
-  return `<div class="ln${clr?' clr':''}" style="--b:${col}"><div class="nm">${n}<small>${sub}</small></div><div class="cells">${c}</div></div>`;}).join('');
-'''
+TET = ''
 CD = "const cd=document.getElementById('cd');let n=9;const t=setInterval(()=>{n--;cd.textContent=n;if(n<=1)clearInterval(t);},900);"
 
 html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script><script src="assets/issues.js"></script><script src="assets/common.js"></script>\n<script>window.WEEK={id:\'2026-wk13\',wk:13,last:[],games:[]};</script>\n<script src="assets/review.js"></script>\n</head><body>\n<div class="ix">\n' + cover + f'''
@@ -339,18 +372,19 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
     <li><b>Ricer</b> clinches the Right by losing by 53</li>
     <li><b>Abeln vs. Schwanz:</b> ten straight vs. nine straight</li>
     <li><b>Rusty's nine holes</b> against Tom</li>
-    <li><b>Two old Packers,</b> one broken cabinet</li>
+    <li><b>High scores:</b> fifteen of them, five against Abeln</li>
   </ul>
   <div class="ix-nav" data-live="nav"></div>
 
   <section id="news">{band('Week 12','The Short Version','','s1')}{news}</section>
   <section id="featured">{band('Game of the Week','Ten Straight vs. Nine Straight','Abeln vs. Schwanz · On the Left','s2')}{feat}</section>
+  <section id="tetris">{band('Two weeks left','The Playoff Picture','4 in · 2 out · 4 alive for 2 spots','s4')}{tetris}</section>
   <section id="scores">{band('Week 12','Box Scores','','s3')}<div class="bxs">{boxes}</div></section>
-  <section id="board">{band('Through Week 12','The Standings','','s4')}{standings}</section>
-  <section id="tetris">{band('Two weeks left','The Playoff Picture','','s2')}{tetris}</section>
+  <section id="hiscores">{band('1991 to now','High Scores','Three machines, fifteen names','s2',True)}{hiscores}</section>
+  <section id="streaks">{band('1993 to now','Streaks','The longest runs, both directions','s5')}{streaks}</section>
   <section id="tickets">{band('The weekly $20','Tom Cashes In','','s1')}{tickets}</section>
   <section id="floor">{band('Week 13','The Rest of the Week','Golden Tee below · Tecmo Bowl next week','s3')}{games}</section>
-  <section id="tee">{band("Rusty's game",'Rusty vs. Tom','On the Right · both 5-7 · one spot left','s5')}{tee}</section>
+  <section id="tee">{band("Rusty's game",'Rusty vs. Tom','On the Right · both 5-7 · two spots, four teams','s5')}{tee}</section>
   <section id="corner">{band('Back corner','Out of Order','Two old Packers','s4')}{corner}</section>
   <section id="luck">{band('Luck','The Luck Meter','','s2')}{luck}</section>
   <section id="continue">{cont}</section>

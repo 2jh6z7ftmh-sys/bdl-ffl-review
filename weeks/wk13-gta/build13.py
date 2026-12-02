@@ -340,9 +340,9 @@ games = dd + ''.join([
     P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
       "Somebody punched in the code for Ricer. He lost the last level by 53 and cleared it anyway. Thirty lives will do that. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
- mu('Schwanz','10-2','Giff','9-3','vs','Next week · Week 14 · the Left and the bye','Dragon\'s Lair','Fifty cents a try','#ffe14d',
-    P("Schwanz has the bye if he wins out. If he beats Abeln Sunday, Giff has to beat him in Week 14 and make up more than 232 points across the two weeks.",
-      "Dragon's Lair was easier, and nobody finished that either."),
+ mu('Schwanz','10-2','Giff','9-3','vs','Next week · Week 14 · the Left and the bye','Spectre','Flag Rally','#7dff9b',
+    P("Schwanz is carrying the flags. He has the bye if he wins out.",
+      "In Flag Rally, the only way to take another player's flags is to blow up the tank carrying them. If Schwanz beats Abeln Sunday, Giff has to blow him up in Week 14 by more than 232 points across the two weeks."),
     '')])
 
 

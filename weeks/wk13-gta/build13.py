@@ -267,7 +267,7 @@ boxes = ''.join([
  box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
  box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed.",'Rusty',True),
  box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season.",'Ricer',False),
- box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.",'Frenches',True),
+ box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight. Somewhere in a New Mexico landfill there's room for one more cartridge.",'Frenches',True),
  box('Craig',132.5,'Chad',74.7,"Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
 
 def stand(title, rows):

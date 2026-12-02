@@ -266,9 +266,9 @@ dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the s
 boxes = ''.join([
  box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
  box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed.",'Rusty',True),
- box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season.",'Ricer',False),
+ box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Enter your initials.",'Ricer',False),
  box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight. Somewhere in a New Mexico landfill there's room for one more cartridge.",'Frenches',True),
- box('Craig',132.5,'Chad',74.7,"Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
+ box('Craig',132.5,'Chad',74.7,"Player select: Craig took Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
 
 def stand(title, rows):
     out = ''
@@ -369,6 +369,17 @@ cont = '<div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd
 
 JS = prev[prev.index('// Golden Tee:'):prev.index('// Continue?')]
 JS = JS.replace('<div class="hh px">','<div class="hh">').replace('<span class="res px">','<span class="res">').replace('<span class="res t px">','<span class="res t">').replace('<span class="res h px">','<span class="res h">')
+JS = JS[:JS.index('const holes=[')] + r'''const holes=[
+ [4,'Wentworth','The series','25 wins','47 wins','R','Ernie Els won the World Match Play at Wentworth seven times. Rusty has had this match close to two-to-one since 1991, 47-25-1. Tom won the first one, 37-14.'],
+ [5,'Valderrama','Season points','1,479.8','1,605.9','R','The most in the league, and a 5-7 record to show for it. Colin Montgomerie won eight European money titles and no majors. Rusty would like a word.'],
+ [4,'The Belfry, 10th','Last week','149.5','148.4','T','Tom went for the green and took the $20 by 1.1. Rusty laid up.'],
+ [4,'Crans-sur-Sierre','The $20','1 ticket','1 ticket','H','One apiece this season. Seve won here once by chipping over a wall. Nobody is chipping over anything for twenty dollars.'],
+ [4,'Carnoustie, 18th','The keeper, $13 each','DeVonta Smith','Brock Bowers','T','Smith caught for 45.0 last week. Bowers went on IR on Sunday. Somewhere, Jean van de Velde is rolling up his pants.'],
+ [3,'Medinah','Playoff meetings','1 win','3 wins','R','Rusty is 3-1. Tom\'s one was the most recent, the 2021 semifinal, 109-64. Everybody gets one Medinah. That was his.'],
+ [5,'Royal Lytham, 16th','Best score in the series','161.1','141.0','T','Tom put up 161.1 on Rusty in 2023, a Seve round out of the car park that he has never come close to again. Rusty\'s best against Tom is the 141.0 from Week 2.'],
+ [4,'St Andrews, Road Hole','The record','5-7','5-7','H','Dead even, which is how they got here. Nobody wins the Road Hole. You just get off it.'],
+ [4,'Le Golf National, 18th','Week 14','at the Ferries','vs. Abeln','R','Tom finishes with the Ferries. Rusty finishes with a team that has lost ten straight. Water down the left, and it\'s still a gimme.']];''' + JS[JS.index('const shapes='):]
+JS = JS.replace('holes.forEach(([par,q,t,r,wn,txt],k)=>','holes.forEach(([par,crs,q,t,r,wn,txt],k)=>').replace('Hole ${k+1} · Par ${par}','Hole ${k+1} · ${crs} · Par ${par}')
 JS = JS.replace("const col=r.d>=0?'#b6ff3b':'#ff6b6b'","const col=r.d>=0?'#ffb14e':'#ff3f8e'")
 TET = ''
 CD = "const cd=document.getElementById('cd');let n=9;const t=setInterval(()=>{n--;cd.textContent=n;if(n<=1)clearInterval(t);},900);"

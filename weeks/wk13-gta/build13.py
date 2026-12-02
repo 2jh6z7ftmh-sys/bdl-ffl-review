@@ -378,7 +378,7 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
   </ul>
   <div class="ix-nav" data-live="nav"></div>
 
-  <section id="news">{band('Week 12','The Short Version','','s1')}{news}</section>
+  <section id="news">{band('Week 12','Previously','','s1')}{news}</section>
   <section id="tetris">{band('Two weeks left','The Playoff Picture','4 in · 2 out · 4 alive for 2 spots','s4')}{tetris}</section>
   <section id="scores">{band('Week 12','Box Scores','','s3')}<div class="bxs">{boxes}</div></section>
   <section id="hiscores">{band('1991 to now','High Scores','Three machines, fifteen names','s2',True)}{hiscores}</section>

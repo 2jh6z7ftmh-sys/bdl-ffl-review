@@ -335,8 +335,7 @@ games = dd + ''.join([
       "Somebody punched in the code for Ricer. He lost the last level by 53 and cleared it anyway. Thirty lives will do that. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
  mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
-    P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
-      "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo. Leave Rodgers on the bench. He'll want to call the plays."),
+    P("Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo. Leave Rodgers on the bench. He'll want to call the plays."),
     '')])
 
 

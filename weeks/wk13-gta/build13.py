@@ -347,7 +347,7 @@ games = dd + ''.join([
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
-      <p style="color:#e2f3e7">Both are 5-7, and Sunday there can be only one. Rusty has owned this series in every decade since 1991. He's swept Brindley twelve times. Tom has returned the favor three times, the last in 2015. They tied once, 31-31, twenty years ago this week. Since 2022 they've split every season. Nobody splits this one.</p><div class="clr"></div><div class="holes" id="holes"></div>
+      <p style="color:#e2f3e7">Both are 5-7, and Sunday there can be only one. Rusty has had Brindley's number for 35 years: twelve sweeps to Tom's three, and Tom's last one was 2015. They even tied once, 31-31, twenty years ago this week. Lately it's been dead even, a split every season since 2022. This one doesn't split.</p><div class="clr"></div><div class="holes" id="holes"></div>
       <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser goes home.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 

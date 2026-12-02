@@ -57,6 +57,7 @@ CSS = r'''
 .s5{background:linear-gradient(160deg,#0f5a68 0,#1e9e6e 55%,#ffd27a 100%)}
 
 /* panes */
+.pts{margin:4px 0 0;padding-left:20px}.pts li{font-size:17px;line-height:1.5;margin:0 0 8px}.pts li::marker{color:var(--sun)}
 .pane{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:18px 16px}
 .pane + .pane{margin-top:18px}
 .lede{font:400 clamp(28px,7.4vw,44px)/1.02 Anton,sans-serif;text-transform:uppercase;transform:skewX(-6deg);color:#fff;margin:0 0 16px;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:3px 3px 0 #000}
@@ -249,7 +250,12 @@ def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
 
 # ---------- copy ----------
 news = '''<div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p>''' + P(
- "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.") + '</div>'
+ "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.") + '''<ul class="pts">
+<li>On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out.</li>
+<li>On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, playing for what's left.</li>
+<li>Rusty scored 148.4, missed the $20 by 1.1, and took the lead for the season's points, 1,605.9 to Schwanz's 1,600.8.</li>
+<li>Schwanz has won nine straight. Abeln has lost ten. They play each other Sunday.</li>
+</ul></div>'''
 
 dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the series 27-24',
   'Double Dragon','Same side, until the last level','#ff3f8e',

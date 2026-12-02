@@ -263,7 +263,7 @@ feat = mu('Abeln','1-11 · L10','Schwanz','10-2 · W9','vs','On the Left · Schw
 
 boxes = ''.join([
  box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
- box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty missed the $20 by 1.1 and took the lead for the season's points.",'Rusty',True),
+ box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed. Rusty missed the $20 by 1.1 and took the lead for the season's points.",'Rusty',True),
  box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Ricer lost by 53.2 and clinched the Right anyway.",'Ricer',False),
  box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.",'Frenches',True),
  box('Craig',132.5,'Chad',74.7,"Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
@@ -316,7 +316,7 @@ streaks = '<div class="sb">' + \
  '<div class="pane">' + P("Streaks carry across seasons, and playoff games don't count either way.",
    "Giff has the longest winning streak in league history and a share of the longest losing streak. Nobody else is at the top of both.",
    "Abeln's ten is the worst of his career. His old mark was nine, from 2013 into 2014. One more and he's next to Giff and Chad. Schwanz is at nine, and one more ties his own best. It's the same game.",
-   "Rusty hasn't won two in a row all season. Tom has. He's won his last two. Chad has lost three straight.") + \
+   "Rusty hasn't won two in a row all season. Tom has. He's won his last two. Chad has lost three straight. Rodgers has been cut twice in two years. Everybody's dealing with something.") + \
  '<div class="strk" id="strk"></div></div>'
 tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.",
   "Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.") + '<div class="tix">' + ''.join(
@@ -332,7 +332,7 @@ games = ''.join([
     'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
  mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
     P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",
-      "Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually, even for Giff. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
+      "Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually. McCarthy got thirteen years out of Rodgers in Green Bay, and look how that ended. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
     'Craig','duo-kombat-2002.jpg','Giff and Chewy, 2002.'),
  mu('Ricer','9-3','Frenches','6-6','vs','Nothing on the line · Ricer leads the series 17-6','Contra','Thirty lives','#2fc4e0',
     P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
@@ -340,21 +340,22 @@ games = ''.join([
     'Ricer'),
  mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
     P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
-      "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo."),
+      "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo. Leave Rodgers on the bench. He'll want to call the plays."),
     '')])
 
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
       <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7, and the loser drops to 5-8 with one week left.</p><div class="clr"></div><div class="holes" id="holes"></div>
-      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
+      <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 
 corner = '<div class="pane"><div class="ooo"><div class="scr"><div class="sign">Broken. Do not insert coins.</div><div class="go p8">Game Over</div><div class="ps"><span>1P Rodgers</span><span>2P McCarthy</span></div><svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div></div>' + P(
- 'On Tuesday, Nov. 24, the Steelers benched Aaron Rodgers for Mason Rudolph, and Rodgers says he heard it from his tight end. On Wednesday he went on Pat McAfee\'s show and said Mike McCarthy came late to a quarterback meeting and fell asleep in it, and that McCarthy broke a halftime huddle against the Eagles with "1-2-3 Packers."',
- 'McCarthy said Rodgers had issued an ultimatum. About an hour after the show, the Steelers released him. "That ship has sailed," Rodgers said. Two days later, Rudolph and the Steelers beat Denver 27-5.',
- "Thirteen years together in Green Bay, and they couldn't share one machine for a full season in Pittsburgh. Player 1 says Player 2 was asleep at the stick. Player 2 says Player 1 kept grabbing both joysticks. Rodgers spent eighteen seasons telling Green Bay what was wrong with Green Bay. Pittsburgh got the abridged edition. The last time these two split up, in 2018, McCarthy was the one carrying a box to the car. This time it's Rodgers, and he's doing it on live TV.",
- "Chad started Bo Nix against that Pittsburgh defense on Friday and got 1.4. Nobody's talking about that one.") + '''<div class="rail"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#000" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg><p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p></div></div>'''
+ "Thirteen years in Green Bay to get sick of each other. In Pittsburgh they didn't make it to Thanksgiving.",
+ "Green Bay spent most of two decades listening to Rodgers explain what was wrong with Green Bay. Pittsburgh got the director's cut, live on McAfee, in one sitting. Then they each blamed the other on camera, and every Packer fan in this league agreed with both of them.",
+ "If McCarthy really broke a Steelers huddle with \"1-2-3 Packers,\" it's the most honest thing anybody in Pittsburgh has said all year.",
+ "Green Bay traded him. The Jets cut him. Pittsburgh cut him faster. At some point you look at who was in the room every time.",
+ "Chad started Bo Nix against that same Pittsburgh defense and got 1.4. Nobody's talking about that one either.") + '''<div class="rail"><svg viewBox="0 0 64 76" aria-hidden="true"><path d="M10 26 L54 26 L48 74 L16 74 Z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M14 26 L18 74 M24 26 L26 74 M34 26 L34 74 M44 26 L42 74 M52 26 L48 74" stroke="#e8312b" stroke-width="4"/><g fill="#fff4c9" stroke="#000" stroke-width="1.5"><circle cx="16" cy="22" r="7"/><circle cx="27" cy="16" r="8"/><circle cx="39" cy="18" r="8"/><circle cx="49" cy="22" r="7"/><circle cx="32" cy="8" r="6"/><circle cx="22" cy="26" r="5"/><circle cx="43" cy="27" r="5"/></g></svg><p>Up at the rail, every Packers fan in the league is eating popcorn like it's a music video, with not one shit to give. R-E-L-A-X. It's Pittsburgh's problem now.</p></div></div>'''
 
 luck = '<div class="pane">' + P('"Against the league" is the record each owner would have if he played all nine others every week. The meter is the gap between that and the real record.',
  "Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.") + '<ul class="tilt" id="tilt"></ul></div>'
@@ -378,6 +379,7 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
     <li><b>Abeln vs. Schwanz:</b> ten straight vs. nine straight</li>
     <li><b>Rusty's nine holes</b> against Tom</li>
     <li><b>High scores:</b> fifteen of them, five against Abeln</li>
+    <li><b>Two old Packers,</b> one broken cabinet</li>
   </ul>
   <div class="ix-nav" data-live="nav"></div>
 

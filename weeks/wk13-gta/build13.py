@@ -370,15 +370,15 @@ cont = '<div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd
 JS = prev[prev.index('// Golden Tee:'):prev.index('// Continue?')]
 JS = JS.replace('<div class="hh px">','<div class="hh">').replace('<span class="res px">','<span class="res">').replace('<span class="res t px">','<span class="res t">').replace('<span class="res h px">','<span class="res h">')
 JS = JS[:JS.index('const holes=[')] + r'''const holes=[
- [4,'Wentworth','The series','25 wins','47 wins','R','Ernie Els won the World Match Play at Wentworth seven times. Rusty has had this match close to two-to-one since 1991, 47-25-1. Tom won the first one, 37-14.'],
- [5,'Valderrama','Season points','1,479.8','1,605.9','R','The most in the league, and a 5-7 record to show for it. Colin Montgomerie won eight European money titles and no majors. Rusty would like a word.'],
+ [4,'Wentworth','The series','25 wins','47 wins','R','Ernie Els won seven World Match Plays here. Rusty has run this one about the same way since 1991, 47-25-1. Tom won the first one, 37-14, and has been chasing it ever since.'],
+ [5,'Valderrama','Season points','1,479.8','1,605.9','R','Most points in the league, and 5-7. Monty won eight European money titles and zero majors. Rusty can relate.'],
  [4,'The Belfry, 10th','Last week','149.5','148.4','T','Tom went for the green and took the $20 by 1.1. Rusty laid up.'],
- [4,'Crans-sur-Sierre','The $20','1 ticket','1 ticket','H','One apiece this season. Seve won here once by chipping over a wall. Nobody is chipping over anything for twenty dollars.'],
- [4,'Carnoustie, 18th','The keeper, $13 each','DeVonta Smith','Brock Bowers','T','Smith caught for 45.0 last week. Bowers went on IR on Sunday. Somewhere, Jean van de Velde is rolling up his pants.'],
- [3,'Medinah','Playoff meetings','1 win','3 wins','R','Rusty is 3-1. Tom\'s one was the most recent, the 2021 semifinal, 109-64. Everybody gets one Medinah. That was his.'],
- [5,'Royal Lytham, 16th','Best score in the series','161.1','141.0','T','Tom put up 161.1 on Rusty in 2023, a Seve round out of the car park that he has never come close to again. Rusty\'s best against Tom is the 141.0 from Week 2.'],
- [4,'St Andrews, Road Hole','The record','5-7','5-7','H','Dead even, which is how they got here. Nobody wins the Road Hole. You just get off it.'],
- [4,'Le Golf National, 18th','Week 14','at the Ferries','vs. Abeln','R','Tom finishes with the Ferries. Rusty finishes with a team that has lost ten straight. Water down the left, and it\'s still a gimme.']];''' + JS[JS.index('const shapes='):]
+ [4,'Crans-sur-Sierre','The $20','1 ticket','1 ticket','H','One apiece this year. Seve once chipped over a wall here to win. Nobody is chipping over anything for twenty bucks.'],
+ [4,'Carnoustie, 18th','The keeper, $13 each','DeVonta Smith','Brock Bowers','T','Smith went for 45.0. Bowers went on IR. Somewhere Jean van de Velde is rolling up his pant legs.'],
+ [3,'Medinah','Playoff meetings','1 win','3 wins','R','Rusty is 3-1 against Tom in the playoffs. Tom\'s one was the 2021 semi, 109-64. Everybody gets one Medinah. That was Tom\'s.'],
+ [5,'Royal Lytham, 16th','Best score in the series','161.1','141.0','T','Tom hung 161.1 on Rusty in 2023. Seve out of the car park. Cinderella story. He hasn\'t been close since. Rusty\'s best against Tom is the 141.0 from Week 2.'],
+ [4,'St Andrews, Road Hole','The record','5-7','5-7','H','5-7 and 5-7. That\'s how you end up here. Nobody wins the Road Hole. You just get off it.'],
+ [4,'Le Golf National, 18th','Week 14','at the Ferries','vs. Abeln','R','Tom gets the Ferries in Week 14. Rusty gets Abeln, who hasn\'t won since September. Water down the left, and it\'s still a gimme.']];''' + JS[JS.index('const shapes='):]
 JS = JS.replace('holes.forEach(([par,q,t,r,wn,txt],k)=>','holes.forEach(([par,crs,q,t,r,wn,txt],k)=>').replace('Hole ${k+1} · Par ${par}','Hole ${k+1} · ${crs} · Par ${par}')
 JS = JS.replace("const col=r.d>=0?'#b6ff3b':'#ff6b6b'","const col=r.d>=0?'#ffb14e':'#ff3f8e'")
 TET = ''

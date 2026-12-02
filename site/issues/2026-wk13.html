@@ -309,15 +309,15 @@ figure.fl figcaption{font:500 13px/1.35 Barlow,sans-serif;color:var(--i-mute);pa
 
 // Golden Tee: par, hole, Tom, Rusty, winner (T/R/H), text
 const holes=[
- [4,'Wentworth','The series','25 wins','47 wins','R','Ernie Els won the World Match Play at Wentworth seven times. Rusty has had this match close to two-to-one since 1991, 47-25-1. Tom won the first one, 37-14.'],
- [5,'Valderrama','Season points','1,479.8','1,605.9','R','The most in the league, and a 5-7 record to show for it. Colin Montgomerie won eight European money titles and no majors. Rusty would like a word.'],
+ [4,'Wentworth','The series','25 wins','47 wins','R','Ernie Els won seven World Match Plays here. Rusty has run this one about the same way since 1991, 47-25-1. Tom won the first one, 37-14, and has been chasing it ever since.'],
+ [5,'Valderrama','Season points','1,479.8','1,605.9','R','Most points in the league, and 5-7. Monty won eight European money titles and zero majors. Rusty can relate.'],
  [4,'The Belfry, 10th','Last week','149.5','148.4','T','Tom went for the green and took the $20 by 1.1. Rusty laid up.'],
- [4,'Crans-sur-Sierre','The $20','1 ticket','1 ticket','H','One apiece this season. Seve won here once by chipping over a wall. Nobody is chipping over anything for twenty dollars.'],
- [4,'Carnoustie, 18th','The keeper, $13 each','DeVonta Smith','Brock Bowers','T','Smith caught for 45.0 last week. Bowers went on IR on Sunday. Somewhere, Jean van de Velde is rolling up his pants.'],
- [3,'Medinah','Playoff meetings','1 win','3 wins','R','Rusty is 3-1. Tom\'s one was the most recent, the 2021 semifinal, 109-64. Everybody gets one Medinah. That was his.'],
- [5,'Royal Lytham, 16th','Best score in the series','161.1','141.0','T','Tom put up 161.1 on Rusty in 2023, a Seve round out of the car park that he has never come close to again. Rusty\'s best against Tom is the 141.0 from Week 2.'],
- [4,'St Andrews, Road Hole','The record','5-7','5-7','H','Dead even, which is how they got here. Nobody wins the Road Hole. You just get off it.'],
- [4,'Le Golf National, 18th','Week 14','at the Ferries','vs. Abeln','R','Tom finishes with the Ferries. Rusty finishes with a team that has lost ten straight. Water down the left, and it\'s still a gimme.']];const shapes=['M42 110 C28 92 50 78 38 58 C28 42 52 30 42 14','M28 110 C40 88 28 74 46 56 C60 42 40 28 48 12','M42 108 C40 82 44 56 42 24','M46 110 C36 90 56 78 48 58 C38 40 28 30 36 14','M36 110 C52 92 36 70 48 52 C58 40 46 26 42 12','M42 106 C44 84 36 64 42 28','M26 110 C30 86 56 78 56 56 C58 36 36 28 40 12','M50 110 C40 86 48 64 36 48 C28 34 42 24 42 12','M42 110 C34 92 54 80 44 60 C36 44 52 28 44 12'];
+ [4,'Crans-sur-Sierre','The $20','1 ticket','1 ticket','H','One apiece this year. Seve once chipped over a wall here to win. Nobody is chipping over anything for twenty bucks.'],
+ [4,'Carnoustie, 18th','The keeper, $13 each','DeVonta Smith','Brock Bowers','T','Smith went for 45.0. Bowers went on IR. Somewhere Jean van de Velde is rolling up his pant legs.'],
+ [3,'Medinah','Playoff meetings','1 win','3 wins','R','Rusty is 3-1 against Tom in the playoffs. Tom\'s one was the 2021 semi, 109-64. Everybody gets one Medinah. That was Tom\'s.'],
+ [5,'Royal Lytham, 16th','Best score in the series','161.1','141.0','T','Tom hung 161.1 on Rusty in 2023. Seve out of the car park. Cinderella story. He hasn\'t been close since. Rusty\'s best against Tom is the 141.0 from Week 2.'],
+ [4,'St Andrews, Road Hole','The record','5-7','5-7','H','5-7 and 5-7. That\'s how you end up here. Nobody wins the Road Hole. You just get off it.'],
+ [4,'Le Golf National, 18th','Week 14','at the Ferries','vs. Abeln','R','Tom gets the Ferries in Week 14. Rusty gets Abeln, who hasn\'t won since September. Water down the left, and it\'s still a gimme.']];const shapes=['M42 110 C28 92 50 78 38 58 C28 42 52 30 42 14','M28 110 C40 88 28 74 46 56 C60 42 40 28 48 12','M42 108 C40 82 44 56 42 24','M46 110 C36 90 56 78 48 58 C38 40 28 30 36 14','M36 110 C52 92 36 70 48 52 C58 40 46 26 42 12','M42 106 C44 84 36 64 42 28','M26 110 C30 86 56 78 56 56 C58 36 36 28 40 12','M50 110 C40 86 48 64 36 48 C28 34 42 24 42 12','M42 110 C34 92 54 80 44 60 C36 44 52 28 44 12'];
 let up=0,out='';
 holes.forEach(([par,crs,q,t,r,wn,txt],k)=>{ if(wn==='R')up++; if(wn==='T')up--;
   const st=up===0?'All square':(up>0?'Rusty '+up+' up':'Tom '+(-up)+' up');

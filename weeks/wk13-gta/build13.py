@@ -260,7 +260,7 @@ news = '''<div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched 
 dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the series 27-24',
   'Double Dragon','Same side, until the last level','#ff3f8e',
   P("Roommates on Broom Street, same side of the screen for years. Sunday is the last level, where the two brothers turn on each other.",
-    "Schwanz won the Week 8 meeting 112.2 to 80.0, and the 2025 semifinal before that. Ten straight losses meets nine straight wins, and one of them ends Sunday. Abeln keeps waking up to the same Sunday."),
+    "Schwanz won the Week 8 meeting 112.2 to 80.0, and the 2025 semifinal before that. Ten straight losses meets nine straight wins, and one of them ends Sunday."),
   'Schwanz')
 
 boxes = ''.join([
@@ -328,26 +328,26 @@ tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season wi
 
 games = dd + ''.join([
  mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2',"Winner Stays On",'Quarter on the glass','#ff7a1a',
-    P("The Ferries won game one, 141.7 to 130.3 in Week 7, and they're still on the stick. Chad's quarter is on the glass. The usual wager, except it's $200: a sweep means he covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows.",
+    P("The Ferries won game one, 141.7 to 130.3 in Week 7, and they're still on the stick. Chad's quarter is on the glass, and it's a $200 quarter: a sweep means he covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows.",
       "One more win and the Ferries are in. A win puts Chad at 6-6 and back in it. A loss and he has to beat Ricer in Week 14 and then wait on everybody else."),
     'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
  mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
-    P("Craig is out, which leaves him the best job in the league: spoiler. Pain don't hurt. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",
+    P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",
       "Rusty beat him by 47.7 last week, and luck runs out eventually. McCarthy got thirteen years out of Rodgers in Green Bay, and look how that ended. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
     'Craig','duo-kombat-2002.jpg','Giff and Chewy, 2002.'),
  mu('Ricer','9-3','Frenches','6-6','vs','Nothing on the line · Ricer leads the series 17-6','Contra','Up, up, down, down...','#2fc4e0',
     P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
-      "Somebody punched in the code for Ricer. He lost the last level by 53 and cleared it anyway. Thirty lives will do that. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Life moves pretty fast. Ricer can take the day off. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
+      "Somebody punched in the code for Ricer. He lost the last level by 53 and cleared it anyway. Thirty lives will do that. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
  mu('Schwanz','10-2','Giff','9-3','vs','Next week · Week 14 · the Left and the bye','Spectre','Flag Rally','#7dff9b',
     P("Schwanz is carrying the flags. He has the bye if he wins out.",
-      "In Flag Rally, the only way to take another player's flags is to blow up the tank carrying them. If Schwanz beats Abeln Sunday, Giff has to blow him up in Week 14 by more than 232 points across the two weeks. Welcome to the party, pal."),
+      "In Flag Rally, the only way to take another player's flags is to blow up the tank carrying them. If Schwanz beats Abeln Sunday, Giff has to blow him up in Week 14 by more than 232 points across the two weeks."),
     '')])
 
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
-      <p style="color:#e2f3e7">Both are 5-7, and Sunday there can be only one. Rusty has owned this series in every decade since 1991. He's swept Tom twelve times. Tom has returned the favor three times, the last in 2015. They tied once, 31-31, twenty years ago this week. Since 2022 they've split every season. Nobody splits this one.</p><div class="clr"></div><div class="holes" id="holes"></div>
+      <p style="color:#e2f3e7">Both are 5-7, and one of them is done Sunday. Not wounded. Out of the game. Rusty has owned this series in every decade since 1991. He's swept Tom twelve times. Tom has returned the favor three times, the last in 2015. They tied once, 31-31, twenty years ago this week. Since 2022 they've split every season. Nobody splits this one.</p><div class="clr"></div><div class="holes" id="holes"></div>
       <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser goes home.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 

@@ -250,21 +250,19 @@ def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
 # ---------- copy ----------
 news = '''<div class="pane"><p class="lede">Ricer lost by 53.2 <em>and clinched the Right.</em></p>''' + P(
  "Tom beat him 149.5 to 96.3, the week's high score and Tom's first $20 of the season. The Ferries lost too, 140.5 to 111.0 at Schwanz's place, and Ricer beat the Ferries twice this year, so the tiebreaker is his. The Right and its bye belong to Ricer with two weeks to play.",
- "On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out. All that's left is the bye, and Schwanz plays at Giff's in Week 14.",
- "On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.",
- "Rusty scored 148.4, missed the $20 by 1.1, and took the lead for the season's points, 1,605.9 to Schwanz's 1,600.8.") + '<p style="margin:0">Schwanz has won nine straight. Abeln has lost ten. They play each other Sunday.</p></div>'
+ "On the Left, the field is set: Schwanz (10-2), Giff (9-3) and the Frenches (6-6) are in. Craig and Abeln are out.",
+ "On the Right, the Ferries are 7-5 and one win from a spot. Chad, Rusty and Tom are all 5-7, chasing the last one.") + '</div>'
 
-feat = mu('Abeln','1-11 · L10','Schwanz','10-2 · W9','vs','On the Left · Schwanz leads the series 27-24',
+dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the series 27-24',
   'Double Dragon','Same side, until the last level','#ff3f8e',
-  P("Roommates on Broom Street, same side of the screen for years. Sunday is the last level, the one where the two brothers have to turn on each other, and one streak dies.",
-    "Schwanz has won nine straight. A tenth ties his own best, from 2011 into 2012. Abeln has lost ten straight. An eleventh ties the league record, which belongs to Giff and Chad, both of whom recovered nicely.",
-    "Last week Josh Allen, Abeln's $40 keeper, scored 3.5. Jahmyr Gibbs, Schwanz's $30 keeper, scored 50.2. They last met in Week 8, Schwanz 112.2 to 80.0, and before that in the 2025 semifinal, Schwanz again. A win keeps the Left's bye in Schwanz's own hands."),
-  'Schwanz', feat=True)
+  P("Roommates on Broom Street, same side of the screen for years. Sunday is the last level, where the two brothers turn on each other.",
+    "Schwanz won the Week 8 meeting 112.2 to 80.0, and the 2025 semifinal before that. Ten straight losses meets nine straight wins, and one of them ends Sunday."),
+  'Schwanz')
 
 boxes = ''.join([
  box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
- box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed. Rusty missed the $20 by 1.1 and took the lead for the season's points.",'Rusty',True),
- box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season. Ricer lost by 53.2 and clinched the Right anyway.",'Ricer',False),
+ box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed.",'Rusty',True),
+ box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season.",'Ricer',False),
  box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.",'Frenches',True),
  box('Craig',132.5,'Chad',74.7,"Craig started Caleb Williams over Jared Goff for the second straight week. Last week that cost him. This week Williams scored 27.3 to Goff's 15.8. Chad started Bo Nix at Pittsburgh and got 1.4, for his third straight low score.",'Chad',False)])
 
@@ -288,7 +286,7 @@ def well(title, rows):
     return f'<div><h3 class="gt">{title}</h3><div class="well">{out}</div></div>'
 tetris = '<div class="pane">' + chip('Tetris','Two weeks left','#8f86c4') + \
  '<div class="cnt"><div class="k1"><b>4</b><span class="p8">In</span></div><div class="k2"><b>4</b><span class="p8">Alive</span></div><div class="k3"><b>2</b><span class="p8">Out</span></div><div class="k4"><b>2</b><span class="p8">Spots left</span></div></div>' + \
- '<div class="wells">' + well('On the Right',[('Ricer','9-3','in','Clinched the Right and the bye'),('Derek','7-5','one','In with one more win'),('Chad','5-7','alive','Alive'),('Rusty','5-7','alive','Alive · most points in the league'),('Tom','5-7','alive','Alive')]) + \
+ '<div class="wells">' + well('On the Right',[('Ricer','9-3','in','Clinched the Right and the bye'),('Derek','7-5','one','In with one more win'),('Chad','5-7','alive','Alive'),('Rusty','5-7','alive','Alive'),('Tom','5-7','alive','Alive')]) + \
  well('On the Left',[('Schwanz','10-2','in','In · bye still open'),('Giff','9-3','in','In · bye still open'),('Frenches','6-6','in','In · locked into third'),('Craig','3-9','out','Out'),('Abeln','1-11','out','Out')]) + '</div>' + \
  P("Four teams are in, two are out, and four are playing for the last two spots, all of them On the Right. Tom and Rusty play each other Sunday, so one of them drops to 5-8.",
    "On the Left, the only thing left is the bye. Schwanz has it if he wins out. If he beats Abeln first, Giff needs to win at Schwanz's in Week 14 and outscore him by more than 232 points over the two weeks.") + '</div>'
@@ -316,7 +314,7 @@ streaks = '<div class="sb">' + \
  '<div class="pane">' + P("Streaks carry across seasons, and playoff games don't count either way.",
    "Giff has the longest winning streak in league history and a share of the longest losing streak. Nobody else is at the top of both.",
    "Abeln's ten is the worst of his career. His old mark was nine, from 2013 into 2014. One more and he's next to Giff and Chad. Schwanz is at nine, and one more ties his own best. It's the same game.",
-   "Rusty hasn't won two in a row all season. Tom has. He's won his last two. Chad has lost three straight. Rodgers has been cut twice in two years. Everybody's dealing with something.") + \
+   "Rusty hasn't won two in a row all season. Tom has. He's won his last two. Rodgers has been cut twice in two years. Everybody's dealing with something.") + \
  '<div class="strk" id="strk"></div></div>'
 tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.",
   "Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.") + '<div class="tix">' + ''.join(
@@ -324,19 +322,19 @@ tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season wi
   '<div class="pane">' + chip('Pac-Man','Low score','#ffe14d') + P("Chad again. Three weeks, 1.7 points apart. That's not a slump, that's a setting. Pac-Man eats the dots, and three weeks running Chad has been the dots. Chad and Abeln are tied with four low scores each.") + \
   '<div class="lows"><div><b class="gt">75.2</b><span>Wk 10</span></div><div><b class="gt">76.4</b><span>Wk 11</span></div><div><b class="gt">74.7</b><span>Wk 12</span></div></div></div>'
 
-games = ''.join([
+games = dd + ''.join([
  mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2','NBA Jam',"He's heating up",'#ff7a1a',
     P("One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.",
-      "Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.",
+      "Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.",
       "It's also the money game. The Ferries took the first one, and a sweep means Chad covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows."),
     'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
  mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
     P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",
-      "Giff is 50-58 against the whole league and 9-3 for real. Rusty beat him by 47.7 last week, and luck runs out eventually. McCarthy got thirteen years out of Rodgers in Green Bay, and look how that ended. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
+      "Rusty beat him by 47.7 last week, and luck runs out eventually. McCarthy got thirteen years out of Rodgers in Green Bay, and look how that ended. Craig finally started Caleb Williams on the right Sunday and scored 132.5. Giff won in Week 3, 112.9 to 105.3."),
     'Craig','duo-kombat-2002.jpg','Giff and Chewy, 2002.'),
  mu('Ricer','9-3','Frenches','6-6','vs','Nothing on the line · Ricer leads the series 17-6','Contra','Thirty lives','#2fc4e0',
     P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
-      "Ricer clinched with a 53-point loss. Somebody gave that man thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
+      "Somebody gave Ricer thirty lives. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
  mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
     P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
@@ -376,22 +374,20 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
 <div class="ix-in">
   <ul class="coverlines">
     <li><b>Ricer</b> clinches the Right by losing by 53</li>
-    <li><b>Abeln vs. Schwanz:</b> ten straight vs. nine straight</li>
-    <li><b>Rusty's nine holes</b> against Tom</li>
-    <li><b>High scores:</b> fifteen of them, five against Abeln</li>
+    <li><b>Game of the Week:</b> Rusty vs. Tom, nine holes</li>
+        <li><b>High scores:</b> fifteen of them, five against Abeln</li>
     <li><b>Two old Packers,</b> one broken cabinet</li>
   </ul>
   <div class="ix-nav" data-live="nav"></div>
 
   <section id="news">{band('Week 12','The Short Version','','s1')}{news}</section>
-  <section id="featured">{band('Game of the Week','Ten Straight vs. Nine Straight','Abeln vs. Schwanz · On the Left','s2')}{feat}</section>
   <section id="tetris">{band('Two weeks left','The Playoff Picture','4 in · 2 out · 4 alive for 2 spots','s4')}{tetris}</section>
   <section id="scores">{band('Week 12','Box Scores','','s3')}<div class="bxs">{boxes}</div></section>
   <section id="hiscores">{band('1991 to now','High Scores','Three machines, fifteen names','s2',True)}{hiscores}</section>
   <section id="streaks">{band('1993 to now','Streaks','The longest runs, both directions','s5')}{streaks}</section>
   <section id="tickets">{band('The weekly $20','Tom Cashes In','','s1')}{tickets}</section>
-  <section id="floor">{band('Week 13','The Rest of the Week','Golden Tee below · Tecmo Bowl next week','s3')}{games}</section>
-  <section id="tee">{band("Rusty's game",'Rusty vs. Tom','On the Right · both 5-7 · two spots, four teams','s5')}{tee}</section>
+  <section id="tee">{band('Game of the Week','Rusty vs. Tom','On the Right · both 5-7','s5')}{tee}</section>
+  <section id="floor">{band('Week 13','The Rest of the Week','Tecmo Bowl next week','s3')}{games}</section>
   <section id="corner">{band('Back corner','Out of Order','Two old Packers','s4')}{corner}</section>
   <section id="luck">{band('Luck','The Luck Meter','','s2')}{luck}</section>
   <section id="continue">{cont}</section>

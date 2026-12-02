@@ -327,7 +327,8 @@ tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season wi
 games = ''.join([
  mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2','NBA Jam',"He's heating up",'#ff7a1a',
     P("One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.",
-      "Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else."),
+      "Chad's last three: 75.2, 76.4, 74.7. Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.",
+      "It's also the money game. The Ferries took the first one, and a sweep means Chad covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows."),
     'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
  mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
     P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",

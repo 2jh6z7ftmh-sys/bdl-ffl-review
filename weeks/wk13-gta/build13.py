@@ -264,7 +264,7 @@ dd = mu('Abeln','1-11','Schwanz','10-2','vs','On the Left · Schwanz leads the s
   'Schwanz')
 
 boxes = ''.join([
- box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle, the play that always worked in Tecmo, caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
+ box('Derek',111.0,'Schwanz',140.5,"Jahmyr Gibbs ran for 205 yards and three touchdowns, 50.2 points, Bo Jackson numbers on a $30 keeper. Jaxon Smith-Njigba (27.8) and Dak (25.5) kept the Ferries close. Then the Bears tight end over the middle caught one ball for five yards, fumbled, and finished at -0.5. Nine straight for Schwanz.",'Schwanz',True),
  box('Giff',100.7,'Rusty',148.4,"Chuba Hubbard ran for 198 yards and three scores (44.0) and Jonathan Taylor added 32.9. Mahomes scored 7.1, and it didn't matter. The Bears defense gave up 33 and scored Giff one point. Rusty has been informed.",'Rusty',True),
  box('Tom',149.5,'Ricer',96.3,"DeVonta Smith, Tom's $13 keeper, caught for 45.0. Javonte Williams added 33.3 and Bucky Irving 31.7. Tom's best score since 2023 and his first $20 of the season.",'Ricer',False),
  box('Frenches',131.9,'Abeln',87.3,"D'Andre Swift (29.2) and Bijan Robinson (26.3) did the work. Ja'Marr Chase scored 2.5 and nobody noticed. Josh Allen, the $40 keeper, scored 3.5 for the Syndicate. Ten straight, same wall every week, like the Battletoads tunnel.",'Frenches',True),
@@ -293,7 +293,7 @@ tetris = '<div class="pane">' + chip('Tetris','Two weeks left','#8f86c4') + \
  '<div class="wells">' + well('On the Right',[('Ricer','9-3','in','Clinched the Right and the bye'),('Derek','7-5','one','In with one more win'),('Chad','5-7','alive','Alive'),('Rusty','5-7','alive','Alive'),('Tom','5-7','alive','Alive')]) + \
  well('On the Left',[('Schwanz','10-2','in','In · bye still open'),('Giff','9-3','in','In · bye still open'),('Frenches','6-6','in','In · locked into third'),('Craig','3-9','out','Out'),('Abeln','1-11','out','Out')]) + '</div>' + \
  P("Four teams are in, two are out, and four are playing for the last two spots, all of them On the Right. Tom and Rusty play each other Sunday, so one of them drops to 5-8.",
-   "On the Left, the only thing left is the bye. Schwanz has it if he wins out. If he beats Abeln first, Giff needs to win at Schwanz's in Week 14 and outscore him by more than 232 points over the two weeks.") + '</div>'
+   "On the Left, the only thing left is the bye, and it comes down to Schwanz and Giff.") + '</div>'
 
 # ---- high scores
 def hsrow(rk, o, line, sc, now=False):
@@ -340,8 +340,9 @@ games = dd + ''.join([
     P("The one game on the board with no stakes. Ricer has the Right and the bye. The Frenches are locked into third on the Left.",
       "Somebody punched in the code for Ricer. He lost the last level by 53 and cleared it anyway. Thirty lives will do that. He finally has a good reason to leave his best players on the bench, which has never stopped him before. Ja'Marr Chase scored 2.5 for the Frenches last week, so they may already be resting theirs. Ricer won the last one, 149.4 to 105.6 in 2025."),
     'Ricer'),
- mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
-    P("Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo. Leave Rodgers on the bench. He'll want to call the plays."),
+ mu('Schwanz','10-2','Giff','9-3','vs','Next week · Week 14 · the Left and the bye','Dragon\'s Lair','Fifty cents a try','#ffe14d',
+    P("Schwanz has the bye if he wins out. If he beats Abeln Sunday, Giff has to beat him in Week 14 and make up more than 232 points across the two weeks.",
+      "Dragon's Lair was easier, and nobody finished that either."),
     '')])
 
 
@@ -379,7 +380,6 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
     <li><b>Ricer</b> clinches the Right by losing by 53</li>
     <li><b>Game of the Week:</b> Rusty vs. Tom, nine holes</li>
         <li><b>High scores:</b> fifteen of them, five against Abeln</li>
-    <li><b>Two old Packers,</b> one broken cabinet</li>
   </ul>
   <div class="ix-nav" data-live="nav"></div>
 
@@ -390,8 +390,7 @@ html = head + '<style>' + CSS + '</style>\n<script src="assets/data.js"></script
   <section id="streaks">{band('1993 to now','Streaks','The longest runs, both directions','s5')}{streaks}</section>
   <section id="tickets">{band('The weekly $20','Tom Cashes In','','s1')}{tickets}</section>
   <section id="tee">{band('Game of the Week','Rusty vs. Tom','On the Right · both 5-7','s5')}{tee}</section>
-  <section id="floor">{band('Week 13','The Rest of the Week','Tecmo Bowl next week','s3')}{games}</section>
-  <section id="corner">{band('Back corner','Out of Order','Two old Packers','s4')}{corner}</section>
+  <section id="floor">{band('Week 13','The Rest of the Week','','s3')}{games}</section>
   <section id="luck">{band('Luck','The Luck Meter','','s2')}{luck}</section>
   <section id="continue">{cont}</section>
   <div class="ix-nav" data-live="nav"></div>

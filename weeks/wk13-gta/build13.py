@@ -345,7 +345,7 @@ tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a'
       <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 
-corner = '<div class="pane"><div class="ooo"><div class="scr"><div class="sign">Broken. Do not insert coins.</div><div class="go p8">Game Over</div><div class="ps"><span>1P Rodgers</span><span>2P McCarthy</span></div><svg class="crack" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="M210 0 L190 40 L214 62 L170 98 L196 120 L160 160 M190 40 L150 50 M214 62 L262 80" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none"/></svg></div></div>' + P(
+corner = '<div class="pane">' + P(
  "Thirteen years in Green Bay to get sick of each other. In Pittsburgh they didn't make it to Thanksgiving.",
  "Green Bay spent most of two decades listening to Rodgers explain what was wrong with Green Bay. Pittsburgh got the director's cut, live on McAfee, in one sitting. Then they each blamed the other on camera, and every Packer fan in this league agreed with both of them.",
  "If McCarthy really broke a Steelers huddle with \"1-2-3 Packers,\" it's the most honest thing anybody in Pittsburgh has said all year.",
@@ -356,8 +356,8 @@ luck = '<div class="pane">' + P('"Against the league" is the record each owner w
  "Rusty and Schwanz are both 74-34 against the league. Schwanz is 10-2. Rusty is 5-7. Giff is 50-58 against the league and 9-3, and Rusty finally shook the machine last week.") + '<ul class="tilt" id="tilt"></ul></div>'
 
 roster = [('in','Ricer','Division · bye'),('in','Schwanz','In · bye on the line'),('in','Giff','In · bye on the line'),('in','Frenches','In · third on the Left'),
- ('cn','Derek','One win'),('cn','Chad','One spot, three players'),('cn','Rusty','One spot, three players'),('cn','Tom','One spot, three players'),
- ('go','Craig','Game over · spoiler'),('go','Abeln','Game over · one from the record')]
+ ('cn','Derek','One win'),('cn','Chad','Alive'),('cn','Rusty','Alive'),('cn','Tom','Alive'),
+ ('go','Craig','Out · spoiler'),('go','Abeln','Out · one from the record')]
 cont = '<div class="cont"><div class="q p8">Continue?</div><div class="d" id="cd">9</div><div class="ins p8 blink">Insert coin</div><ul class="roster">' + ''.join(
  f'<li class="{c}"><img src="{IMG}sq-{o.lower()}.jpg" alt=""><div><b>{nm(o)}</b><small>{t}</small></div></li>' for c,o,t in roster) + '</ul></div>'
 

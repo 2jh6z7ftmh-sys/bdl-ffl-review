@@ -347,7 +347,7 @@ games = dd + ''.join([
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
       <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
-      <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7, and the loser is out. Even with a Week 14 win, he'd lose every tiebreaker that matters.</p><div class="clr"></div><div class="holes" id="holes"></div>
+      <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7. The loser is out.</p><div class="clr"></div><div class="holes" id="holes"></div>
       <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty would like it noted that he is the only Packers fan in this matchup and has not once blamed the coach. Rusty needs an Olazabal Sunday. The loser goes home.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 

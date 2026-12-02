@@ -63,9 +63,9 @@ CSS = r'''
 .lede em{font-style:normal;color:var(--sun)}
 
 /* old-game call-out chip */
-.chip{display:inline-flex;align-items:center;gap:8px;background:#000;border:2px solid var(--c,#ff3f8e);padding:7px 10px;margin:0 0 12px}
-.chip b{font-size:10px;color:var(--c,#ff3f8e)}
-.chip span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;background:#000;border:3px solid var(--c,#ff3f8e);padding:12px 14px;margin:0 0 14px;box-shadow:4px 4px 0 #000}
+.chip b{font-size:clamp(16px,4.4vw,24px);color:var(--c,#ff3f8e);text-shadow:3px 3px 0 #2a0d3f}
+.chip span{font:400 22px/1 VT323,monospace;letter-spacing:.05em;color:#fff}
 
 /* box scores: two portrait panels, scores overprinted */
 .bxs{display:grid;grid-template-columns:1fr;gap:18px}
@@ -144,26 +144,29 @@ CSS = r'''
 .lows div{flex:1;text-align:center;background:#000;border:3px solid #000;padding:10px 4px;box-shadow:4px 4px 0 #ff3f8e}
 .lows b{display:block;font-size:30px;color:#fff}.lows span{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;color:var(--i-mute)}
 
-/* matchups: split portrait header */
+/* matchups: the game is the header */
 .mtch{background:#1c0f38;border:4px solid #000;box-shadow:7px 7px 0 #000;margin-bottom:30px}
-.mtch .hdr{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#000;aspect-ratio:16/9;overflow:hidden}
-.mtch .hdr img{width:100%;height:100%;object-fit:cover;display:block}
-.mtch .hdr .a{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
-.mtch .hdr .b{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);margin-left:-12%;width:112%}
-.mtch .hdr .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) skewX(-7deg);font-size:clamp(36px,10vw,60px);color:#ffe14d}
-.mtch .hdr .ta,.mtch .hdr .tb{position:absolute;bottom:8px;font-size:clamp(22px,6.4vw,38px);line-height:1}
-.mtch .hdr .ta{left:10px}.mtch .hdr .tb{right:10px;text-align:right}
-.mtch .hdr .ta small,.mtch .hdr .tb small{display:block;font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.1em;-webkit-text-stroke:0;text-shadow:0 1px 3px #000;color:var(--sun);transform:none}
+.gh{background:#000;border-bottom:4px solid var(--c);padding:22px 14px 16px;text-align:center}
+.gn{font-size:clamp(22px,6.4vw,44px);line-height:1.15;color:var(--c);text-shadow:4px 4px 0 #2a0d3f,0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.gq{margin-top:10px;font:400 clamp(24px,6vw,34px)/1 VT323,monospace;color:#fff;letter-spacing:.06em}
+.feat .gn{font-size:clamp(26px,8vw,58px)}
+.who{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:12px;align-items:center;padding:14px 16px;border-bottom:2px solid #000;background:linear-gradient(90deg,#2a0d5c,#1c0f38 50%,#2a0d5c)}
+.who img{width:64px;height:64px;object-fit:cover;border:3px solid #000;display:block}
+.who .vt{text-align:center;font-size:clamp(20px,5vw,30px);line-height:1.05}
+.who .vt small{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--sun);-webkit-text-stroke:0;text-shadow:none}
+.who .vt span{color:var(--c)}
 .mtch .bd{padding:16px}
 .mtch .meta{font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--i-cool);margin:0 0 12px}
-.mtch figure{margin:4px 0 14px!important;border:4px solid #000;max-width:none}.mtch figure img{display:block;width:100%;height:auto}
-.mtch figcaption{font:500 14px/1.4 Barlow,sans-serif;color:var(--i-mute);padding:8px 10px;background:#000}
+figure.fl{float:right;width:40%;max-width:340px;margin:4px 0 12px 18px!important;border:3px solid #000;box-shadow:5px 5px 0 var(--c,#000)}
+figure.fl img{display:block;width:100%;height:auto}
+figure.fl figcaption{font:500 13px/1.35 Barlow,sans-serif;color:var(--i-mute);padding:6px 8px;background:#000}
+@media(max-width:600px){figure.fl{width:48%;margin-left:12px!important}figure.fl figcaption{font-size:11px}}
+.clr{clear:both}
 .pick{display:block;margin-top:6px;font:600 13px/1.3 Barlow,sans-serif;color:var(--i-mute);letter-spacing:0;text-transform:none}
-.mtch.feat .hdr{aspect-ratio:16/8}
 
 /* golden tee call-out */
 .tee{background:#0a2a19;border:4px solid #000;box-shadow:7px 7px 0 #000;padding:16px}
-.tee figure{margin:0 0 16px;border:4px solid #000}.tee figure img{width:100%;display:block}
+
 .tee figcaption{font:500 14px/1.4 Barlow,sans-serif;color:#cfe9d7;padding:8px 10px;background:#000}
 .holes{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:760px){.holes{grid-template-columns:1fr 1fr}}
@@ -234,11 +237,12 @@ def box(a, sa, b, sb, recap, pick, hit):
     return f'''<div class="bx"><div class="duo">{side(a,sa,wa,'1P')}{side(b,sb,not wa,'2P')}</div><div class="tx"><p>{recap}</p><div class="pk">Our pick: {nm(pick)}, {g.replace('<b>','').replace('</b>','').replace('<i>','').replace('</i>','').lower()}</div></div></div>'''
 
 def mu(a, ra, b, rb, sep, meta, game, gnote, color, body, pick, photo=None, cap=None, feat=False):
-    fig = f'<figure><img src="{IMG}{photo}" alt=""><figcaption>{cap}</figcaption></figure>' if photo else ''
-    return f'''<article class="mtch{' feat' if feat else ''}">
-  <div class="hdr"><div class="a"><img src="{IMG}gta-{a.lower()}.jpg" alt=""></div><div class="b"><img src="{IMG}gta-{b.lower()}.jpg" alt=""></div>
-    <div class="ta gt">{nm(a)}<small>{ra}</small></div><div class="vs gt">{sep}</div><div class="tb gt">{nm(b)}<small>{rb}</small></div></div>
-  <div class="bd">{chip(game, gnote, color)}<p class="meta">{meta}</p>{fig}{body}<span class="pick">Our pick: {pick}</span></div>
+    fig = f'<figure class="fl"><img src="{IMG}{photo}" alt=""><figcaption>{cap}</figcaption></figure>' if photo else ''
+    pk = f'<span class="pick">Our pick: {pick}</span>' if pick else ''
+    return f'''<article class="mtch{' feat' if feat else ''}" style="--c:{color}">
+  <header class="gh"><div class="gn p8">{game}</div><div class="gq">{gnote}</div></header>
+  <div class="who"><img src="{IMG}sq-{a.lower()}.jpg" alt=""><div class="vt gt">{nm(a)} <small>{ra}</small> <span>{sep}</span> {nm(b)} <small>{rb}</small></div><img src="{IMG}sq-{b.lower()}.jpg" alt=""></div>
+  <div class="bd"><p class="meta">{meta}</p>{fig}{body}{pk}<div class="clr"></div></div>
 </article>'''
 
 def P(*ps): return ''.join(f'<p>{p}</p>' for p in ps)
@@ -336,12 +340,12 @@ games = ''.join([
  mu('Schwanz','10-2','Giff','9-3','at','Next week · Week 14 · the Left and the bye','Tecmo Bowl','Next week','#3a7bff',
     P("Around 1994, some of the roommates ran a full Tecmo season. Derek, Giff and Rusty were in it for sure. Nobody can say who won, which may be the most honest stat in this issue.",
       "Week 14 is the whole Tecmo issue, and the headliner is Schwanz at Giff for the Left. Bring Bo."),
-    'Next week')])
-games = games.replace('<span class="pick">Our pick: Next week</span>', '')
+    '')])
+
 
 tee = '<div class="tee">' + chip('Golden Tee','Match play, nine holes','#3cff7a') + f'''
-      <figure><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
-      <div class="holes" id="holes"></div>
+      <figure class="fl" style="--c:#3cff7a"><img src="{IMG}duo-tee-2001.jpg" alt="Golf carts on the course, 2001"><figcaption>Golden Tee never made you wait on the group ahead.</figcaption></figure>
+      <p style="color:#e2f3e7">Nine holes, match play, one stat per hole. Rusty leads the series 47-25-1 and has the most points in the league. Tom has the hotter hand. Both are 5-7, and the loser drops to 5-8 with one week left.</p><div class="clr"></div><div class="holes" id="holes"></div>
       <div class="final"><b class="gt">Rusty 1 up after nine</b><span>The back nine is Sunday. Rusty needs an Olazabal Sunday. The loser will need a lot of help to make the playoffs.</span><span class="pick" style="color:#9fd8b0">Our pick: Rusty</span></div>
     </div>'''
 

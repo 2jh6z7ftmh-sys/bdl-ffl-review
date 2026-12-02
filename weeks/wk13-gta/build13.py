@@ -323,14 +323,13 @@ streaks = '<div class="sb">' + \
 tickets = '<div class="pane">' + P("Tom cashed his first ticket of the season with 149.5. Schwanz still has the most, three. The Ferries, the Frenches and Ricer have two each, and Craig, Rusty and Tom one. Giff, Chad and Abeln haven't been to the counter.",
   "Rusty finished 1.1 behind Tom. The $300 for the season's most points is his to lose: Rusty 1,605.9, Schwanz 1,600.8, two weeks to go.") + '<div class="tix">' + ''.join(
   f'<div class="tk{" new" if w==12 else ""}">Wk {w} {nm(o)}<small>{s}</small></div>' for w,o,s in [(1,'Craig','166.2'),(2,'Derek','164.0'),(3,'Frenches','158.2'),(4,'Schwanz','182.6'),(5,'Ricer','156.9'),(6,'Schwanz','141.5'),(7,'Derek','141.7'),(8,'Frenches','133.6'),(9,'Ricer','157.8'),(10,'Rusty','174.5'),(11,'Schwanz','153.5'),(12,'Tom','149.5')]) + '</div></div>' + \
-  '<div class="pane">' + chip('Pac-Man','Low score','#ffe14d') + P("Chad again. Three weeks, 1.7 points apart. That's not a slump, that's a setting. Pac-Man eats the dots, and three weeks running Chad has been the dots. Chad and Abeln are tied with four low scores each.") + \
+  '<div class="pane">' + chip('Pac-Man','Level 256','#ffe14d') + P("Low score: Chad again. Three weeks, 1.7 points apart. The machine isn't broken. That's just where Chad's game ends. Chad and Abeln are tied with four low scores each.") + \
   '<div class="lows"><div><b class="gt">75.2</b><span>Wk 10</span></div><div><b class="gt">76.4</b><span>Wk 11</span></div><div><b class="gt">74.7</b><span>Wk 12</span></div></div></div>'
 
 games = dd + ''.join([
- mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2','NBA Jam',"He's heating up",'#ff7a1a',
-    P("One win and the Ferries are in. They won the first meeting, 141.7 to 130.3 in Week 7, and would like it on the record that they are 7-5.",
-      "Nobody at this cabinet has said \"he's heating up\" in three weeks. A win puts him at 6-6 and back in the race for the last spot. A loss and he has to beat Ricer in Week 14 and then wait on everybody else.",
-      "It's also the money game. The Ferries took the first one, and a sweep means Chad covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows."),
+ mu('Derek','7-5','Chad','5-7','at','On the Right · Chad leads the series 39-27-2',"Winner Stays On",'Quarter on the glass','#ff7a1a',
+    P("The Ferries won game one, 141.7 to 130.3 in Week 7, and they're still on the stick. Chad's quarter is on the glass, and it's a $200 quarter: a sweep means he covers the Ferries' entry fee next year. That's the rule. Chad would like it on the record that he knows.",
+      "One more win and the Ferries are in. A win puts Chad at 6-6 and back in it. A loss and he has to beat Ricer in Week 14 and then wait on everybody else."),
     'Ferries','duo-jam-1997.jpg','Tom, Marv, Rusty, Schwanz, Woody, Abeln and Derek, 1997.'),
  mu('Giff','9-3','Craig','3-9','vs','On the Left · Giff leads the series 21-16','Mortal Kombat','Finish him','#e8312b',
     P("Craig is out, which leaves him the best job in the league: spoiler. Giff is still alive for the bye, and a loss here all but hands it to Schwanz before Week 14 starts.",

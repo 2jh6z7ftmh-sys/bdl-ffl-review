@@ -1,0 +1,21 @@
+year,week,type,owner_a,score_a,owner_b,score_b,placeholder,cbs_verified,src
+2026,10,reg,Derek,173.9,Tom,114.4,0,yes,CBS 2026
+2026,10,reg,Craig,123.6,Ricer,170.3,0,yes,CBS 2026
+2026,10,reg,Rusty,174.5,Frenches,150.7,0,yes,CBS 2026
+2026,10,reg,Abeln,107.8,Giff,123.9,0,yes,CBS 2026
+2026,10,reg,Chad,75.2,Schwanz,125.9,0,yes,CBS 2026
+2026,11,reg,Rusty,126.7,Derek,134.6,0,yes,CBS 2026
+2026,11,reg,Ricer,120.2,Abeln,82.1,0,yes,CBS 2026
+2026,11,reg,Giff,119.3,Frenches,96.7,0,yes,CBS 2026
+2026,11,reg,Chad,76.4,Tom,119.2,0,yes,CBS 2026
+2026,11,reg,Schwanz,153.5,Craig,92.2,0,yes,CBS 2026
+2026,12,reg,Derek,111.0,Schwanz,140.5,0,yes,CBS 2026
+2026,12,reg,Giff,100.7,Rusty,148.4,0,yes,CBS 2026
+2026,12,reg,Tom,149.5,Ricer,96.3,0,yes,CBS 2026
+2026,12,reg,Frenches,131.9,Abeln,87.3,0,yes,CBS 2026
+2026,12,reg,Craig,132.5,Chad,74.7,0,yes,CBS 2026
+2026,13,reg,Derek,117.3,Chad,75.1,0,yes,CBS 2026 final
+2026,13,reg,Abeln,94.2,Schwanz,129.3,0,yes,CBS 2026 final
+2026,13,reg,Tom,108.6,Rusty,120.2,0,yes,CBS 2026 final
+2026,13,reg,Giff,111.0,Craig,118.9,0,yes,CBS 2026 final
+2026,13,reg,Ricer,112.4,Frenches,152.4,0,yes,CBS 2026 final

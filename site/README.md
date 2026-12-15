@@ -1,6 +1,6 @@
 # Bullwinkle's Dance League website
 
-Static site (no build step). Netlify publishes this folder as-is.
+Static site (no build step). Cloudflare Pages publishes this folder as-is (build command blank, output directory `site`). `_headers` and `_redirects` here are read by the host.
 Live at: https://bullwinkles.kosiorek.com
 
 ## Weekly update
@@ -16,7 +16,7 @@ An issue can be a page of the site instead of a PDF or embedded file: `issues/20
 `assets/review.css` (layout) and `assets/review.js` (issue nav plus blocks that fill from `data.js`: last week's
 scores and pick grades, standings, the weekly high and low, this week's games with the all-time series, luck, streaks).
 Set `window.WEEK` in the page, add the issue to `assets/issues.js` with `"native": true`, and add its line to
-`_redirects` above the catch-all. Dashed boxes are copy still to write. `weeks/wk12-hairmetal/render12.py`
+`_redirects` above the catch-all, with the target written without `.html` (for example `/review/2026/week-15  /issues/2026-wk15  200`). Dashed boxes are copy still to write. `weeks/wk12-hairmetal/render12.py`
 makes the screenshots, the cover thumb and the 1200x630 link-preview image.
 
 ## Pages

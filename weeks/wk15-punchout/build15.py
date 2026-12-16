@@ -67,7 +67,7 @@ BYES = [
 OUT = [
  ("Chad", "5-9", "The defending champion came out charging with 168.3 in Week 4 and spent most of the rest of the year getting up off the mat. Doc has a chocolate bar for him and suggests he skip it."),
  ("Tom", "5-9", "Tom gave up 1,819.7 points, the most in the league, and kept firing at the same steady pace the whole way. Steady was never the problem; everybody he fought seemed to be having their best night."),
- ("Craig", "5-9", "Craig opened with 166.2, then went 1-9 before winning his last three, the last of them knocking the Frenches around on Sunday. Von Kaiser always did look better once class was dismissed. Menasha High just won T-Mobile's million-dollar contest to rebuild Calder Stadium, and the new ticket office should be named after Sandy."),
+ ("Craig", "5-9", "Craig opened with 166.2, then went 1-9 before winning his last three, the last of them knocking the Frenches around on Sunday. Von Kaiser always did look better once class was dismissed. With Calder getting rebuilt, the new ticket office should be named after Sandy."),
  ("Abeln", "1-13", "Twelve straight losses, a new league record, one past Giff (2014-15) and Chad (2018-19). Abeln opens the undercard, as he did all season, and gets the first chocolate bar."),
 ]
 

@@ -6,6 +6,14 @@
 window.ISSUES = {
  "current": [
    {
+   "id": "2026-wk15",
+   "wk": 15,
+   "title": "Fight Night",
+   "web": "issues/2026-wk15.html",
+   "native": true,
+   "thumb": "thumbs/2026-wk15-1.jpg"
+  },
+   {
    "id": "2026-wk14",
    "wk": 14,
    "title": "Now Showing",

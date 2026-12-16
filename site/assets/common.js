@@ -1,6 +1,6 @@
 (function(){
 const D = window.BDL;
-const NAV = [['index.html','Home'],['review.html','FFL Review'],['records.html','Records'],['owners.html','Owners'],['rules.html','Rules']];
+const NAV = [['index.html','Home'],['/review/2026/week-15','Week 15'],['review.html','FFL Review'],['records.html','Records'],['owners.html','Owners'],['rules.html','Rules']];
 const here = (location.pathname.split('/').pop() || 'index.html');
 const page = here === 'owner.html' ? 'owners.html' : (here === 'issue.html' || location.pathname.startsWith('/review/')) ? 'review.html' : here;
 // clean issue link: 2026-wk09 -> /review/2026/week-9, 2006-left -> /review/2006/left (_redirects sends /review/* to issue.html)

@@ -67,7 +67,7 @@ BYES = [
 OUT = [
  ("Chad", "5-9", "The defending champion came out charging with 168.3 in Week 4 and spent most of the rest of the year getting up off the mat. Doc has a chocolate bar for him and suggests he skip it."),
  ("Tom", "5-9", "Tom gave up 1,819.7 points, the most in the league, and kept firing at the same steady pace the whole way. Steady was never the problem; everybody he fought seemed to be having their best night."),
- ("Craig", "5-9", "Craig opened with 166.2, then went 1-9 before winning his last three, the last of them knocking the Frenches around on Sunday. Von Kaiser always did look better once class was dismissed."),
+ ("Craig", "5-9", "Craig opened with 166.2, then went 1-9 before winning his last three, the last of them knocking the Frenches around on Sunday. Von Kaiser always did look better once class was dismissed. Menasha High just won T-Mobile's million-dollar contest to rebuild Calder Stadium, and the new ticket office should be named after Sandy."),
  ("Abeln", "1-13", "Twelve straight losses, a new league record, one past Giff (2014-15) and Chad (2018-19). Abeln opens the undercard, as he did all season, and gets the first chocolate bar."),
 ]
 
@@ -146,7 +146,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bye .s{font:600 12px/1 BC,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:4px 0 6px}
 .bye p{margin:0;font-size:15.5px}
 .ko{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:16px}
-.ko>div{border-top:3px solid var(--ink);padding:8px 0 12px}
+.ko>div{border-top:3px solid var(--ink);padding:8px 0 12px;display:grid;grid-template-columns:56px 1fr;grid-column-gap:10px;align-items:start}.ko img{width:56px;height:47px;object-fit:cover;border:2px solid var(--ink);margin-top:2px;image-rendering:pixelated}
 .ko b{font:800 19px/1 BC,sans-serif;text-transform:uppercase}.ko em{font:italic 600 13.5px/1 Barlow,sans-serif;color:var(--red);margin-left:6px}
 .ko .s{font:600 12px/1 BC,sans-serif;letter-spacing:.12em;color:var(--mute);margin:3px 0 4px}
 .ko p{margin:0;font-size:15.5px}
@@ -177,7 +177,7 @@ for _, o, _ in TAB: cnt[o] = cnt.get(o, 0) + 1
 mx = PTS[0][1]
 race = "".join(f'<div class="race{" top" if i == 0 else ""}"><span>{o}</span><div class="bar"><i style="width:{v/mx*100:.1f}%"></i></div><b>{v:,.1f}</b></div>' for i, (o, v) in enumerate(PTS))
 byes = "".join(f'<div class="bye">{logo(o)}<div><b>{nm(o)}</b><em>{FIGHTER[o]}</em><div class="s">{s}</div><p>{t}</p></div></div>' for o, s, t in BYES)
-ko = "".join(f'<div><b>{nm(o)}</b><em>{FIGHTER[o]}</em><div class="s">{r}</div><p>{t}</p></div>' for o, r, t in OUT)
+ko = "".join(f'<div>{logo(o)}<div><b>{nm(o)}</b><em>{FIGHTER[o]}</em><div class="s">{r}</div><p>{t}</p></div></div>' for o, r, t in OUT)
 
 doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Fight Night · FFL Review Week 15 · Bullwinkle's Dance League</title>
@@ -219,7 +219,7 @@ doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <section><div class="sh"><span class="tab">ROUND 1</span><h2>Ringside</h2></div>
 {"".join(fight(f) for f in FIGHTS)}</section>
 
-<section><div class="sh"><span class="tab">K.O.</span><h2>Hit the Showers</h2></div><div class="ko">{ko}</div></section>
+<section class="pb"><div class="sh"><span class="tab">K.O.</span><h2>Hit the Showers</h2></div><div class="ko">{ko}</div></section>
 
 <section class="pb"><div class="sh"><span class="tab">PURSE</span><h2>The Purse</h2></div>
 <p class="h3">The weekly $20, final</p>

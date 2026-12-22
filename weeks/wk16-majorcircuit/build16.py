@@ -27,7 +27,7 @@ rgap = round(SC["Rusty"] - SC["Derek"], 1)
 
 if LEFT == "Frenches":
     lead = f"The Frenches went the distance with Giff and took the decision, {f1(SC['Frenches'])} to {f1(SC['Giff'])}, after spending Monday night watching the Chiefs defense decide whether they had a season. One more sack and they didn't."
-    note = f"Ja'Marr Chase 27.1, Brock Purdy 24.5. Giff started Breece Hall, his $24 keeper, for 5.9 and slept on Rhamondre Stevenson (16.4) and Travis Etienne (14.4)."
+    note = f"Ja'Marr Chase 27.1, Brock Purdy 24.5. Iceman had Rhamondre Stevenson (16.4) and Travis Etienne (14.4) sitting behind Breece Hall (5.9), his $24 keeper, and hasn't figured it out yet."
     bout = dict(seeds=("3", "1"), series="Schwanz leads 21-19 since 2009 · 3-1 in the playoffs",
       body=["The Frenches are in their eighteenth season and still looking for the first title. They have lost four semifinals since 2018, and the three times they did get through, they lost the final by 50, 52 and 34. Ricer did it all three times, and he is standing on the other side of the bracket again.",
             "Schwanz put up 130.2 on his week off, with 35.1 from Tetairoa McMillan and 32.2 from Jahmyr Gibbs. C.J. Stroud gave him 8.9 and Tyler Higbee gave him 1.4, so the search for a tight end has been called off on account of not finding one.",
@@ -224,7 +224,7 @@ draft = "" if FINAL else '<div class="draft">DRAFT: Monday night not final</div>
 gradeline = "One for two." if hits == 1 else "Nothing for two. We'd like to thank the Ferries for their leadership."
 
 from headers import headers
-HCSS, HEAD = headers(LOGO, LEFT)["A"]   # Derek picked the arcade screen, then asked for both games in equal billing (12/22/26)
+HCSS, HEAD = headers(LOGO, LEFT, FIGHTER)["A"]   # Derek picked the arcade screen, then asked for both games in equal billing (12/22/26)
 css += HCSS
 doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>5 and 13 · FFL Review Week 16 · Bullwinkle's Dance League</title>

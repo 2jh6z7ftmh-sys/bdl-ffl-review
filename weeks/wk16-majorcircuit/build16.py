@@ -224,7 +224,7 @@ draft = "" if FINAL else '<div class="draft">DRAFT: Monday night not final</div>
 gradeline = "One for two." if hits == 1 else "Nothing for two. We'd like to thank the Ferries for their leadership."
 
 from headers import headers
-HCSS, HEAD = headers(LOGO, LEFT)["A"]   # Derek picked the arcade screen, 12/22/26
+HCSS, HEAD = headers(LOGO, LEFT)["A"]   # Derek picked the arcade screen, then asked for both games in equal billing (12/22/26)
 css += HCSS
 doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>5 and 13 · FFL Review Week 16 · Bullwinkle's Dance League</title>

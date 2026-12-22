@@ -1,22 +1,30 @@
 # Three header options for Week 16. Each entry is (css, html); build16.py uses the chosen one.
 def headers(L, LEFT="Frenches"):
     img = lambda o, c="": f'<img class="{c}" src="{L[o]}" alt="{o}">'
+    FIN = {"Rusty": (1, 6), "Ricer": (4, 7), "Frenches": (0, 3), "Schwanz": (2, 2), "Giff": (5, 3)}   # finals W-L; bars show the win share
+    def bout(a, h):
+        bar = lambda o: f'<div class="hp"><i style="width:{100*FIN[o][0]/sum(FIN[o]):.1f}%"></i></div>'
+        lab = lambda o: f'{o.upper()} {FIN[o][0]}-{FIN[o][1]}'
+        return f'''<div class="bt"><div class="hud"><div>{lab(a)}{bar(a)}</div><div class="r">{lab(h)}{bar(h)}</div></div>
+<div class="ring2"><div class="in">{img(a, "flip")}<b>AT</b>{img(h)}</div></div></div>'''
     A = ('''
-.hA{background:#0b0b10;color:#fff;border-bottom:8px solid var(--red);overflow:hidden}
-.hA .hud{max-width:760px;margin:0 auto;padding:14px 18px 10px;display:grid;grid-template-columns:1fr auto 1fr;grid-column-gap:14px;align-items:end;font:400 11px/1.3 PS2,monospace}
-.hA .hp{height:14px;border:2px solid #fff;margin-top:6px;background:#3a0508;display:flex}.hA .hp i{display:block;background:var(--gold)}
-.hA .r{text-align:right}.hA .r .hp{justify-content:flex-end}.hA .rd2{text-align:center;color:var(--gold);line-height:1.7}
+.hA{background:#0b0b10;color:#fff;border-bottom:8px solid var(--red);text-align:center;font:400 11px/1.6 PS2,monospace;overflow:hidden}
+.hA .tp{padding:16px 12px 14px;color:var(--gold)}
+.hA h1{font:400 clamp(32px,9vw,72px)/1.1 PS2,monospace;letter-spacing:-.02em;color:#fff;margin:10px 0 0;text-shadow:.09em .09em 0 var(--red)}
+.hA .bts{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;padding:0 14px 18px}
+.hA .bt{border:4px solid #fff;background:#0b0b10}
+.hA .hud{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:14px;padding:9px 10px 10px;text-align:left;font-size:10px}
+.hA .hp{height:12px;border:2px solid #fff;margin-top:4px;background:#3a0508;display:flex}.hA .hp i{display:block;background:var(--gold)}
+.hA .r{text-align:right}.hA .r .hp{justify-content:flex-end}
 .hA .ring2{position:relative;background:linear-gradient(#1b2a6b 0 62%,#2f7fc4 62% 100%)}
-.hA .ring2:before{content:"";position:absolute;left:0;right:0;top:20%;height:44%;background:linear-gradient(var(--red),var(--red)) 0 0/100% 7px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 7px no-repeat,linear-gradient(var(--red),var(--red)) 0 100%/100% 7px no-repeat}
-.hA .in{position:relative;max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px 18px 20px;grid-column-gap:14px}
-.hA .in img{width:100%;aspect-ratio:120/101;object-fit:cover;image-rendering:pixelated;border:5px solid #fff;display:block;box-shadow:0 0 0 3px #0b0b10}
+.hA .ring2:before{content:"";position:absolute;left:0;right:0;top:24%;height:40%;background:linear-gradient(var(--red),var(--red)) 0 0/100% 5px no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 5px no-repeat,linear-gradient(var(--red),var(--red)) 0 100%/100% 5px no-repeat}
+.hA .in{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;grid-column-gap:8px;padding:14px 12px}
+.hA .in img{width:100%;aspect-ratio:120/101;object-fit:cover;object-position:50% 20%;image-rendering:pixelated;border:4px solid #fff;display:block;box-shadow:0 0 0 3px #0b0b10}
+.hA .in b{font:400 13px/1 PS2,monospace;background:#0b0b10;border:3px solid #fff;padding:8px 6px 7px;color:var(--gold)}
 .flip{transform:scaleX(-1)}
-.hA .in h1{background:#0b0b10;border:4px solid #fff;padding:.45em .4em .3em;font:400 clamp(20px,5.6vw,42px)/1.25 PS2,monospace;color:#fff;margin:0;text-align:center;letter-spacing:0;text-shadow:.1em .1em 0 var(--red);white-space:normal}
-.hA .txt{background:#0b0b10;text-align:center;padding:13px 14px 15px;font:400 11px/1.8 PS2,monospace}.hA .txt b{color:var(--gold);font-weight:400}.hA .txt span{display:inline-block;margin:0 10px}
-@media(max-width:600px){.hA .hud{grid-column-gap:8px;font-size:9px;padding:12px 10px 9px}.hA .in{grid-column-gap:8px;padding:18px 10px 16px}.hA .in img{border-width:3px}.hA .in h1{border-width:3px}}''',
-    f'''<header class="hA"><div class="hud"><div>RUSTY 1-6<div class="hp"><i style="width:14.3%"></i></div></div><div class="rd2">FFL REVIEW<br>WEEK 16</div><div class="r">RICER 4-7<div class="hp"><i style="width:36.4%"></i></div></div></div>
-<div class="ring2"><div class="in">{img("Rusty","flip")}<h1>5<br>AND<br>13</h1>{img("Ricer")}</div></div>
-<div class="txt"><b>MAJOR CIRCUIT</b><br><span>RUSTY AT RICER</span> <span>{LEFT.upper()} AT SCHWANZ</span></div></header>''')
+@media(max-width:600px){.hA{font-size:10px}.hA .bts{grid-template-columns:1fr;grid-gap:10px;padding:0 12px 14px}.hA .in{padding:12px 26px}.hA .tp{padding:13px 8px 12px}}''',
+    f'''<header class="hA"><div class="tp">FFL REVIEW · WEEK 16 · MAJOR CIRCUIT<h1>5 AND 13</h1></div>
+<div class="bts">{bout("Rusty", "Ricer")}{bout(LEFT, "Schwanz")}</div></header>''')
     B = ('''
 .hB{background:#f2c230;color:#0d0d12;border-bottom:8px solid #0d0d12;text-align:center;padding:16px 14px 0;overflow:hidden}
 .hB .in{max-width:724px;margin:0 auto}

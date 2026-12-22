@@ -54,7 +54,7 @@ FIGHTS = [
  dict(circuit="Major Circuit · Bout 1", side="On the Right", away="Rusty", home="Ricer", seeds=("3", "1"),
   series="Ricer leads 43-39-4 since 1991 · 8-6 in the playoffs",
   body=["This is their eleventh semifinal against each other, and seven of the first ten were decided by three points or fewer. Rusty has won four of them, in 2001, 2008, 2010 and 2019, and then lost the final all four times. The last time, he squeezed by Ricer 107 to 105 and lost to Giff by 47.",
-        "Rusty had the most points in the league this year and went 0-3 in games decided by fewer than ten, which is hard to do by accident. He has lost fourteen semifinals. He would like you to know how good this team is.",
+        "Rusty had the most points in the league this year, went 0-3 in games decided by fewer than ten and has lost fourteen semifinals in his career, which is hard to do by accident.",
         "Ricer beat him twice this fall, 156.9 to 145.3 and 157.8 to 124.3, then warmed up for this with a 96.0 on his week off, the lowest score of the six teams in the playoffs. He has lost seven finals, more than anyone in the history of the league, and one of those was by a point with Tim Tebow starting.",
         "The Packers and Bears play on Christmas. Rusty has been starting Jordan Love and Rome Odunze, so he will have a Bear in his lineup that day and will not be bringing it up."],
   doc="Doc says a big man only goes down if you know where to hit him. Ricer has found it twice this year.",

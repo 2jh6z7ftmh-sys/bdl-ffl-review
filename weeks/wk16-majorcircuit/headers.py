@@ -12,7 +12,7 @@ def headers(L, LEFT="Frenches", FIGHTER={}):
     A = ('''
 .hA{background:#0b0b10;color:#fff;border-bottom:8px solid var(--red);text-align:center;font:400 11px/1.6 PS2,monospace;overflow:hidden}
 .hA .tp{padding:16px 12px 14px;color:var(--gold)}
-.hA h1{font:400 clamp(26px,9vw,72px)/1.1 PS2,monospace;letter-spacing:-.02em;color:#fff;margin:10px 0 0;text-shadow:.09em .09em 0 var(--red)}
+.hA h1{font:400 clamp(24px,7.8vw,72px)/1.1 PS2,monospace;letter-spacing:-.02em;color:#fff;margin:10px 0 0;text-shadow:.09em .09em 0 var(--red)}
 .hA .bts{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;padding:0 14px 18px}
 .hA .bt{border:4px solid #fff;background:#0b0b10}
 .hA .hud{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:14px;padding:9px 10px 10px;text-align:left;font-size:10px}
@@ -27,7 +27,7 @@ def headers(L, LEFT="Frenches", FIGHTER={}):
 .hA .in b{font:400 13px/1 PS2,monospace;background:#0b0b10;border:3px solid #fff;padding:8px 6px 7px;color:var(--gold)}
 .flip{transform:scaleX(-1)}
 @media(max-width:600px){.hA{font-size:10px}.hA .bts{grid-template-columns:1fr;grid-gap:10px;padding:0 12px 14px}.hA .in{padding:12px 14px}.hA .tp{padding:13px 8px 12px}}''',
-    f'''<header class="hA"><div class="tp">FFL REVIEW · WEEK 16 · MAJOR CIRCUIT<h1>GLASS JAWS</h1></div>
+    f'''<header class="hA"><div class="tp">FFL REVIEW · WEEK 16 · MAJOR CIRCUIT<h1>ON THE ROPES</h1></div>
 <div class="bts">{bout("Rusty", "Ricer")}{bout(LEFT, "Schwanz")}</div></header>''')
     B = ('''
 .hB{background:#f2c230;color:#0d0d12;border-bottom:8px solid #0d0d12;text-align:center;padding:16px 14px 0;overflow:hidden}
@@ -41,7 +41,7 @@ def headers(L, LEFT="Frenches", FIGHTER={}):
 .hB .f span{display:block;font:700 15px/1.3 BC,sans-serif;letter-spacing:.08em;margin-bottom:6px}
 .hB .at{font:400 34px/1 Anton,sans-serif;color:var(--red);padding:0 12px 60px}
 .hB .un{background:#0d0d12;color:#f2c230;margin:0 -14px;padding:10px;font:700 16px/1.2 BC,sans-serif;letter-spacing:.12em;text-transform:uppercase}''',
-    f'''<header class="hB"><div class="in"><div class="top">FFL Review · Week 16 · Major Circuit</div><h1>Glass Jaws</h1><div class="tag">Somebody has to lose the final</div>
+    f'''<header class="hB"><div class="in"><div class="top">FFL Review · Week 16 · Major Circuit</div><h1>On the Ropes</h1><div class="tag">Somebody has to lose the final</div>
 <div class="f"><div><b>Rusty</b><span>1-6 in finals</span>{img("Rusty","flip")}</div><div class="at">AT</div><div><b>Ricer</b><span>4-7 in finals</span>{img("Ricer")}</div></div></div>
 <div class="un">Also on the card: {LEFT} at Schwanz</div></header>''')
     cells = "".join(f'<i class="{"w" if w else ""}">{img(o)}</i>' for o, w in
@@ -55,6 +55,6 @@ def headers(L, LEFT="Frenches", FIGHTER={}):
 .hC .band h1{font:400 clamp(58px,15.5vw,124px)/.95 Anton,sans-serif;margin:0;letter-spacing:.03em}
 .hC .band div{font:400 clamp(8px,2.1vw,12px)/1.5 PS2,monospace}
 .hC .ft{color:#fff;text-align:center;padding:12px;font:400 17px/1.2 Anton,sans-serif;letter-spacing:.06em;text-transform:uppercase}.hC .ft em{color:var(--gold);font-style:normal;margin:0 10px}''',
-    f'''<header class="hC"><div style="position:relative"><div class="wall">{cells}</div><div class="band"><div>FFL REVIEW · WEEK 16 · MAJOR CIRCUIT</div><h1>Glass Jaws</h1></div></div>
+    f'''<header class="hC"><div style="position:relative"><div class="wall">{cells}</div><div class="band"><div>FFL REVIEW · WEEK 16 · MAJOR CIRCUIT</div><h1>On the Ropes</h1></div></div>
 <div class="ft">Rusty at Ricer<em>/</em>{LEFT} at Schwanz</div></header>''')
     return {"A": A, "B": B, "C": C}

@@ -8,7 +8,7 @@ window.ISSUES = {
    {
    "id": "2026-wk16",
    "wk": 16,
-   "title": "Glass Jaws",
+   "title": "On the Ropes",
    "web": "issues/2026-wk16.html",
    "native": true,
    "thumb": "thumbs/2026-wk16-1.jpg"

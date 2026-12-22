@@ -1,4 +1,4 @@
-# FFL Review Week 16 "Glass Jaws" (playoffs, Major Circuit). Run: python3 build16.py
+# FFL Review Week 16 "On the Ropes" (playoffs, Major Circuit). Run: python3 build16.py
 import base64, html, csv, sys
 A = "../../site/assets"
 def b64(p): return base64.b64encode(open(p, 'rb').read()).decode()
@@ -227,7 +227,7 @@ from headers import headers
 HCSS, HEAD = headers(LOGO, LEFT, FIGHTER)["A"]   # Derek picked the arcade screen, then asked for both games in equal billing (12/22/26)
 css += HCSS
 doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Glass Jaws · FFL Review Week 16 · Bullwinkle's Dance League</title>
+<meta name="robots" content="noindex,nofollow"><title>On the Ropes · FFL Review Week 16 · Bullwinkle's Dance League</title>
 <meta name="theme-color" content="#121a3a"><style>{css}</style></head><body>{draft}
 {HEAD}
 <div class="wrap">

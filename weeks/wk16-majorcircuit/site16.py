@@ -28,6 +28,13 @@ bar = ('<nav class="sitebar"><div><span><b>BDL</b></span><span><a href="/index.h
        '<a href="/records.html">Records</a><a href="/owners.html">Owners</a><a href="/rules.html">Rules</a></span></div></nav>')
 page = html.replace('<meta name="theme-color"', meta + '<meta name="theme-color"', 1).replace('</style>', bar_css + '</style>', 1).replace('<body>', '<body>' + bar, 1)
 page = page.replace('<meta name="robots" content="noindex,nofollow">', '<meta name="robots" content="noindex,nofollow">\n<link rel="icon" href="/assets/favicon.svg">', 1) if os.path.exists(S + '/assets/favicon.svg') else page
+# logos repeat many times on the page, so the site copy links image files instead of embedding each one
+import base64, shutil
+os.makedirs(S + "/issues/img/wk16", exist_ok=True)
+for f in sorted(os.listdir("logos16")):
+    uri = "data:image/png;base64," + base64.b64encode(open("logos16/" + f, "rb").read()).decode()
+    if uri in page:
+        page = page.replace(uri, "/issues/img/wk16/" + f); shutil.copy("logos16/" + f, S + "/issues/img/wk16/" + f)
 open(S + "/issues/2026-wk16.html", "w").write(page)
 
 async def shots():

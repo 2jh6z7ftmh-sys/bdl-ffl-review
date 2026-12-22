@@ -26,8 +26,8 @@ gap = round(abs(SC["Frenches"] - SC["Giff"]), 1)
 rgap = round(SC["Rusty"] - SC["Derek"], 1)
 
 if LEFT == "Frenches":
-    lead = f"The Frenches got past Giff {f1(SC['Frenches'])} to {f1(SC['Giff'])}, after spending Monday night watching the Chiefs defense decide whether they had a season. One more sack and they didn't."
-    note = f"Ja'Marr Chase 27.1, Brock Purdy 24.5. Giff started Breece Hall, his $24 keeper, for 5.9 and kept Rhamondre Stevenson (16.4) and Travis Etienne (14.4) on the bench."
+    lead = f"The Frenches went the distance with Giff and took the decision, {f1(SC['Frenches'])} to {f1(SC['Giff'])}, after spending Monday night watching the Chiefs defense decide whether they had a season. One more sack and they didn't."
+    note = f"Ja'Marr Chase 27.1, Brock Purdy 24.5. Giff started Breece Hall, his $24 keeper, for 5.9 and slept on Rhamondre Stevenson (16.4) and Travis Etienne (14.4)."
     bout = dict(seeds=("3", "1"), series="Schwanz leads 21-19 since 2009 · 3-1 in the playoffs",
       body=["The Frenches are in their eighteenth season and still looking for the first title. They have lost four semifinals since 2018, and the three times they did get through, they lost the final by 50, 52 and 34. Ricer did it all three times, and he is standing on the other side of the bracket again.",
             "Schwanz put up 130.2 on his week off, with 35.1 from Tetairoa McMillan and 32.2 from Jahmyr Gibbs. C.J. Stroud gave him 8.9 and Tyler Higbee gave him 1.4, so the search for a tight end has been called off on account of not finding one.",
@@ -46,7 +46,7 @@ else:
       pick="Schwanz, who is due one of these after 29 years.")
 
 WK15 = [("Rusty", SC["Rusty"], "Ferries", SC["Derek"], "Ferries", False,
-         "Jordan Love 27.3, Chuba Hubbard 26.0, Kenneth Walker 24.8. The Ferries got 29.2 from Christian McCaffrey and had two Bills to choose from. They started Dalton Kincaid (1.6) and sat Khalil Shakir (25.0)."),
+         "Jordan Love 27.3, Chuba Hubbard 26.0, Kenneth Walker 24.8. The Ferries got 29.2 from Christian McCaffrey, knew exactly where Rusty's soft spot was, and swung at it with Dalton Kincaid (1.6) while Khalil Shakir (25.0) held the spit bucket."),
         (LEFT, SC[LEFT], LOSER, SC[LOSER], "Frenches", LEFT == "Frenches", note)]
 hits = sum(r[5] for r in WK15)
 
@@ -72,6 +72,7 @@ SEATS = [("Chad", "Scored 75.2, 76.4, 74.7 and 75.1 in consecutive weeks from We
          ("Abeln", "His one win was in Week 2, by 40.6."),
          ("Craig", "He was the one.")]
 
+HOW = {"Rusty": "TKO", "Frenches": "Decision", "Giff": "Decision"}
 # finals ledger: year, who, opponent, won
 LED = [(1991,"Ricer","Ferries",0),(1994,"Rusty","Abeln",0),(1999,"Ricer","Giff",0),(2000,"Ricer","Giff",0),(2001,"Rusty","Marv",0),(2003,"Ricer","Woody",0),
        (2004,"Rusty","Woody",0),(2005,"Rusty","Woody",1),(2006,"Ricer","Abeln",1),(2008,"Rusty","Giff",0),(2010,"Rusty","Giff",0),(2011,"Ricer","Craig",0),
@@ -182,14 +183,42 @@ td.c,th.c{text-align:center}
 .seats td:first-child{font:800 17px/1.4 BC,sans-serif;text-transform:uppercase;width:80px}
 .draft{background:var(--gold);text-align:center;font-weight:700;padding:8px}
 @media(max-width:600px){header .kick{font-size:9px;letter-spacing:0}.led{grid-template-columns:repeat(3,1fr)}}
-@media print{.led>div{break-inside:avoid}}
+@media print{.led>div,.rd{break-inside:avoid}}
+.cvs{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:22px;max-width:640px;margin:18px auto 0}
+.cv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;grid-column-gap:8px}
+.cv img{display:block;width:100%;aspect-ratio:120/101;object-fit:cover;image-rendering:pixelated;border:3px solid #fff}
+.cv b{display:block;background:#fff;color:var(--ink);font:400 17px/1 Anton,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:5px 2px 6px}
+.cv i{font:400 20px/1 Anton,sans-serif;color:var(--gold)}
+.rds{display:grid;grid-template-columns:1fr 1fr;grid-column-gap:18px}
+.rd{background:#fff;border:1px solid var(--rule);border-top:6px solid var(--red);padding:14px;display:grid;grid-template-columns:1fr auto 1fr;grid-column-gap:8px;align-content:start;text-align:center;margin-bottom:16px}
+.face img{display:block;width:100%;aspect-ratio:120/101;object-fit:cover;image-rendering:pixelated;border:3px solid var(--ink)}
+.face b{display:block;font:800 21px/1.05 BC,sans-serif;text-transform:uppercase;margin-top:6px}
+.face em{display:block;font:italic 600 13px/1.2 Barlow,sans-serif;color:var(--red)}
+.face strong{display:block;font:400 28px/1.1 Anton,sans-serif;margin-top:4px}
+.lose img{filter:grayscale(1);opacity:.55}.lose strong{color:var(--mute)}
+.ph{position:relative}.ph u{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:var(--red);color:#fff;font:400 13px/1 PS2,monospace;text-decoration:none;padding:6px 7px;white-space:nowrap}
+.how{align-self:center;font:400 8px/1.3 PS2,monospace;color:var(--red)}
+.rd p{grid-column:1/-1;text-align:left;font-size:15.5px;margin:12px 0 8px}.pk{grid-column:1/-1;text-align:left;font:700 14px/1.3 BC,sans-serif;letter-spacing:.06em}
+.led img{display:block;width:62%;margin:7px auto 0;aspect-ratio:120/101;object-fit:cover;image-rendering:pixelated}
+.led .l img{filter:grayscale(1);opacity:.6}
+.mini{width:30px;height:25px;object-fit:cover;image-rendering:pixelated;vertical-align:middle;margin-right:7px;border:1px solid var(--ink)}
+@media(max-width:600px){.rds{grid-template-columns:1fr}.cvs{grid-column-gap:14px}.cv{grid-column-gap:4px}.cv b{font-size:13px}.cv i{font-size:14px}.cv img{border-width:2px}}
 '''
-res = "".join(f'<tr><td><b>{w}</b> {f1(ws)}<br>{l} {f1(ls)}</td><td>{pk} <span class="rc {"hit" if h else "miss"}">{"hit" if h else "miss"}</span></td><td class="bx">{n}</td></tr>' for w, ws, l, ls, pk, h, n in WK15)
+key = lambda n: "Derek" if n == "Ferries" else n
+def mini(o): return f'<img class="mini" src="{LOGO[key(o)]}" alt="">'
+def result(w, ws, l, ls, pk, h, n):
+    W, L = key(w), key(l)
+    return f'''<article class="rd"><div class="face win">{logo(W)}<b>{w}</b><em>{FIGHTER[W]}</em><strong>{f1(ws)}</strong></div>
+<div class="how"><span>{HOW[w]}</span></div>
+<div class="face lose"><div class="ph">{logo(L)}<u>{"K.O." if HOW[w] == "TKO" else "By " + f1(round(ws - ls, 1))}</u></div><b>{l}</b><em>{FIGHTER[L]}</em><strong>{f1(ls)}</strong></div>
+<p>{n}</p><div class="pk">Our pick: {pk} <span class="rc {"hit" if h else "miss"}">{"hit" if h else "miss"}</span></div></article>'''
+res = "".join(result(*x) for x in WK15)
+cover = "".join(f'<div class="cv"><div>{logo(a)}<b>{a}</b></div><i>VS</i><div>{logo(h)}<b>{h}</b></div></div>' for a, h in (("Rusty", "Ricer"), (LEFT, "Schwanz")))
 ko = "".join(f'<div>{logo(o)}<div><b>{nm(o)}</b><em>{FIGHTER[o]}</em><div class="s">{r}</div><p>{t}</p></div></div>' for o, r, t in OUT)
-led = "".join(f'<div class="{"w" if w else "l"}"><div class="y">{y}</div><div class="o">{o}</div><div class="p">{"beat" if w else "lost to"} {p}</div></div>' for y, o, p, w in LED)
-resume = "".join(f'<tr><td><b>{o}</b></td><td class="c">{RESUME[o][0]}</td><td class="c">{RESUME[o][1]}</td><td class="c">{RESUME[o][2]}</td></tr>' for o in ("Schwanz", LEFT, "Ricer", "Rusty"))
+led = "".join(f'<div class="{"w" if w else "l"}"><div class="y">{y}</div>{logo(o)}<div class="o">{o}</div><div class="p">{"beat" if w else "lost to"} {p}</div></div>' for y, o, p, w in LED)
+resume = "".join(f'<tr><td>{mini(o)}<b>{o}</b></td><td class="c">{RESUME[o][0]}</td><td class="c">{RESUME[o][1]}</td><td class="c">{RESUME[o][2]}</td></tr>' for o in ("Schwanz", LEFT, "Ricer", "Rusty"))
 seats = "".join(f"<tr><td>{o}</td><td>{t}</td></tr>" for o, t in SEATS)
-def slot(o, s, k=False): return f'<div{" style=opacity:.45" if k else ""}>{nm(o)} <small>{s}</small></div>'
+def slot(o, s, k=False): return f'<div{" style=opacity:.45" if k else ""}>{mini(o)}{nm(o)} <small>{s}</small></div>'
 seedL = {"Giff": "No. 2 Left", "Frenches": "No. 3 Left"}
 draft = "" if FINAL else '<div class="draft">DRAFT: Monday night not final</div>'
 gradeline = "One for two." if hits == 1 else "Nothing for two. We'd like to thank the Ferries for their leadership."
@@ -199,13 +228,13 @@ doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <meta name="theme-color" content="#121a3a"><style>{css}</style></head><body>{draft}
 <header class="mq"><div class="ropes"></div><div class="kick">FFL REVIEW · WEEK 16 · MAJOR CIRCUIT</div><h1>5 and 13</h1>
 <div class="sub">The semifinals · Bullwinkle's Dance League</div>
-<div class="chips"><span>Rusty at Ricer</span><span>{LEFT} at Schwanz</span></div><div class="ropes b"></div></header>
+<div class="cvs">{cover}</div><div class="ropes b"></div></header>
 <div class="wrap">
 
 <section><div class="sh"><span class="tab">WK 15</span><h2>Round 1</h2></div>
-<p>Rusty beat the Ferries {f1(SC["Rusty"])} to {f1(SC["Derek"])}, and most of the league heard about it from Rusty before the game was over. It is his first playoff win since 2019, so he may be out of practice, but it hasn't slowed him down.</p>
+<p>Rusty beat the Ferries {f1(SC["Rusty"])} to {f1(SC["Derek"])}, and most of the league heard about it from Rusty before the ref got to ten. It is his first playoff win since 2019, so he may be out of practice, but it hasn't slowed him down.</p>
 <p>{lead}</p>
-<table class="res"><tr><th>Final</th><th>Our pick</th><th>How it went</th></tr>{res}</table>
+<div class="rds">{res}</div>
 <p>{gradeline}</p></section>
 
 <section style="break-inside:avoid"><div class="sh"><span class="tab">5-13</span><h2>On the Right, in the Final</h2></div>

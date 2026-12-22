@@ -57,7 +57,7 @@ document.getElementById('hero').innerHTML = `
 
 // standings
 const lastWk = Math.max(...D.games.filter(g => g[0] === 2026).map(g => g[1]));
-document.getElementById('thru').textContent = 'Through Week ' + lastWk;
+document.getElementById('thru').textContent = lastWk > 14 ? 'Final regular season' : 'Through Week ' + lastWk;
 const stTable = (name, div) => {
   const rows = standings(div);
   return `<div class="wrap"><table class="tbl"><thead><tr><th>${name}</th><th class="n">W-L</th><th class="n hide-sm">Div</th><th class="n">PF</th><th class="hide-sm">Last 5</th></tr></thead><tbody>

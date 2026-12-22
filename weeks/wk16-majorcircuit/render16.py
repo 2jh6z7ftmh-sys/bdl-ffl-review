@@ -13,4 +13,5 @@ async def main():
         await m.goto("file://" + os.path.abspath("ffl_wk16.html")); await m.wait_for_timeout(800)
         await m.screenshot(path="/tmp/wk16_mobile.png", full_page=True)
         await b.close()
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

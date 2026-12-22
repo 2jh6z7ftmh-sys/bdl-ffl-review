@@ -10,14 +10,14 @@ desc = "Rusty wins a playoff game, Giff goes home by 0.6, and the semifinals are
 html = open("ffl_wk16.html").read()
 meta = f'''<meta property="og:type" content="article">
 <meta property="og:site_name" content="Bullwinkle's Dance League">
-<meta property="og:title" content="FFL Review · Week 16 · 5 and 13">
+<meta property="og:title" content="FFL Review · Week 16 · Glass Jaws">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{URL}/review/2026/week-16">
 <meta property="og:image" content="{URL}/thumbs/2026-wk16-og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FFL Review Week 16 cover: 5 and 13">
+<meta property="og:image:alt" content="FFL Review Week 16 cover: Glass Jaws">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FFL Review · Week 16 · 5 and 13">
+<meta name="twitter:title" content="FFL Review · Week 16 · Glass Jaws">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{URL}/thumbs/2026-wk16-og.jpg">
 '''
@@ -56,7 +56,7 @@ Image.open("/tmp/wk16_og.png").convert("RGB").save(S + "/thumbs/2026-wk16-og.jpg
 # issues.js: Week 16 at the top of current
 js = open(S + "/assets/issues.js").read()
 if '"2026-wk16"' not in js:
-    entry = ' {\n   "id": "2026-wk16",\n   "wk": 16,\n   "title": "5 and 13",\n   "web": "issues/2026-wk16.html",\n   "native": true,\n   "thumb": "thumbs/2026-wk16-1.jpg"\n  },\n  '
+    entry = ' {\n   "id": "2026-wk16",\n   "wk": 16,\n   "title": "Glass Jaws",\n   "web": "issues/2026-wk16.html",\n   "native": true,\n   "thumb": "thumbs/2026-wk16-1.jpg"\n  },\n  '
     js = js.replace('"current": [\n  ', '"current": [\n  ' + entry, 1)
     assert '"2026-wk16"' in js
     open(S + "/assets/issues.js", "w").write(js)

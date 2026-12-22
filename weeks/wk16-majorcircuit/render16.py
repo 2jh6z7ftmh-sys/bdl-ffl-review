@@ -7,7 +7,7 @@ async def main():
         b = await p.chromium.launch(executable_path=EXE)
         pg = await b.new_page(viewport={"width": 820, "height": 1100})
         await pg.goto("file://" + os.path.abspath("ffl_wk16.html")); await pg.wait_for_timeout(800)
-        await pg.pdf(path="FFL Review 2026 Wk16 - 5 and 13.pdf", format="Letter", print_background=True, scale=0.9,
+        await pg.pdf(path="FFL Review 2026 Wk16 - Glass Jaws.pdf", format="Letter", print_background=True, scale=0.9,
                      margin=dict(top="8mm", bottom="8mm", left="8mm", right="8mm"))
         m = await b.new_page(viewport={"width": 390, "height": 800}, device_scale_factor=1)
         await m.goto("file://" + os.path.abspath("ffl_wk16.html")); await m.wait_for_timeout(800)

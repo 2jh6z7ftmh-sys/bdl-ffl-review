@@ -238,10 +238,6 @@ doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <div class="rds">{res}</div>
 <p>{gradeline}</p></section>
 
-<section style="break-inside:avoid"><div class="sh"><span class="tab">5-13</span><h2>On the Right, in the Final</h2></div>
-<div class="led">{led}</div>
-<p>Five wins, and three of them were against the Frenches. Ricer or Rusty gets a nineteenth try after Monday.</p></section>
-
 <section><div class="sh"><span class="tab">CARD</span><h2>The Fight Card</h2></div>
 <div class="bracket">
 <div class="col"><h4>MINOR · WK 15</h4>

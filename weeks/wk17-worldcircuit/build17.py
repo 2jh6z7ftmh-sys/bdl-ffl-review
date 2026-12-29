@@ -198,7 +198,7 @@ doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <div class="wrap">
 
 <section><div class="sh"><span class="tab">WK 16</span><h2>Round 2</h2></div>
-<p>Rusty beat Ricer {f1(SC["Rusty"])} to {f1(SC["Ricer"])} and is one win from a title. Mute the group text now.</p>
+<p>Rusty beat Ricer {f1(SC["Rusty"])} to {f1(SC["Ricer"])} and is one win from a title.</p>
 <p>Schwanz beat the Frenches {f1(SC["Schwanz"])} to {f1(SC["Frenches"])}. Monday night saved the Frenches' season in Round 1, and this time it wanted something back.</p>
 <div class="rds">{res}</div>
 <p>Two for two, and we would have been fine missing one of them.</p></section>
